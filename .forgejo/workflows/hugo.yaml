@@ -12,7 +12,7 @@ jobs:
     runs-on: codeberg-tiny-lazy
     container:
       # Pin version of Hugo used for building
-      image: ghcr.io/gohugoio/hugo:v0.161.1
+      image: ghcr.io/gohugoio/hugo:v0.162.0
     steps:
       - name: Clone the repository
         uses: https://code.forgejo.org/actions/checkout@v6
