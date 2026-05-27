@@ -10,7 +10,7 @@
 <meta name="description" content="As an effort to host OpenStack, I prepared a device to run the service with.">
 <meta name="author" content="이영욱">
 <link rel="canonical" href="https://lyuk98.com/blog/2025/11/building-a-project-2-preparing-a-server/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.47e51c7d8489b002361bac156ce9a0a8776d08c5462c2cee95801efafdd90d35.css" integrity="sha256-R&#43;UcfYSJsAI2G6wVbOmgqHdtCMVGLCzulYAe&#43;v3ZDTU=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.cd9298b33628769aa1bc1acebbbfd7aa11ce81dfe03484d479e1907760249a1d.css" integrity="sha256-zZKYszYodpqhvBrOu7/XqhHOgd/gNITUeeGQd2Akmh0=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://images.lyuk98.com/313a1eef-52de-4ad3-8f51-bf7f0f17f757.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://images.lyuk98.com/e697b861-1499-4040-b7a4-f25b4ecea28a.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://images.lyuk98.com/9c8c6d90-d044-418c-8d45-cc6298d8d484.png">
@@ -75,8 +75,8 @@
   <meta property="og:locale" content="en">
   <meta property="og:type" content="article">
     <meta property="article:section" content="blog">
-    <meta property="article:published_time" content="2025-11-05T00:00:00+00:00">
-    <meta property="article:modified_time" content="2026-03-19T16:38:20+09:00">
+    <meta property="article:published_time" content="2025-11-05T04:14:09+00:00">
+    <meta property="article:modified_time" content="2026-05-02T09:17:07-04:00">
     <meta property="article:tag" content="NixOS">
     <meta property="article:tag" content="SOPS">
     <meta property="article:tag" content="Tailscale">
@@ -121,8 +121,8 @@
   "articleBody": "This is a part of series Building a project, where I try to make something using OpenStack.\nLearning about OpenStack Preparing a server Attempting to run Kubernetes and OpenStack Introduction After a long, long hiatus, I decided give this project a push. Although I stopped after introducing myself to a very basic overview of OpenStack, I still heard about it from time to time.\nFurthermore, I came across a blog post comparing Kubernetes and OpenStack, where I read a paragraph that intrigued me:\nHow to stack the stack? Wait a second. So is the desired setup Kubernetes on OpenStack on Kubernetes?\nYou guessed right! Even though it sounds awkward, this architecture setup has the most advantages, effectively enabling you to combine the best of both worlds on one platform. […]\nIt became less about which one to use, and more about how to use both.\nThe environment I happened to be in possession of an old Dell XPS 13, so I decided to use it for hosting all kinds of services. It has a decent performance despite its age, which is an obvious advantage over my Raspberry Pi.\nThe choice of the operating system was, obviously, NixOS. Setting my bias aside, all I need to enable Kubernetes is apparently just a few lines of code:\nservices.kubernetes = { roles = [ \"master\" \"node\" ]; }; While I have not tried it myself yet, it looked like the easiest way for me to set up Kubernetes among the guides I have read online.\nOn top of server-related stuff, I also wanted the machine to have a desktop environment in case I happen to do casual web browsing there. My choice here was, just like what it has been since the past decade, GNOME. I might try COSMIC one day, however.\nWriting NixOS configuration Like when I have set up instances for Ente, I wrote some configuration for the new device. As always, the starting point was flake.nix, where I created a new NixOS host.\nnixosConfigurations = { # existing hosts # Dell XPS 13 9350 xps13 = nixpkgs.lib.nixosSystem { modules = [ ./hosts/xps13 ]; specialArgs = { inherit inputs outputs; }; }; }; Other changes were mostly made within the host-specific directory; some notable ones are mentioned below.\nPreparing secrets Just like my other devices, the new one also required some secrets. As usual, sops-nix was my choice for storing them encrypted.\nFor some reason, I wanted to specify machine-id; a new one was created by running dbus-uuidgen.\n[lyuk98@framework:~]$ dbus-uuidgen 7e7f3bdd40f715ee577580a868f47504 I wanted the device to connect to tailnet automatically. Like what I would do to servers, I created an OAuth credential.\n",
   "wordCount" : "2048",
   "inLanguage": "en",
-  "image": "https://images.lyuk98.com/5052433f-7965-498c-8799-4e7ac343dbf5.avif","datePublished": "2025-11-05T00:00:00Z",
-  "dateModified": "2026-03-19T16:38:20+09:00",
+  "image": "https://images.lyuk98.com/5052433f-7965-498c-8799-4e7ac343dbf5.avif","datePublished": "2025-11-05T04:14:09Z",
+  "dateModified": "2026-05-02T09:17:07-04:00",
   "author":{
     "@type": "Person",
     "name": "이영욱"
@@ -149,12 +149,12 @@
             <a href="https://lyuk98.com/" accesskey="h" title="이영욱 (Alt + H)">이영욱</a>
             <div class="logo-switches">
                 <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
-                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
                         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                     </svg>
-                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
                         <circle cx="12" cy="12" r="5"></circle>
@@ -189,21 +189,28 @@
 <article class="post-single">
   <header class="post-header">
     <nav class="breadcrumbs" role="navigation" aria-label="Breadcrumb">
-    <a href='https://lyuk98.com/'>Home</a>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+            <a href="/">Home</a>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
                 <polyline points="9 18 15 12 9 6"></polyline>
             </svg>
-            <a href="https://lyuk98.com/blog/">Blogs</a></nav>
+            <a href="/blog/">Blogs</a>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+        <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+</nav>
     <h1 class="post-title entry-hint-parent">
       Building a project (#2) - Preparing a server
     </h1>
     <div class="post-description">
       As an effort to host OpenStack, I prepared a device to run the service with.
     </div>
-    <div class="post-meta"><span title='2025-11-05 00:00:00 +0000 UTC'>5 November 2025</span>&nbsp;·&nbsp;<span>10 min</span>&nbsp;·&nbsp;<span>2048 words</span>&nbsp;·&nbsp;<span>이영욱</span>&nbsp;|&nbsp;<span>
-    <a href="https://codeberg.org/lyuk98/pages" rel="noopener noreferrer edit" target="_blank">Edit</a>
-</span>
+    <div class="post-meta">
+
+<span title='2025-11-05 04:14:09 +0000 UTC'>5 November 2025</span>&nbsp;·&nbsp;<span>10 min</span>&nbsp;·&nbsp;<span>2048 words</span>&nbsp;·&nbsp;<span>이영욱</span>&nbsp;|&nbsp;<span>
+        <a href="https://codeberg.org/lyuk98/pages" rel="noopener noreferrer edit" target="_blank">Edit</a>
+    </span>
 
 </div>
   </header> <details class="toc" >
@@ -644,9 +651,11 @@ Verifying file database and EFI images in /boot...
 <footer class="footer">
         <span>This work is marked <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal</a></span> · 
 
+    
+    
     <span>
         Powered by
-        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
         <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
     </span>
 </footer>

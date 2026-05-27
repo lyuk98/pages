@@ -12,8 +12,392 @@
     <generator>Hugo</generator>
     <language>en</language>
     <copyright>This work is marked CC0 1.0 Universal</copyright>
-    <lastBuildDate>Tue, 28 Apr 2026 09:19:54 -0400</lastBuildDate>
+    <lastBuildDate>Wed, 27 May 2026 13:24:13 -0400</lastBuildDate>
     <atom:link href="https://lyuk98.com/blog/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Post-quantum keys and Sequoia PGP</title>
+      <link>https://lyuk98.com/blog/2026/05/post-quantum-keys-and-sequoia-pgp/</link>
+      <pubDate>Wed, 27 May 2026 13:24:13 -0400</pubDate>
+      <guid>https://lyuk98.com/blog/2026/05/post-quantum-keys-and-sequoia-pgp/</guid>
+      <description>&lt;p&gt;Some time ago, I saw news that &lt;a href=&#34;https://proton.me/blog/introducing-post-quantum-encryption&#34; title=&#34;Proton Mail introduces post-quantum encryption | Proton&#34;&gt;&amp;ldquo;Proton Mail now supports post-quantum encryption&amp;rdquo;&lt;/a&gt;.&lt;/p&gt;
+&lt;blockquote cite=&#34;https://proton.me/blog/introducing-post-quantum-encryption&#34;&gt;&lt;p&gt;&lt;strong&gt;Post-quantum protection is now available in Proton Mail&lt;/strong&gt;, on all plans including free. Once enabled, Proton Mail will generate and use post-quantum-ready keys for new encrypted emails to protect your personal messages and business communications against today’s threats and a future where current public-key cryptography may no longer be enough.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;I use &lt;a href=&#34;https://gnupg.org/&#34; title=&#34;The GNU Privacy Guard&#34;&gt;GNU Privacy Guard&lt;/a&gt; (GnuPG), which implements the &lt;a href=&#34;https://www.openpgp.org/&#34; title=&#34;OpenPGP - OpenPGP&#34;&gt;OpenPGP&lt;/a&gt; standard&lt;sup id=&#34;fnref:1&#34;&gt;&lt;a href=&#34;#fn:1&#34; class=&#34;footnote-ref&#34; role=&#34;doc-noteref&#34;&gt;1&lt;/a&gt;&lt;/sup&gt;, to encrypt my data. Even though the standard aims to provide email encryption, which I think is still useful to me, I use it more as a way to encrypt personal data that would be uploaded to cloud providers I do not fully trust.&lt;/p&gt;</description>
+      <content:encoded><![CDATA[<p>Some time ago, I saw news that <a href="https://proton.me/blog/introducing-post-quantum-encryption" title="Proton Mail introduces post-quantum encryption | Proton">&ldquo;Proton Mail now supports post-quantum encryption&rdquo;</a>.</p>
+<blockquote cite="https://proton.me/blog/introducing-post-quantum-encryption"><p><strong>Post-quantum protection is now available in Proton Mail</strong>, on all plans including free. Once enabled, Proton Mail will generate and use post-quantum-ready keys for new encrypted emails to protect your personal messages and business communications against today’s threats and a future where current public-key cryptography may no longer be enough.</p>
+</blockquote>
+<p>I use <a href="https://gnupg.org/" title="The GNU Privacy Guard">GNU Privacy Guard</a> (GnuPG), which implements the <a href="https://www.openpgp.org/" title="OpenPGP - OpenPGP">OpenPGP</a> standard<sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>, to encrypt my data. Even though the standard aims to provide email encryption, which I think is still useful to me, I use it more as a way to encrypt personal data that would be uploaded to cloud providers I do not fully trust.</p>
+<p>It has been about five years since I started using <a href="https://en.wikipedia.org/wiki/Elliptic-curve_cryptography" title="Elliptic-curve cryptography - Wikipedia">elliptic-curve cryptography</a> for my OpenPGP key (which was itself a result of migration from <a href="https://en.wikipedia.org/wiki/RSA_cryptosystem" title="RSA cryptosystem - Wikipedia">RSA</a>), and I thought it was now time for another change. Given that I currently have no one contacting me with the existing key, it seemed like a good opportunity to prevent <a href="https://en.wikipedia.org/wiki/Harvest_now,_decrypt_later" title="Harvest now, decrypt later - Wikipedia">&ldquo;harvest now, decrypt later&rdquo;</a> attacks in advance, without having to worry about building another <a href="https://en.wikipedia.org/wiki/Web_of_trust" title="Web of trust - Wikipedia">web of trust</a>.</p>
+<h1 id="enabling-post-quantum-protection">Enabling post-quantum protection</h1>
+<p>To generate a new set of keys, I went to <a href="https://account.proton.me/mail/encryption-keys" title="Encryption and keys - Proton Account">my Proton account&rsquo;s settings</a> and enabled post-quantum protection.</p>
+<picture>
+  <source srcset="https://images.lyuk98.com/876d2ce2-5041-497b-8605-a9e173609802.avif" media="(prefers-color-scheme: dark)" type="image/avif">
+  <source srcset="https://images.lyuk98.com/8a39dd9b-a90b-4dce-81cd-9f322b9655f3.avif" type="image/avif">
+  <source srcset="https://images.lyuk98.com/876d2ce2-5041-497b-8605-a9e173609802.webp" media="(prefers-color-scheme: dark)">
+  <img src="https://images.lyuk98.com/8a39dd9b-a90b-4dce-81cd-9f322b9655f3.webp" alt="Proton account settings for &quot;Encryption and keys&quot;. In a section named &quot;Post-quantum protection&quot;, a button to &quot;Enable post-quantum protection&quot; is present.">
+</picture>
+<p>By doing so, a dialogue showed up and asked me if I am sure. I proceeded after acknowledging the consequences.</p>
+<picture>
+  <source srcset="https://images.lyuk98.com/3f022cc3-0d26-48c5-8c7f-e6536451af74.avif" media="(prefers-color-scheme: dark)" type="image/avif">
+  <source srcset="https://images.lyuk98.com/d3a68d75-1afc-42e2-a7d5-4601f81ff4f6.avif" type="image/avif">
+  <source srcset="https://images.lyuk98.com/3f022cc3-0d26-48c5-8c7f-e6536451af74.webp" media="(prefers-color-scheme: dark)">
+  <img src="https://images.lyuk98.com/d3a68d75-1afc-42e2-a7d5-4601f81ff4f6.webp" alt="A dialogue box asking for confirmation before enabling post-quantum protection. Two warnings are shown as follows: &quot;Your recovery methods will be invalidated: you can generate new recovery data later.&quot; and &quot;You must update all Proton mobile apps: your new keys won't work on older app versions.&quot;. A checkbox with a message that says &quot;I understand that I will no longer be able to sign in to older versions of Proton mobile apps.&quot; is checked.">
+</picture>
+<p>Some new keys were generated, with old keys still being active as fallbacks. To add them to my device&rsquo;s keyring, from the same <a href="https://account.proton.me/mail/encryption-keys" title="Encryption and keys - Proton Account">account settings page</a>, I exported some private keys.</p>
+<picture>
+  <source srcset="https://images.lyuk98.com/e7c79044-8466-4a63-90f6-81da41cedf94.avif" media="(prefers-color-scheme: dark)" type="image/avif">
+  <source srcset="https://images.lyuk98.com/b67b8235-d9f1-4dbc-8597-f0149de78ce7.avif" type="image/avif">
+  <source srcset="https://images.lyuk98.com/e7c79044-8466-4a63-90f6-81da41cedf94.webp" media="(prefers-color-scheme: dark)">
+  <img src="https://images.lyuk98.com/b67b8235-d9f1-4dbc-8597-f0149de78ce7.webp" alt="A list of email encryption keys. On top of existing key with type &quot;ECC (Curve25519)&quot;, a new one with type &quot;PQC_V6 (MLDSA_ED25519), PQC_V6 (MKLEM_X25519)&quot; is present.">
+</picture>
+<p>However, adding them with <code>gpg</code> was unsuccessful.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash-session" data-lang="bash-session"><span style="display:flex;"><span>[lyuk98@framework:~]$ gpg --import privatekey-dadda93b070d0ba3a01371ec6bd6ec7b61b2859a0dcbb639193130ceb7b1609e.asc
+</span></span><span style="display:flex;"><span>gpg: packet(5) with unknown version 6
+</span></span><span style="display:flex;"><span>gpg: read_block: read error: Invalid packet
+</span></span><span style="display:flex;"><span>gpg: no valid OpenPGP data found.
+</span></span><span style="display:flex;"><span>gpg: import from &#39;privatekey-dadda93b070d0ba3a01371ec6bd6ec7b61b2859a0dcbb639193130ceb7b1609e.asc&#39; failed: Invalid keyring
+</span></span><span style="display:flex;"><span>gpg: Total number processed: 0
+</span></span></code></pre></div><h1 id="openpgp-v6-and-librepgp">OpenPGP v6 and LibrePGP</h1>
+<p>The reason the command failed was that GnuPG does not support OpenPGP v6 (or <a href="https://www.ietf.org/rfc/rfc9580.txt">RFC 9580</a>), which is necessary to support newer keys that I have just generated. I then became aware of the <a href="https://lwn.net/Articles/953797/" title="A schism in the OpenPGP world [LWN.net]">&ldquo;schism in the OpenPGP world&rdquo;</a>, where some &ldquo;major implementers&rdquo; (including GnuPG) opposing the new email encryption standard created their own one named <a href="https://librepgp.org/" title="LibrePGP">LibrePGP</a>.</p>
+<p>Without knowing much about disagreements between two camps, it looked like another X/Wayland or SysV/systemd debate. I seemed to have already taken sides though, albeit unknowingly, by creating OpenPGP v6 keys that are incompatible with GnuPG.</p>
+<p>After doing some research and personally concluding that the new OpenPGP standard is the way forward, I stuck with the plan; I can use my existing OpenPGP v4 (<a href="https://www.ietf.org/rfc/rfc4880.txt">RFC 4880</a>) keys with other people that took a different path, anyway. The next step to the migration was therefore to replace GnuPG with a compatible client, where I chose <a href="https://sequoia-pgp.org/" title="Sequoia-PGP">Sequoia PGP</a>.</p>
+<h1 id="migrating-to-sequoia-pgp">Migrating to Sequoia PGP</h1>
+<p>Before making <a href="https://gitlab.com/sequoia-pgp/sequoia-sq" title="sequoia-pgp / sequoia-sq · GitLab"><code>sq</code></a> (the command-line interface for Sequoia) available to my NixOS environment, I decided to first give it a try.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash-session" data-lang="bash-session"><span style="display:flex;"><span>[lyuk98@framework:~]$ nix shell nixpkgs#sequoia-sq
+</span></span></code></pre></div><p>Importing the new key still failed, however, with messages that seemed cryptic at first.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash-session" data-lang="bash-session"><span style="display:flex;"><span>[lyuk98@framework:~]$ sq key import privatekey-dadda93b070d0ba3a01371ec6bd6ec7b61b2859a0dcbb639193130ceb7b1609e.asc
+</span></span><span style="display:flex;"><span>Error reading privatekey-dadda93b070d0ba3a01371ec6bd6ec7b61b2859a0dcbb639193130ceb7b1609e.asc: Unsupported
+</span></span><span style="display:flex;"><span>Cert: Unsupported primary key: Malformed packet: public_mpis: length 1984 but consumed 2099 bytes
+</span></span><span style="display:flex;"><span>Imported 0 new certificates, updated 0 certificates, 0 certificates unchanged, 0 errors.
+</span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>  Error: Unsupported Cert: Unsupported primary key: Malformed packet: public_mpis: length 1984 but consumed
+</span></span><span style="display:flex;"><span>         2099 bytes
+</span></span></code></pre></div><p>After some searching, I found out that the current stable version of <code>sq</code> (<a href="https://gitlab.com/sequoia-pgp/sequoia-sq/-/tags/v1.3.1" title="v1.3.1 · Tags · sequoia-pgp / sequoia-sq · GitLab"><code>v1.3.1</code></a>) <a href="https://gitlab.com/sequoia-pgp/sequoia-sq/-/work_items/607#note_2944414857" title="sq packet dump claims the secret subkey packets of unknown algorithms are malformed (#607) · Issue · sequoia-pgp/sequoia-sq">does not support post-quantum cryptography (PQC)</a>. Fortunately, though, a more recent pre-release version (<a href="https://gitlab.com/sequoia-pgp/sequoia-sq/-/tags/v1.4.0-pqc.1" title="v1.4.0-pqc.1 · Tags · sequoia-pgp / sequoia-sq · GitLab"><code>v1.4.0-pqc.1</code></a>) apparently does.</p>
+
+<details>
+	<summary>To use the new version of <code>sq</code> in my NixOS (<a href="https://github.com/nix-community/home-manager" title="nix-community/home-manager: Manage a user environment using Nix [maintainer=@khaneliman, @rycee]">Home Manager</a>, to be precise) configuration, I overrode some parts of the package definition.</summary>
+	<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-nix" data-lang="nix"><span style="display:flex;"><span>{ pkgs<span style="color:#f92672">,</span> <span style="color:#f92672">...</span> }:
+</span></span><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  nixpkgs<span style="color:#f92672">.</span>overlays <span style="color:#f92672">=</span> [
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Use pre-release version of sq to enable support for post-quantum cryptography</span>
+</span></span><span style="display:flex;"><span>    (final: prev: {
+</span></span><span style="display:flex;"><span>      sequoia-sq <span style="color:#f92672">=</span> prev<span style="color:#f92672">.</span>sequoia-sq<span style="color:#f92672">.</span>overrideAttrs (<span style="color:#66d9ef">rec</span> {
+</span></span><span style="display:flex;"><span>        version <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;1.4.0-pqc.1&#34;</span>;
+</span></span><span style="display:flex;"><span>        src <span style="color:#f92672">=</span> prev<span style="color:#f92672">.</span>fetchFromGitLab {
+</span></span><span style="display:flex;"><span>          owner <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;sequoia-pgp&#34;</span>;
+</span></span><span style="display:flex;"><span>          repo <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;sequoia-sq&#34;</span>;
+</span></span><span style="display:flex;"><span>          tag <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;v</span><span style="color:#e6db74">${</span>version<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>;
+</span></span><span style="display:flex;"><span>          hash <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;sha256-ep3il5In0ecyNWHvCo0yh4yL92VTy3/FligzKkY+SJQ=&#34;</span>;
+</span></span><span style="display:flex;"><span>        };
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Fetch latest Cargo dependencies</span>
+</span></span><span style="display:flex;"><span>        cargoDeps <span style="color:#f92672">=</span> prev<span style="color:#f92672">.</span>rustPlatform<span style="color:#f92672">.</span>fetchCargoVendor {
+</span></span><span style="display:flex;"><span>          <span style="color:#66d9ef">inherit</span> src;
+</span></span><span style="display:flex;"><span>          hash <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;sha256-NYUYQCKG4XWchvuEzzAD+R25Wk0YrHN4ISVtQnhPkcM=&#34;</span>;
+</span></span><span style="display:flex;"><span>        };
+</span></span><span style="display:flex;"><span>      });
+</span></span><span style="display:flex;"><span>    })
+</span></span><span style="display:flex;"><span>  ];
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div></details>
+
+<p>However, I later realised that using the OpenSSL backend for <code>sq</code> <a href="https://sequoia-pgp.org/blog/2025/11/15/202511-post-quantum-cryptography/#sequoia-pgp" title="Blog - Post Quantum Cryptography in Sequoia PGP">is required for post-quantum cryptography</a> (instead of the default <a href="https://www.lysator.liu.se/~nisse/nettle/" title="Nettle - a low-level crypto library">Nettle</a> backend). As such, I <a href="/blog/2026/05/post-quantum-keys-and-sequoia-pgp/#LINK-WHERE" title="Where link">added overrides</a> for that, too.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-nix" data-lang="nix"><span style="display:flex;"><span>{ pkgs<span style="color:#f92672">,</span> <span style="color:#f92672">...</span> }:
+</span></span><span style="display:flex;"><span>{
+</span></span><span style="display:flex;"><span>  nixpkgs<span style="color:#f92672">.</span>overlays <span style="color:#f92672">=</span> [
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Use pre-release version of sq to enable support for post-quantum cryptography</span>
+</span></span><span style="display:flex;"><span>    (final: prev: {
+</span></span><span style="display:flex;"><span>      sequoia-sq <span style="color:#f92672">=</span> prev<span style="color:#f92672">.</span>sequoia-sq<span style="color:#f92672">.</span>overrideAttrs (oldAttrs: <span style="color:#66d9ef">rec</span> {
+</span></span><span style="display:flex;"><span>        version <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;1.4.0-pqc.1&#34;</span>;
+</span></span><span style="display:flex;"><span>        src <span style="color:#f92672">=</span> prev<span style="color:#f92672">.</span>fetchFromGitLab {
+</span></span><span style="display:flex;"><span>          owner <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;sequoia-pgp&#34;</span>;
+</span></span><span style="display:flex;"><span>          repo <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;sequoia-sq&#34;</span>;
+</span></span><span style="display:flex;"><span>          tag <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;v</span><span style="color:#e6db74">${</span>version<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>;
+</span></span><span style="display:flex;"><span>          hash <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;sha256-ep3il5In0ecyNWHvCo0yh4yL92VTy3/FligzKkY+SJQ=&#34;</span>;
+</span></span><span style="display:flex;"><span>        };
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Fetch latest Cargo dependencies</span>
+</span></span><span style="display:flex;"><span>        cargoDeps <span style="color:#f92672">=</span> prev<span style="color:#f92672">.</span>rustPlatform<span style="color:#f92672">.</span>fetchCargoVendor {
+</span></span><span style="display:flex;"><span>          <span style="color:#66d9ef">inherit</span> src;
+</span></span><span style="display:flex;"><span>          hash <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;sha256-NYUYQCKG4XWchvuEzzAD+R25Wk0YrHN4ISVtQnhPkcM=&#34;</span>;
+</span></span><span style="display:flex;"><span>        };
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#75715e"># Use OpenSSL cryptography backend as it is currently the only one supporting PQC</span>
+</span></span><span style="display:flex;"><span>        buildInputs <span style="color:#f92672">=</span> oldAttrs<span style="color:#f92672">.</span>buildInputs <span style="color:#f92672">++</span> [ prev<span style="color:#f92672">.</span>openssl ];
+</span></span><span style="display:flex;"><span>        cargoBuildNoDefaultFeatures <span style="color:#f92672">=</span> <span style="color:#66d9ef">true</span>;
+</span></span><span style="display:flex;"><span>        cargoBuildFeatures <span style="color:#f92672">=</span> [ <span style="color:#e6db74">&#34;crypto-openssl&#34;</span> ];
+</span></span><span style="display:flex;"><span>      });
+</span></span><span style="display:flex;"><span>    })
+</span></span><span style="display:flex;"><span>  ];
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div><p>I then <a href="/blog/2026/05/post-quantum-keys-and-sequoia-pgp/#WHERE-LINK" title="Link where">made the tools available</a> to my NixOS environment.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-nix" data-lang="nix"><span style="display:flex;"><span><span style="color:#75715e"># Add packages for Sequoia</span>
+</span></span><span style="display:flex;"><span>home<span style="color:#f92672">.</span>packages <span style="color:#f92672">=</span> <span style="color:#66d9ef">with</span> pkgs; [
+</span></span><span style="display:flex;"><span>  sequoia-sq <span style="color:#75715e"># Command-line interface for Sequoia</span>
+</span></span><span style="display:flex;"><span>  sequoia-git <span style="color:#75715e"># Authenticate changes to VCS repositories</span>
+</span></span><span style="display:flex;"><span>  sequoia-sop <span style="color:#75715e"># Stateless OpenPGP implementation using Sequoia</span>
+</span></span><span style="display:flex;"><span>  sequoia-sqv <span style="color:#75715e"># OpenPGP signature verification tool</span>
+</span></span><span style="display:flex;"><span>  sequoia-wot <span style="color:#75715e"># Sequoia web of trust</span>
+</span></span><span style="display:flex;"><span>  sequoia-chameleon-gnupg <span style="color:#75715e"># GnuPG reimplementation using Sequoia</span>
+</span></span><span style="display:flex;"><span>];
+</span></span></code></pre></div><p>The configuration for GnuPG was removed, but I <a href="/blog/2026/05/post-quantum-keys-and-sequoia-pgp/#LINK-WHERE" title="Where link">kept</a> <code>gpg-agent</code> for anything that relies on it.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-nix" data-lang="nix"><span style="display:flex;"><span>services<span style="color:#f92672">.</span>gpg-agent <span style="color:#f92672">=</span> {
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># Enable GnuPG private key agent</span>
+</span></span><span style="display:flex;"><span>  enable <span style="color:#f92672">=</span> <span style="color:#66d9ef">true</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># Set default pinentry interface</span>
+</span></span><span style="display:flex;"><span>  pinentry<span style="color:#f92672">.</span>package <span style="color:#f92672">=</span> lib<span style="color:#f92672">.</span>mkDefault pkgs<span style="color:#f92672">.</span>pinentry-gnome3;
+</span></span><span style="display:flex;"><span>};
+</span></span></code></pre></div><p>After applying the configuration and verifying that I am using the correct version, I tried importing the key again, which succeeded this time.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash-session" data-lang="bash-session"><span style="display:flex;"><span>[lyuk98@framework:~]$ sq version
+</span></span><span style="display:flex;"><span>sq 1.4.0-pqc.1
+</span></span><span style="display:flex;"><span>using sequoia-openpgp 2.2.0-pqc.1
+</span></span><span style="display:flex;"><span>with cryptographic backend 3.6.1
+</span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>[lyuk98@framework:~]$ sq key import privatekey-dadda93b070d0ba3a01371ec6bd6ec7b61b2859a0dcbb639193130ceb7b1609e.asc
+</span></span><span style="display:flex;"><span>Imported DADDA93B070D0BA3A01371EC6BD6EC7B61B2859A0DCBB639193130CEB7B1609E pr@lyuk98.com &lt;pr@lyuk98.com&gt;
+</span></span><span style="display:flex;"><span>(UNAUTHENTICATED) from privatekey-dadda93b070d0ba3a01371ec6bd6ec7b61b2859a0dcbb639193130ceb7b1609e.asc: new
+</span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>Hint: If this is your key, you should  mark it as a fully trusted introducer:
+</span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>  $ sq pki link authorize --unconstrained \
+</span></span><span style="display:flex;"><span>    --cert=DADDA93B070D0BA3A01371EC6BD6EC7B61B2859A0DCBB639193130CEB7B1609E --all
+</span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>Hint: Otherwise, consider marking it as authenticated:
+</span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>  $ sq pki link add --cert=DADDA93B070D0BA3A01371EC6BD6EC7B61B2859A0DCBB639193130CEB7B1609E --all
+</span></span><span style="display:flex;"><span>Imported 1 new key, updated 0 keys, 0 keys unchanged, 0 errors.
+</span></span><span style="display:flex;"><span>Imported 1 new certificate, updated 0 certificates, 0 certificates unchanged, 0 errors.
+</span></span></code></pre></div>
+<p>As the output suggested, I ran <code>sq pki link authorize</code> to &ldquo;mark it as a fully trusted introducer&rdquo;.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash-session" data-lang="bash-session"><span style="display:flex;"><span>[lyuk98@framework:~]$ sq pki link authorize --unconstrained <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --cert=DADDA93B070D0BA3A01371EC6BD6EC7B61B2859A0DCBB639193130CEB7B1609E --all
+</span></span><span style="display:flex;"><span> - ┌ DADDA93B070D0BA3A01371EC6BD6EC7B61B2859A0DCBB639193130CEB7B1609E
+</span></span><span style="display:flex;"><span>   └ pr@lyuk98.com &lt;pr@lyuk98.com&gt;
+</span></span><span style="display:flex;"><span>   - certification created
+</span></span></code></pre></div><h1 id="using-sequoia-pgp">Using Sequoia PGP</h1>
+<h2 id="encrypting-data-with-sq">Encrypting data with <code>sq</code></h2>
+
+<details open>
+	<summary>The key was ready, and I wanted to try encryption next. I wrote a small file and performed an encryption with <code>sq encrypt</code>.</summary>
+	<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash-session" data-lang="bash-session"><span style="display:flex;"><span>[lyuk98@framework:~]$ systemd-ask-password &gt; document.txt
+</span></span><span style="display:flex;"><span>🔐 Password: ••••••••                
+</span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>[lyuk98@framework:~]$ sq encrypt <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --output document.txt.pgp \
+</span></span><span style="display:flex;"><span>  --for DADDA93B070D0BA3A01371EC6BD6EC7B61B2859A0DCBB639193130CEB7B1609E \
+</span></span><span style="display:flex;"><span>  --signer DADDA93B070D0BA3A01371EC6BD6EC7B61B2859A0DCBB639193130CEB7B1609E \
+</span></span><span style="display:flex;"><span>  document.txt
+</span></span><span style="display:flex;"><span>Please enter the password to decrypt DADDA93B070D0BA3/DADDA93B070D0BA3, pr@lyuk98.com &lt;pr@lyuk98.com&gt; (authenticated): 
+</span></span><span style="display:flex;"><span>Composing a message...
+</span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span> - encrypted for pr@lyuk98.com &lt;pr@lyuk98.com&gt; (authenticated)
+</span></span><span style="display:flex;"><span>   - using DADDA93B070D0BA3A01371EC6BD6EC7B61B2859A0DCBB639193130CEB7B1609E
+</span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span> - signed by pr@lyuk98.com &lt;pr@lyuk98.com&gt; (authenticated)
+</span></span><span style="display:flex;"><span>   - using DADDA93B070D0BA3A01371EC6BD6EC7B61B2859A0DCBB639193130CEB7B1609E
+</span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>[lyuk98@framework:~]$ cat document.txt.pgp
+</span></span><span style="display:flex;"><span>-----BEGIN PGP MESSAGE-----
+</span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>wcPUA4WtxDiulGdrI/c+yxq+LpXUVncmG4ag/oLZHuxZIe7fS+pdIWbk0GUdNdny
+</span></span><span style="display:flex;"><span>5UnbBXh4SCBxc7lMwf/fkxGL+GXbT7LS1bpxEHbZ0UNIpsgSulg/ai3mSotLAnMu
+</span></span><span style="display:flex;"><span>bD8KM5GPQNNYT/64QK5xE+UXFgq8opi51SqX/LHoX/2xDZ3FilesWuiEoAbtOHD2
+</span></span><span style="display:flex;"><span>73sAmsDG2ew0agVgOj7qcKvly93DXuupe4U8RlxsmMwl95l0cAbW1vvMgzQZ61hB
+</span></span><span style="display:flex;"><span>iVjLHEfO+xMtHjsByztlNBgNtED0gcJgseef0ssmCzT+JPs7OFiFhVMzqcXe3Y2d
+</span></span><span style="display:flex;"><span>Kp65Nmh2M8+P4HaZ0s+13t9SHWt4fkwWG2TdbG7D+7s4kSXTFETEx2yWE2XWmPcy
+</span></span><span style="display:flex;"><span>GdGTXwR39SJIIaT96Qmh5pahq6wg1/IXwucsobd6CXS9DFTqq62Pr1wTpzzarTE7
+</span></span><span style="display:flex;"><span>pIMm3h03qR1rxOUtWM78odvshjOwirQCDd0Qat+dmgXpb/rJS/5eTDq9UPzGVnF1
+</span></span><span style="display:flex;"><span>nt2FKBFjYvNnzya2tvLlMUZqsc4JHyZ2NxhOcLVt8eZp9Ekh2B7apk/g+yTFA/MN
+</span></span><span style="display:flex;"><span>pI1o89uUq8G3ikO0Q7D2dpxq6xuflMNoEr07tqJnr7IJyGNS7e0LeWa4S87dgJcy
+</span></span><span style="display:flex;"><span>fEWVCSiFBFHBH9L08nYvYtV/BqHYUzaXiNpr6M7UuqMsfz8E3bK9LRsb2oEIZsZr
+</span></span><span style="display:flex;"><span>gm1lDQFP/Jkw18in3ksx6nLfIhA1CwotQWeZ4XmI08CX0E+zkNXX+bvtqO3bZNyO
+</span></span><span style="display:flex;"><span>qDJj8HSKQ9mt394dGVRjfXErKbf+cQHMbs6oi0hfKxoqbNoocun+GeWK1KnRa5Gv
+</span></span><span style="display:flex;"><span>90I8EaIl/YYaCXRTSdfQP/uHkvLgv1UX3NrD8upIwtZ69PR8lUNhn1mhlgXAwcig
+</span></span><span style="display:flex;"><span>bf6SxxTM1LvLwMYShHO8lEElypWRsWaM9qMnh0LoodDc71/X7Enqo1ZNKmw3lnJu
+</span></span><span style="display:flex;"><span>O2JS6gk/U7Xvk0JzCTGDfuOXAwpPjwenqt3nn2eS4mIWKpE7kmlqJ2vjJpTuwqHh
+</span></span><span style="display:flex;"><span>R697T7Qv/YGcuip8yB6RFajgIs2d1xloOZXzLTXvmmAqxb5hTNKx/0Z0jJOYdMWL
+</span></span><span style="display:flex;"><span>L/5g3S4tZ/mRWYP4MThUdaEkLFaT1bZR2ckVM+LN9WWyOYR/TfWwWDd9y1ujOVUJ
+</span></span><span style="display:flex;"><span>+bagLjUoPSaQWzHJfW7NxZjMeIgK8aJTQHL73Qq2GNtaISBUx88JOnxxi4mJPYqO
+</span></span><span style="display:flex;"><span>CLR2GJYRxkDOZWJdytP1J6E489zGfQ6EWv/xwI3bgEgePlOCmzOW4p1jLJ6vXLuV
+</span></span><span style="display:flex;"><span>f3lsoSJ472EniIss9lws4kyTn/4R4Xelmmh+jCvJwL/og1mD6NqAHS/DfJDtduKW
+</span></span><span style="display:flex;"><span>Z3NQWChI1bDikKgiPk4pjsCjE7LFZgpf2Y7MIztqbNY+4Apb3mKT5EwtYrkkci75
+</span></span><span style="display:flex;"><span>VoTpz27JXyXube8gnWgNPvqyX/O5ihUWddvVDcEPnaBJCz+OIdH/lLe3qh5KOCue
+</span></span><span style="display:flex;"><span>IhycLNpRKr92U+MX6msWeloqwA0YCCkz8lf7FPYpCX6X3qSTG70FNy4ANHOk3JE4
+</span></span><span style="display:flex;"><span>mCbWQrg57fkTbSjH2xSIS069PUFpKm3SzW0Bq/tq78r6LYOaxz0xk+AL49SxbLs7
+</span></span><span style="display:flex;"><span>886oRpRMGyRYFTyW63BcZnCi6innk8vEIsBXU7g0W5EskNwkRAN541lEy7uRU9xS
+</span></span><span style="display:flex;"><span>L5/Avs9Ekl8EcZ7SR5fgVBJoyFzUE5BMe5SZzW3PNE8d/2zdrY+WjDnMe2RauTem
+</span></span><span style="display:flex;"><span>6d/ynqktnN//WLjp/RQSRblUKXySI64PUQKrjtC+3L+fu7GuogUL9il0oNGReD2O
+</span></span><span style="display:flex;"><span>tm54B203QbqV4NqIn4+5fYlF1ZOX4rJBUorTua2PjPSbygEu1+UN0tqGmJ7ikeP+
+</span></span><span style="display:flex;"><span>sWrrTLLjTTpeGY7jZgSmZLcr2HOxXmAPzT5kFXrN663qW7em8LQ1fVvpUaki4tW/
+</span></span><span style="display:flex;"><span>B2otXKOeIsnyOkstWJhMbQjIFcz6TQlNHuFs+F3sm2LhM2+1ZdA160PXVnz8TjBi
+</span></span><span style="display:flex;"><span>AexzqlpzfO8reBpDpfrpbtBdzXpxRDV33Yx3AeseBw1KadxW6B1FCXXGtYXwOZTN
+</span></span><span style="display:flex;"><span>vDDJmwdtBs6nETrG3jSNyyeMnZg0g8oIk3B2Bjwrdc/lINXmmav71qLzwcnFo1Rw
+</span></span><span style="display:flex;"><span>nt27KoxT/AEOz2x/ps4yOjmX3m9sHIIonIYO4U0xlr8Q0F2K4PgQqU4tW9sezl1D
+</span></span><span style="display:flex;"><span>lPRGZSYYKIw0KfynR8nYtK78AR15D9HBwm/rYy9ZQ47C3bpDp0v+apno1ykn4Mkp
+</span></span><span style="display:flex;"><span>MUXUNyuIv2MvoePngbdrE6MC5ylfrGoWQKsZsg9r1bkLz2n8YrAJOE5/i+QoQPeW
+</span></span><span style="display:flex;"><span>eAp7vjghyIhYac4GYaHnrlPsYcfcI5VhwVwmOaLAY+UNwcXMD+IvebGCEYWJvgkJ
+</span></span><span style="display:flex;"><span>f1i+oaO9CFTLRjSkpaFoOTnSGB+/TgKCLm2VjmIBQV/iSCRRWJ666zvEKjG+ipJ1
+</span></span><span style="display:flex;"><span>GqmLBxO5NTodmDfjHOfFUd2ceaNSLUssrAIW9Ns0Lb94zvgSjm7VQXhBa1ZMGgH5
+</span></span><span style="display:flex;"><span>EGigrIQfsy8XH/rT6HTbEDyq7GYJ9BSRWNfvxfmEoB1hpMweWr8rOTSOtz9DfS5E
+</span></span><span style="display:flex;"><span>8vH9MSwKAcPGgHZ/52hg3DKN97aAh88Ntn8VlCUawDefN5cph0qZkz8H2+ZtTYum
+</span></span><span style="display:flex;"><span>WmiU39PJt5Lt9sF6JcCZVoSIG0ytEHizJJPJWUE0LrUo67oJbr6O1k55ymBl5UqA
+</span></span><span style="display:flex;"><span>vd4AB6iUwVQZuFSIite+zZdVmPc218mAs5rFJoHv4rYXdW4FEWybqH+rSesTwhmp
+</span></span><span style="display:flex;"><span>bTQD6r93XC2xA+eNxBNdroLV3/QCVPge2mvvDppyDxzAaLVPmfQf8fBlMK3+8mzQ
+</span></span><span style="display:flex;"><span>KT3ilwCqeDJN8suk5UI2HNyBjN6JVTEymAEc4gQj5wHGQEfFP+xoUPTWKMeRNq4K
+</span></span><span style="display:flex;"><span>hP1NYuh6YvKcLEvmZ8QAMk9Cw2pFEg99PiAbHzJLrnbh5L9N2DzpVG0QFsid+0wJ
+</span></span><span style="display:flex;"><span>QxKk/3N4vwIEBRWIAEZPuuszMkNBAu4WvHq6Z9cjGrvBEfR+KzYSquNw0xMqdVQU
+</span></span><span style="display:flex;"><span>wkBiqBmX15/NFDvhdZcklMRCkhtTXW9r+AjXxSjF1vg8FZZlkDg03AGUqu5phLRS
+</span></span><span style="display:flex;"><span>dqKlnOnh++0iwuwcmHaoRZ5Uigthjk09r99+Au14VHzLaUVqhM3a2gxPDfsCdGJ2
+</span></span><span style="display:flex;"><span>lNWdNTniqRi/53IfHgF+s5nba91z4AeQWP56kuvoRRz0Y7y/LqU1NMWjhVIkMElM
+</span></span><span style="display:flex;"><span>I+rpe6UJAO7GuRnVM7AFlx5VO+jOPvOMD5ZMmUdflE4/aUoLnqeKpURAmTJbUB4O
+</span></span><span style="display:flex;"><span>xEaO+9gpKMJaGDb+R9kiSU546PfgpXNdeEK8uu255FRml1caoKYUG7l3eB6pjMzL
+</span></span><span style="display:flex;"><span>pP1r1aOGB5J0Ckzxim9XCGjjpzq0J9NJysvHZUidrctc6n1VqxcSEZIXJ3/gZClx
+</span></span><span style="display:flex;"><span>AtEZtNVJWTO8FpwYvFVgCBbGXZu9BN3uFbxRQ86ukbMRwiHv/TUSZ0wNIZUoJV2F
+</span></span><span style="display:flex;"><span>z7yqQJb+UjGjRpcXreFfi+hBygH9SE/gVvY2RDFtyvTgfMmEulpy1UuUO5gq46P6
+</span></span><span style="display:flex;"><span>bRQRufgjB3iYJkdfd14igqebOKDSQgtXeih6lF2PwY+3yo5L0gClw/DiKNoSy0v4
+</span></span><span style="display:flex;"><span>A/qPMNWeyfQnjjJoaS3zwmJsmWl7JUaEtPqoE1ZM1tsjZGGbwNCUNxSjm5HTsnIH
+</span></span><span style="display:flex;"><span>6HjwQJ+gNtWap45WKs1HZoKTEgCjKfpSYraYBCimr+sZYXSQPVTfOPHGb5ylwDuc
+</span></span><span style="display:flex;"><span>c37HMAfatzrFJisy3LQCwIaZ1nn7+saO2JZ3wPOzEObW2zx8opdM6AOpQM6tnfC5
+</span></span><span style="display:flex;"><span>FgaVxX2tJodYZqCpUCeKuM1hC7EwEhZNZ6KFR20Plo5/QwTXikG4/SRmtN6Gawpl
+</span></span><span style="display:flex;"><span>f1bodGRbce2QTDqITfW+ScUCLYo4y+yuAQoSMCvh2gWLRMPJ88I3V5jDEalvK7dT
+</span></span><span style="display:flex;"><span>oierFwfsix3WXFMdBWyxlFXnzP3qSo6/4POaIqS95VySPSz15WzxSU9mMggD2M79
+</span></span><span style="display:flex;"><span>UDtNxZcPiSTfmUlHtwtP2MVyn+HsoFbQ3Zq7wdnUcjxAjdbZg4hWmjIFfmzd2I/s
+</span></span><span style="display:flex;"><span>ruIVBG8et26vTyrIjbwgNVvmCLjtbPCfaOl9rwcJyj8R133v3879LtmZX+15ZzKC
+</span></span><span style="display:flex;"><span>JI2smJQpCMxvdXvOksZHa4n/WPXwxC48a1HxQS0LgjofoL9hu5bXISKw2lrz5sMP
+</span></span><span style="display:flex;"><span>EAer3zGzvqj3bzfklQsF2IinjWtaVpgKvae3TzwYFIBV8n6woo8OniOsiWdWYz1c
+</span></span><span style="display:flex;"><span>Wvcoo24fjlKZ7EUTBy+0dViQCT4Bd8MUXbS/pAZcEROoATpXhX1qOl78yDl77PSX
+</span></span><span style="display:flex;"><span>Be0OT5F34s6B9cU42W/XsBiKAVWH9eEPZ4WpGYypStQ596WwrYgXVAdkeP/sETkV
+</span></span><span style="display:flex;"><span>9bp3jZA1jemUIv6Ur24Zkki8iehh03eUyRlZgccqo3NiU+yjzLlwdAqBZu1bnLm+
+</span></span><span style="display:flex;"><span>OTz1wVYPF0jc3fHh/1soJ1aO+r/ybsigrXw0hd3TArS8BOnyXEGKR+mk8zNy/PUE
+</span></span><span style="display:flex;"><span>BOpwSiZ2KEZ0p5eEG3NUGL2J+6+KlzBynlSryAifup6eI0NY+8+8aMX/sz5ftX2d
+</span></span><span style="display:flex;"><span>vmUqc8sIgcOQqkqNaBBaq3XJxEfJAyc9FLYWGgUVH8H30U0yaISE3rq6RpkG7xqf
+</span></span><span style="display:flex;"><span>L+jCJAtsMOZgooiUbeK7uX5Q8oypb4YOdIORCRQqiWaLDatA9Nzhji+Vv+C/8qTY
+</span></span><span style="display:flex;"><span>1AMjaOaKfTh65lyShhoWpZqZiTBuvB/u2w4qnRkokinHc2GtbISW0kZ03HfTxbfX
+</span></span><span style="display:flex;"><span>EgDsC7jqSF8xCMWIY0cLTbBjESaBlTnKT5u3mOhoCFFyPnTilNPslo7UOnIcO0hn
+</span></span><span style="display:flex;"><span>15AyddQ+2zz9/VwwaJa6hkhBsSyYnJCQCaKvroYtNc9KIKgEqoUO2yrFdxI33Arl
+</span></span><span style="display:flex;"><span>mBuD94XDqYbg7CLgO2CR/RJSKqE0nbjdaSsqldmxFeZUN1w4JPhFzak6VfCVR2ox
+</span></span><span style="display:flex;"><span>AFerBR4a5WiTVIsLAGAGQjiDp1v45b7Mi6OXDA+hX8t5NRJJyjgrTSuBMpmCLSR/
+</span></span><span style="display:flex;"><span>Iboc4A+1DD9pjKQ1S9rmDr8zSu8JQPIhS+ec9wdP4bpyPWIdkUv/jjw1+htAVP5y
+</span></span><span style="display:flex;"><span>JWTjf6yAHgW7WbQRqbXfVOv2aw4QHTGuO7OrNBAETaBtbHGaXXzBY0abCF4C2BFi
+</span></span><span style="display:flex;"><span>tqeqkG54po3AplmGPVYPopu6BiDVH0pt5v06cE6fReEeEF1XKO67FW7FVmSVekeJ
+</span></span><span style="display:flex;"><span>EfXU/xn9bjkdQnPKBphLlL9dvikcRFPN48/kZnIzy2pQoXTOtaWXc8GWjSNafm3j
+</span></span><span style="display:flex;"><span>ZnNA0RJieFXScAB2V9d1Tq+e6atwIGcsfYo/rBJTJmPmx4N4P5Oxe3TtjYlmZYrw
+</span></span><span style="display:flex;"><span>pW84ilhWg6zPQ7RalP3sJP8rkWvJC42iB6pw7VCl1lwhw9y6SieGl/zg1ZW0dfFn
+</span></span><span style="display:flex;"><span>xb2TogQx8mADhr3xokUxMMCx2LJoDQ9RniRgMDiaaR5FIHZfHM7B0Xe8pzyj6R8F
+</span></span><span style="display:flex;"><span>FXITr9XT/lDqI8xbJHQGjaJ24dYsj+1JkIYC+pygIdG2Rc8GhqRDBy83ZoVwT7Dg
+</span></span><span style="display:flex;"><span>Cja9V2xnkKX++6LbSZVbR7ulQl+s5p5UUigwW0CDrNKmkz8vhy1yjAgzllRBywsN
+</span></span><span style="display:flex;"><span>BZ/COeilnb3Nakfu89OF/CuSGBMAkSSpXAaeA5x0Im0mFbpIRfkqZU82H6HFjK+7
+</span></span><span style="display:flex;"><span>6jiga1OfzdZFhwkeYBiOaF4+7eAVR86iboUYtyNpMe4pOjy64p+o+AmQOS3Lu89k
+</span></span><span style="display:flex;"><span>cViHTfwPdSgUk2ekVjIJ4NPhoj62WQCTtYdr1WLAH8qeFIAjkQtgFB4AX0YPO/1C
+</span></span><span style="display:flex;"><span>9V1GoTtieBqwlzd/DPa7GLfzhLPFKU0PK1H5xHChmQn00WbUQvafV0YwF+gfgja/
+</span></span><span style="display:flex;"><span>kdS37GzaUrJ0IXobcbW+eiFcIAyTAixB2ppa9whSZmbTljCt4ZNlHPv8oY5/GMoo
+</span></span><span style="display:flex;"><span>fNyK6ygLpwpLir5SMqiLW1OgDM14jwnuJkB6zvFmKHvsuicT1AtZqPEe2ZLWVFen
+</span></span><span style="display:flex;"><span>SVvgZ4KHAlm9hX487plG/CLf5OnqJ7reZtUkzpNlsuhQw8fOBkBwlSs8b+lvQDLj
+</span></span><span style="display:flex;"><span>7PHHYJekm0q++tP9aRXnG6HYhK8owXex2IPbm4wRTkCb3pR2kwVmye6N3EP/oiM3
+</span></span><span style="display:flex;"><span>2XJkbKyenOShP5whdA6I086wxpEQ9PZY3xC+Qi+1fCao/4G6t322ceq+LZCQ+A3V
+</span></span><span style="display:flex;"><span>cyOaqPaIJr66KgaVE0JcYexWFAaRUVl9ByivmeO8JP3N0KdTiNFUg7pC8BfSxQ/N
+</span></span><span style="display:flex;"><span>NIxOXnT4B7otYA7uAq2LRq0HasnKI8KWOFKeSqUCWX6CPyZdiZHsIuAtsilKPKfW
+</span></span><span style="display:flex;"><span>DtYEe5HVjLLLbndgXPfYpFkaqUqlJ8vA7Q7yXyOp19YnPbNOMB+fnJ3mNyXYVzaM
+</span></span><span style="display:flex;"><span>yVGRvCQ6X9do/HjNmp3kCIlc842eYIfX9k/QXAEuzbF3/1Rzl5rH24xY1a8WZCIi
+</span></span><span style="display:flex;"><span>sevR0mfyUA==
+</span></span><span style="display:flex;"><span>=QefM
+</span></span><span style="display:flex;"><span>-----END PGP MESSAGE-----
+</span></span></code></pre></div></details>
+
+<p>I was initially surprised by the size of what appeared to be an encryption overhead. Following the previous command, the decryption was next, revealing the plaintext <code>password</code> as a result.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash-session" data-lang="bash-session"><span style="display:flex;"><span>[lyuk98@framework:~]$ sq decrypt --output decrypted.txt document.txt.pgp
+</span></span><span style="display:flex;"><span>Please enter the password to decrypt 85ADC438AE94676B, pr@lyuk98.com &lt;pr@lyuk98.com&gt; (authenticated) (blank to skip): 
+</span></span><span style="display:flex;"><span>Encrypted using AES-256
+</span></span><span style="display:flex;"><span>Authenticating DADDA93B070D0BA3A01371EC6BD6EC7B61B2859A0DCBB639193130CEB7B1609E (pr@lyuk98.com
+</span></span><span style="display:flex;"><span>&lt;pr@lyuk98.com&gt;) using the web of trust:
+</span></span><span style="display:flex;"><span>  Fully authenticated (120 of 120) DADDA93B070D0BA3A01371EC6BD6EC7B61B2859A0DCBB639193130CEB7B1609E,
+</span></span><span style="display:flex;"><span>  pr@lyuk98.com &lt;pr@lyuk98.com&gt;
+</span></span><span style="display:flex;"><span>    ◯─┬ 6887A438706BAE97C40556E7C3F234E3B569B03A
+</span></span><span style="display:flex;"><span>    │ └ (Local Trust Root)
+</span></span><span style="display:flex;"><span>    │
+</span></span><span style="display:flex;"><span>    │  certified the following binding on 2026‑05‑21 as a meta-introducer (depth: unconstrained)
+</span></span><span style="display:flex;"><span>    │
+</span></span><span style="display:flex;"><span>    └─┬ DADDA93B070D0BA3A01371EC6BD6EC7B61B2859A0DCBB639193130CEB7B1609E
+</span></span><span style="display:flex;"><span>      └ pr@lyuk98.com &lt;pr@lyuk98.com&gt;
+</span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>  Authenticated signature made by DADDA93B070D0BA3A01371EC6BD6EC7B61B2859A0DCBB639193130CEB7B1609E
+</span></span><span style="display:flex;"><span>  (pr@lyuk98.com &lt;pr@lyuk98.com&gt;)
+</span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>Decrypted by DADDA93B070D0BA3A01371EC6BD6EC7B61B2859A0DCBB639193130CEB7B1609E, pr@lyuk98.com
+</span></span><span style="display:flex;"><span>&lt;pr@lyuk98.com&gt; (authenticated)
+</span></span><span style="display:flex;"><span>1 authenticated signature.
+</span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>[lyuk98@framework:~]$ cat decrypted.txt
+</span></span><span style="display:flex;"><span>password
+</span></span></code></pre></div><h2 id="authenticating-commits-with-sequoia-git">Authenticating commits with Sequoia <code>git</code></h2>
+<p>I have always <a href="https://git-scm.com/book/en/v2/Git-Tools-Signing-Your-Work" title="Git - Signing Your Work">signed my Git commits</a> ever since I created my first OpenPGP key. Nobody forced me to do so, but I felt it was important to be able to verify that the commits were not tampered with in any way. As I applied the practice to all my personal projects, some <a href="https://git-scm.com/book/en/v2/Customizing-Git-Git-Configuration" title="Git - Git Configuration">Git configuration</a> settings were set in advance for convenience.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash-session" data-lang="bash-session"><span style="display:flex;"><span>[lyuk98@framework:~]$ git config list --global | grep sign
+</span></span><span style="display:flex;"><span>commit.gpgsign=true
+</span></span><span style="display:flex;"><span>tag.gpgsign=true
+</span></span><span style="display:flex;"><span>user.signingkey=270CB11B1189E79A17DCB7831BDAFDC5D60E735C
+</span></span></code></pre></div><p>And while being introduced to Sequoia, I found an interesting project: <a href="https://sequoia-pgp.gitlab.io/sequoia-git/" title="Sequoia git">Sequoia <code>git</code></a>.</p>
+<blockquote cite="https://sequoia-pgp.gitlab.io/sequoia-git/"><p><strong>Sequoia git</strong> is a system to authenticate changes to a VCS repository. A project embeds a signing policy in their git repository, which says who is allowed to add commits, make releases, and modify the policy. <code>sq-git log</code> can then authenticate a range of commits using the embedded policy.</p>
+</blockquote>
+<p>It was interesting, as I could apparently verify not only that the commits were signed, but also that they were signed by trusted contributors.</p>
+
+<details open>
+	<summary>Firstly, though, I <a href="/blog/2026/05/post-quantum-keys-and-sequoia-pgp/#LINK-WHERE" title="Where link">configured</a> what Git uses for signing commits and tags. Instead of GnuPG, its reimplementation named <a href="https://gitlab.com/sequoia-pgp/sequoia-chameleon-gnupg" title="sequoia-pgp / sequoia-chameleon-gnupg · GitLab">Chameleon</a> was used.</summary>
+	<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-nix" data-lang="nix"><span style="display:flex;"><span>programs<span style="color:#f92672">.</span>git <span style="color:#f92672">=</span> {
+</span></span><span style="display:flex;"><span>  <span style="color:#75715e"># Use GnuPG-compatible Sequoia Chameleon for signing commits</span>
+</span></span><span style="display:flex;"><span>  signing<span style="color:#f92672">.</span>signer <span style="color:#f92672">=</span> lib<span style="color:#f92672">.</span>getExe pkgs<span style="color:#f92672">.</span>sequoia-chameleon-gnupg;
+</span></span><span style="display:flex;"><span>};
+</span></span></code></pre></div></details>
+
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash-session" data-lang="bash-session"><span style="display:flex;"><span>[lyuk98@framework:~]$ git config list --global | grep openpgp
+</span></span><span style="display:flex;"><span>gpg.format=openpgp
+</span></span><span style="display:flex;"><span>gpg.openpgp.program=/nix/store/wd6m7najxjxfchqh0d3m9mbcykczhsj7-sequoia-chameleon-gnupg-0.13.1/bin/gpg-sq
+</span></span></code></pre></div><p>With that taken care of, starting with <a href="https://github.com/lyuk98/nixos-config" title="lyuk98/nixos-config: NixOS configurations">my repository for NixOS configuration</a>, I ran <code>sq-git policy authorize</code> to add myself as a contributor. The fingerprint of the <a href="https://openpgpkey.lyuk98.com/.well-known/openpgpkey/lyuk98.com/hu/k1cpuqmq4kb1hbfjbtfcfk5t9bw5fx6h">existing key</a> (that was used to sign <em>all</em> of my commits there) was supplied with the <code>--cert</code> option.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash-session" data-lang="bash-session"><span style="display:flex;"><span>[lyuk98@framework:~/nixos-config]$ sq-git policy authorize <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex;"><span>  --project-maintainer \
+</span></span><span style="display:flex;"><span>  --cert 270CB11B1189E79A17DCB7831BDAFDC5D60E735C \
+</span></span><span style="display:flex;"><span>  lyuk98
+</span></span><span style="display:flex;"><span>  - User lyuk98 was added.
+</span></span><span style="display:flex;"><span>  - User lyuk98 was granted the right sign-commit.
+</span></span><span style="display:flex;"><span>  - User lyuk98 was granted the right sign-tag.
+</span></span><span style="display:flex;"><span>  - User lyuk98 was granted the right sign-archive.
+</span></span><span style="display:flex;"><span>  - User lyuk98 was granted the right add-user.
+</span></span><span style="display:flex;"><span>  - User lyuk98 was granted the right retire-user.
+</span></span><span style="display:flex;"><span>  - User lyuk98 was granted the right audit.
+</span></span><span style="display:flex;"><span>  - User lyuk98: new certificate 270CB11B1189E79A17DCB7831BDAFDC5D60E735C.
+</span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>[lyuk98@framework:~/nixos-config]$ git add openpgp-policy.toml
+</span></span><span style="display:flex;"><span><span style="color:#960050;background-color:#1e0010">
+</span></span></span><span style="display:flex;"><span>[lyuk98@framework:~/nixos-config]$ git commit --message <span style="color:#e6db74">&#34;Add OpenPGP signing policy&#34;</span>
+</span></span></code></pre></div><p>After committing the policy document, I first set the trust root, which is the start of a range of commits that I wish to verify, to <a href="https://github.com/lyuk98/nixos-config/commit/a1d2d2fae42ae6155955422cf937b6442430cb44" title="Create NixOS configuration · lyuk98/nixos-config@a1d2d2f">the first commit</a> made to the repository.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash-session" data-lang="bash-session"><span style="display:flex;"><span>[lyuk98@framework:~/nixos-config]$ git config set sequoia.trustRoot a1d2d2fae42ae6155955422cf937b6442430cb44
+</span></span></code></pre></div><p>By running <code>sq-git log</code>, I could then verify that everything from the trust root was signed with the specified certificate.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash-session" data-lang="bash-session"><span style="display:flex;"><span>[lyuk98@framework:~/nixos-config]$ sq-git log --policy-file openpgp-policy.toml
+</span></span><span style="display:flex;"><span>Verified that there is an authenticated path from the trust root
+</span></span><span style="display:flex;"><span>a1d2d2fae42ae6155955422cf937b6442430cb44 to 45fd0dd46007157638b3dd394e1b894e089c9464.
+</span></span></code></pre></div><p>Omitting <code>--policy-file</code> did not work, surprisingly, even though the default policy document it should look for is <code>openpgp-policy.toml</code>.</p>
+<h1 id="closing-thoughts">Closing thoughts</h1>
+<p>After learning about the &ldquo;schism&rdquo; that I have <a href="/blog/2026/05/post-quantum-keys-and-sequoia-pgp/#openpgp-v6-and-librepgp" title="Post-quantum keys and Sequoia PGP">previously mentioned</a>, the new post-quantum key did not yet look like a perfect replacement for my existing keys, at least not in the foreseeable future. It was troubling, as fragmented and competing standards would not help end-to-end encrypted email communication reach a wider audience.</p>
+<p>As a result, I decided to continue using my previous set of keys for the time being. The reasons were:</p>
+<ul>
+<li>Elliptic-curve cryptography is currently not considered insecure</li>
+<li>The aforementioned &ldquo;harvest now, decrypt later&rdquo; attack is not the most relevant threat to me</li>
+<li>Inconveniences introduced by OpenPGP v6 keys currently outweigh the potential security benefits in my case</li>
+</ul>
+<p>It was unfortunate, but I do not think everything I have done so far was for nothing. Before I worked on this, GnuPG was pretty much synonymous with OpenPGP to me; with Sequoia PGP, I realised the importance of recognising different implementations of the encryption standard. Furthermore, I now have a way to easily verify that my commits are signed according to the set rules.</p>
+<p>My primary OpenPGP key can be discovered via <a href="https://docs.keyoxide.org/wiki/web-key-directory/" title="Web Key Directory — Keyoxide Docs">Web Key Directory (WKD)</a>, which in turn directs to the public key <a href="https://openpgpkey.lyuk98.com/.well-known/openpgpkey/lyuk98.com/hu/k1cpuqmq4kb1hbfjbtfcfk5t9bw5fx6h">hosted at my server</a>. Its fingerprint is as follows:</p>
+<pre tabindex="0"><code>270C B11B 1189 E79A 17DC  B783 1BDA FDC5 D60E 735C
+</code></pre><div class="footnotes" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn:1">
+<p>Technically, GnuPG implements the now-obsolete standard, <a href="https://www.ietf.org/rfc/rfc4880.txt">RFC 4880</a>. More on that is discussed <a href="/blog/2026/05/post-quantum-keys-and-sequoia-pgp/#openpgp-v6-and-librepgp" title="Post-quantum keys and Sequoia PGP">in the later part</a> of this post.&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+]]></content:encoded>
+    </item>
     <item>
       <title>Building a homelab (#2) - Setting up Argo CD</title>
       <link>https://lyuk98.com/blog/2026/04/building-a-homelab-2-setting-up-argo-cd/</link>
@@ -38,7 +422,7 @@
 <p>With how (somewhat) effortless installing <a href="https://helm.sh/" title="Helm">Helm</a> charts with <a href="https://developer.hashicorp.com/terraform" title="Terraform | HashiCorp Developer">Terraform</a>/<a href="https://opentofu.org/" title="OpenTofu">OpenTofu</a> was, I initially considered using the infrastructure-as-code tool to deploy just about everything. However, I then realised that:</p>
 <ul>
 <li>not everything is packaged as Helm charts</li>
-<li>applying some manifests with Terraform/OpenTofu can be problematic, especially if the resource in question is a <a href="https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/" title="Extend the Kubernetes API with CustomResourceDefinitions | Kubernetes"><code>CustomResourceDefinition</code></a> (CRD) object</li>
+<li>if the <a href="https://search.opentofu.org/provider/hashicorp/kubernetes/v3.0.1" title="Provider: Kubernetes - hashicorp/kubernetes - OpenTofu Registry">Kubernetes provider</a> is used as an alternative to Helm, applying some manifests with Terraform/OpenTofu can be problematic, especially if the resource in question is a <a href="https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/" title="Extend the Kubernetes API with CustomResourceDefinitions | Kubernetes"><code>CustomResourceDefinition</code></a> (CRD) object</li>
 </ul>
 <p>The reason for the latter is that the <a href="https://search.opentofu.org/provider/hashicorp/kubernetes/v3.0.1/docs/resources/manifest" title="Kubernetes: kubernetes_manifest - hashicorp/kubernetes - OpenTofu Registry"><code>kubernetes_manifest</code> resource</a> from the <a href="https://search.opentofu.org/provider/hashicorp/kubernetes/v3.0.1" title="Provider: Kubernetes - hashicorp/kubernetes - OpenTofu Registry">Kubernetes provider</a> requires the cluster to be already set up prior to planning.</p>
 <blockquote cite="https://search.opentofu.org/provider/hashicorp/kubernetes/v3.0.1/docs/resources/manifest"><p>This resource requires API access during planning time. This means the cluster has to be accessible at plan time and thus cannot be created in the same apply operation. We recommend only using this resource for custom resources or resources not yet fully supported by the provider.</p>
@@ -56,8 +440,8 @@
 </span></span></span><span style="display:flex;"><span>[lyuk98@framework:~]$ talosctl shutdown
 </span></span></code></pre></div>
 <details>
-  <summary>I then removed the device&rsquo;s cover, like I have previously done.</summary>
-  <blockquote cite="/blog/2025/11/building-a-project-2-preparing-a-server/#disconnecting-the-battery"><p>First, I removed eight screws from the bottom of the laptop.</p>
+	<summary>I then removed the device&rsquo;s cover, like I have previously done.</summary>
+	<blockquote cite="/blog/2025/11/building-a-project-2-preparing-a-server/#disconnecting-the-battery"><p>First, I removed eight screws from the bottom of the laptop.</p>
 <p><img alt="The laptop flipped upside down" loading="lazy" src="https://images.lyuk98.com/1a0e87a5-f35c-4bde-8f14-abf0073d7ad0.avif"></p>
 <p>The flap in the middle was then opened, and a screw hidden underneath was removed.</p>
 <p><img alt="A flap in the middle of the laptop&rsquo;s bottom cover is partially opened, with a screwdriver keeping it from closing. The screwdriver is placed on top of a screw underneath the flap." loading="lazy" src="https://images.lyuk98.com/5d43cbe9-0b19-4634-91c0-3950c54625bf.avif"></p>
@@ -713,15 +1097,15 @@ bucket = &#34;opentofu-state-kubernetes&#34;
 </span></span><span style="display:flex;"><span>  - <span style="color:#ae81ff">letsencrypt.yaml</span>
 </span></span></code></pre></div><p>Cluster-wide issuer objects using DNS-01 challenges were then defined, where <a href="https://github.com/lyuk98/argocd-kubernetes/blob/8116239483ee68c4310e270478cb0d8d1f6682fb/cert-manager/letsencrypt-staging.yaml" title="argocd-kubernetes/cert-manager/letsencrypt-staging.yaml at 8116239483ee68c4310e270478cb0d8d1f6682fb · lyuk98/argocd-kubernetes"><code>letsencrypt-staging.yaml</code></a> uses <a href="https://letsencrypt.org/docs/staging-environment/" title="Staging Environment - Let&#39;s Encrypt">the staging environment from Let&rsquo;s Encrypt</a>.</p>
 <table>
-  <thead>
-      <tr>
-          <th><a href="https://github.com/lyuk98/argocd-kubernetes/blob/8116239483ee68c4310e270478cb0d8d1f6682fb/cert-manager/letsencrypt-staging.yaml" title="argocd-kubernetes/cert-manager/letsencrypt-staging.yaml at 8116239483ee68c4310e270478cb0d8d1f6682fb · lyuk98/argocd-kubernetes"><code>letsencrypt-staging.yaml</code></a></th>
-          <th><a href="https://github.com/lyuk98/argocd-kubernetes/blob/8116239483ee68c4310e270478cb0d8d1f6682fb/cert-manager/letsencrypt.yaml" title="argocd-kubernetes/cert-manager/letsencrypt.yaml at 8116239483ee68c4310e270478cb0d8d1f6682fb · lyuk98/argocd-kubernetes"><code>letsencrypt.yaml</code></a></th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">cert-manager.io/v1</span>
+	<thead>
+			<tr>
+					<th><a href="https://github.com/lyuk98/argocd-kubernetes/blob/8116239483ee68c4310e270478cb0d8d1f6682fb/cert-manager/letsencrypt-staging.yaml" title="argocd-kubernetes/cert-manager/letsencrypt-staging.yaml at 8116239483ee68c4310e270478cb0d8d1f6682fb · lyuk98/argocd-kubernetes"><code>letsencrypt-staging.yaml</code></a></th>
+					<th><a href="https://github.com/lyuk98/argocd-kubernetes/blob/8116239483ee68c4310e270478cb0d8d1f6682fb/cert-manager/letsencrypt.yaml" title="argocd-kubernetes/cert-manager/letsencrypt.yaml at 8116239483ee68c4310e270478cb0d8d1f6682fb · lyuk98/argocd-kubernetes"><code>letsencrypt.yaml</code></a></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">cert-manager.io/v1</span>
 </span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">ClusterIssuer</span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
@@ -741,7 +1125,7 @@ bucket = &#34;opentofu-state-kubernetes&#34;
 </span></span><span style="display:flex;"><span>            <span style="color:#f92672">apiTokenSecretRef</span>:
 </span></span><span style="display:flex;"><span>              <span style="color:#f92672">name</span>: <span style="color:#ae81ff">cloudflare-api-token</span>
 </span></span><span style="display:flex;"><span>              <span style="color:#f92672">key</span>: <span style="color:#ae81ff">api-token</span></span></span></code></pre></div></td>
-          <td><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">cert-manager.io/v1</span>
+					<td><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">cert-manager.io/v1</span>
 </span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">ClusterIssuer</span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
@@ -761,8 +1145,8 @@ bucket = &#34;opentofu-state-kubernetes&#34;
 </span></span><span style="display:flex;"><span>            <span style="color:#f92672">apiTokenSecretRef</span>:
 </span></span><span style="display:flex;"><span>              <span style="color:#f92672">name</span>: <span style="color:#ae81ff">cloudflare-api-token</span>
 </span></span><span style="display:flex;"><span>              <span style="color:#f92672">key</span>: <span style="color:#ae81ff">api-token</span></span></span></code></pre></div></td>
-      </tr>
-  </tbody>
+			</tr>
+	</tbody>
 </table>
 <p>The email (<code>spec.acme.email</code>) was set to blank, which OpenTofu <a href="/blog/2026/04/building-a-homelab-2-setting-up-argo-cd/#application-cert-manager" title="Building a homelab (#2) - Setting up Argo CD">will later patch</a>. Aside from that, <a href="https://letsencrypt.org/docs/profiles/#shortlived" title="Profiles - Let&#39;s Encrypt">the shortlived profile</a> was to be used for issuing certificates; just 160 hours of validity period was not an issue to me, since everything was going to be automated anyway.</p>
 <h4 id="kustomization-tailscale"><code>Kustomization</code>: Tailscale</h4>
@@ -839,15 +1223,15 @@ bucket = &#34;opentofu-state-kubernetes&#34;
 <h4 id="kustomization-argo-cd"><code>Kustomization</code>: Argo CD</h4>
 <p>For Argo CD, two resources that <a href="https://github.com/lyuk98/argocd-kubernetes/blob/8116239483ee68c4310e270478cb0d8d1f6682fb/argocd/kustomization.yaml"><code>kustomization.yaml</code></a> includes are <a href="https://gateway-api.sigs.k8s.io/api-types/httproute/" title="HTTPRoute - Kubernetes Gateway API"><code>HTTPRoute</code></a> and <a href="https://gateway-api.sigs.k8s.io/api-types/grpcroute/" title="GRPCRoute - Kubernetes Gateway API"><code>GRPCRoute</code></a> that Argo CD wrote about <a href="https://argo-cd.readthedocs.io/en/release-3.3/operator-manual/ingress/#cilium-gateway-api-example" title="Ingress Configuration - Argo CD - Declarative GitOps CD for Kubernetes">in their documentation</a>.</p>
 <table>
-  <thead>
-      <tr>
-          <th><a href="https://github.com/lyuk98/argocd-kubernetes/blob/8116239483ee68c4310e270478cb0d8d1f6682fb/argocd/argocd-http-route.yaml" title="argocd-kubernetes/argocd/argocd-http-route.yaml at 8116239483ee68c4310e270478cb0d8d1f6682fb · lyuk98/argocd-kubernetes"><code>argocd-http-route.yaml</code></a></th>
-          <th><a href="https://github.com/lyuk98/argocd-kubernetes/blob/8116239483ee68c4310e270478cb0d8d1f6682fb/argocd/argocd-grpc-route.yaml" title="argocd-kubernetes/argocd/argocd-grpc-route.yaml at 8116239483ee68c4310e270478cb0d8d1f6682fb · lyuk98/argocd-kubernetes"><code>argocd-grpc-route.yaml</code></a></th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#75715e"># Gateway API - HTTPRoute</span>
+	<thead>
+			<tr>
+					<th><a href="https://github.com/lyuk98/argocd-kubernetes/blob/8116239483ee68c4310e270478cb0d8d1f6682fb/argocd/argocd-http-route.yaml" title="argocd-kubernetes/argocd/argocd-http-route.yaml at 8116239483ee68c4310e270478cb0d8d1f6682fb · lyuk98/argocd-kubernetes"><code>argocd-http-route.yaml</code></a></th>
+					<th><a href="https://github.com/lyuk98/argocd-kubernetes/blob/8116239483ee68c4310e270478cb0d8d1f6682fb/argocd/argocd-grpc-route.yaml" title="argocd-kubernetes/argocd/argocd-grpc-route.yaml at 8116239483ee68c4310e270478cb0d8d1f6682fb · lyuk98/argocd-kubernetes"><code>argocd-grpc-route.yaml</code></a></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#75715e"># Gateway API - HTTPRoute</span>
 </span></span><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">gateway.networking.k8s.io/v1</span>
 </span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">HTTPRoute</span>
 </span></span><span style="display:flex;"><span>
@@ -868,7 +1252,7 @@ bucket = &#34;opentofu-state-kubernetes&#34;
 </span></span><span style="display:flex;"><span>        - <span style="color:#f92672">path</span>:
 </span></span><span style="display:flex;"><span>            <span style="color:#f92672">type</span>: <span style="color:#ae81ff">PathPrefix</span>
 </span></span><span style="display:flex;"><span>            <span style="color:#f92672">value</span>: <span style="color:#ae81ff">/</span></span></span></code></pre></div></td>
-          <td><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#75715e"># Gateway API - GRPCRoute</span>
+					<td><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#75715e"># Gateway API - GRPCRoute</span>
 </span></span><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">gateway.networking.k8s.io/v1</span>
 </span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">GRPCRoute</span>
 </span></span><span style="display:flex;"><span>
@@ -890,8 +1274,8 @@ bucket = &#34;opentofu-state-kubernetes&#34;
 </span></span><span style="display:flex;"><span>            - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">Content-Type</span>
 </span></span><span style="display:flex;"><span>              <span style="color:#f92672">type</span>: <span style="color:#ae81ff">RegularExpression</span>
 </span></span><span style="display:flex;"><span>              <span style="color:#f92672">value</span>: <span style="color:#e6db74">&#34;^application/grpc.*$&#34;</span></span></span></code></pre></div></td>
-      </tr>
-  </tbody>
+			</tr>
+	</tbody>
 </table>
 <p>The routes were set to use the Tailscale <code>Gateway</code>. The <code>hostnames</code> properties were later to be filled by OpenTofu.</p>
 <h3 id="appproject-and-application"><code>AppProject</code> and <code>Application</code></h3>
@@ -1376,8 +1760,8 @@ bucket = &#34;opentofu-state-kubernetes&#34;
 <p>The graph became complex to the point where it essentially became incomprehensible. To understand the application flow better, I read the code and wrote what would be done in each step of <code>tofu apply</code>.</p>
 
 <details open>
-  <summary><strong>Step 1</strong></summary>
-  <ul>
+	<summary><strong>Step 1</strong></summary>
+	<ul>
 <li>The following providers are set up:
 <ul>
 <li><code>provider &quot;cloudflare&quot;</code></li>
@@ -1393,8 +1777,8 @@ bucket = &#34;opentofu-state-kubernetes&#34;
 
 
 <details open>
-  <summary><strong>Step 2</strong></summary>
-  <ul>
+	<summary><strong>Step 2</strong></summary>
+	<ul>
 <li><code>data.cloudflare_zone.default</code> retrieves information about the specified Cloudflare zone</li>
 <li><code>random_password.talos_encryption_passphrase_xps13</code> generates storage encryption passphrase for XPS 13</li>
 <li>OAuth clients from Tailscale are generated for Kubernetes operator as well as Talos Linux nodes:
@@ -1410,8 +1794,8 @@ bucket = &#34;opentofu-state-kubernetes&#34;
 
 
 <details open>
-  <summary><strong>Step 3</strong></summary>
-  <ul>
+	<summary><strong>Step 3</strong></summary>
+	<ul>
 <li><code>data.talos_machine_configuration.controlplane</code> prepares machine configuration for control plane nodes</li>
 <li><code>data.talos_image_factory_urls.xps13</code> makes URLs for the Image Factory schematic (for XPS 13) available</li>
 </ul>
@@ -1419,24 +1803,24 @@ bucket = &#34;opentofu-state-kubernetes&#34;
 
 
 <details open>
-  <summary><strong>Step 4</strong></summary>
-  <ul>
+	<summary><strong>Step 4</strong></summary>
+	<ul>
 <li><code>talos_machine_configuration_apply.xps13</code> applies configuration to XPS 13, installing Talos Linux</li>
 </ul>
 </details>
 
 
 <details open>
-  <summary><strong>Step 5</strong></summary>
-  <ul>
+	<summary><strong>Step 5</strong></summary>
+	<ul>
 <li><code>data.tailscale_device.xps13</code> waits until the node connects to the tailnet, then retrieves its information</li>
 </ul>
 </details>
 
 
 <details open>
-  <summary><strong>Step 6</strong></summary>
-  <ul>
+	<summary><strong>Step 6</strong></summary>
+	<ul>
 <li>The following DNS records for the Talos Linux nodes are added:
 <ul>
 <li><code>cloudflare_dns_record.xps13_a</code></li>
@@ -1449,8 +1833,8 @@ bucket = &#34;opentofu-state-kubernetes&#34;
 
 
 <details open>
-  <summary><strong>Step 7</strong></summary>
-  <ul>
+	<summary><strong>Step 7</strong></summary>
+	<ul>
 <li><code>time_sleep.dns_ready</code> waits while DNS records propagate</li>
 <li><code>data.talos_client_configuration.kubernetes</code> generates <code>talosconfig</code> that can be used to access Talos Linux nodes via <code>talosctl</code></li>
 </ul>
@@ -1458,8 +1842,8 @@ bucket = &#34;opentofu-state-kubernetes&#34;
 
 
 <details open>
-  <summary><strong>Step 8</strong></summary>
-  <ul>
+	<summary><strong>Step 8</strong></summary>
+	<ul>
 <li><code>terraform_data.dns_ready</code> checks, and optionally waits, for DNS propagation</li>
 <li><code>local_sensitive_file.talosconfig</code> writes generated <code>talosconfig</code> to the local file system</li>
 </ul>
@@ -1467,16 +1851,16 @@ bucket = &#34;opentofu-state-kubernetes&#34;
 
 
 <details open>
-  <summary><strong>Step 9</strong></summary>
-  <ul>
+	<summary><strong>Step 9</strong></summary>
+	<ul>
 <li><code>talos_cluster_kubeconfig.kubernetes</code> generates <code>kubeconfig</code> for accessing the Kubernetes cluster via <code>kubectl</code></li>
 </ul>
 </details>
 
 
 <details open>
-  <summary><strong>Step 10</strong></summary>
-  <ul>
+	<summary><strong>Step 10</strong></summary>
+	<ul>
 <li>The following providers are set up using generated <code>kubeconfig</code>:
 <ul>
 <li><code>provider &quot;helm&quot;</code></li>
@@ -1490,8 +1874,8 @@ bucket = &#34;opentofu-state-kubernetes&#34;
 
 
 <details open>
-  <summary><strong>Step 11</strong></summary>
-  <ul>
+	<summary><strong>Step 11</strong></summary>
+	<ul>
 <li>Four Kubernetes <code>Namespace</code> resources are created:
 <ul>
 <li><code>kubernetes_namespace_v1.argocd</code></li>
@@ -1506,8 +1890,8 @@ bucket = &#34;opentofu-state-kubernetes&#34;
 
 
 <details open>
-  <summary><strong>Step 12</strong></summary>
-  <ul>
+	<summary><strong>Step 12</strong></summary>
+	<ul>
 <li><code>kustomization_resource.gateway_api_p0</code> applies Gateway API resources with <code>kind</code> <code>Namespace</code> and <code>CustomResourceDefinition</code></li>
 <li><code>kubernetes_secret_v1.cloudflare_api_token</code> creates Kubernetes <code>Secret</code> containing Cloudflare API token</li>
 </ul>
@@ -1515,32 +1899,32 @@ bucket = &#34;opentofu-state-kubernetes&#34;
 
 
 <details open>
-  <summary><strong>Step 13</strong></summary>
-  <ul>
+	<summary><strong>Step 13</strong></summary>
+	<ul>
 <li><code>kustomization_resource.gateway_api_p1</code> applies Gateway API resources with <code>kind</code> other than <code>Namespace</code>, <code>CustomResourceDefinition</code>, <code>MutatingWebhookConfiguration</code>, and <code>ValidatingWebhookConfiguration</code></li>
 </ul>
 </details>
 
 
 <details open>
-  <summary><strong>Step 14</strong></summary>
-  <ul>
+	<summary><strong>Step 14</strong></summary>
+	<ul>
 <li><code>kustomization_resource.gateway_api_p2</code> applies remaining Gateway API resources</li>
 </ul>
 </details>
 
 
 <details open>
-  <summary><strong>Step 15</strong></summary>
-  <ul>
+	<summary><strong>Step 15</strong></summary>
+	<ul>
 <li><code>helm_release.cilium</code> installs Helm chart for Cilium</li>
 </ul>
 </details>
 
 
 <details open>
-  <summary><strong>Step 16</strong></summary>
-  <ul>
+	<summary><strong>Step 16</strong></summary>
+	<ul>
 <li>The following Helm charts are installed:
 <ul>
 <li><code>helm_release.argocd</code></li>
@@ -1554,32 +1938,32 @@ bucket = &#34;opentofu-state-kubernetes&#34;
 
 
 <details open>
-  <summary><strong>Step 17</strong></summary>
-  <ul>
+	<summary><strong>Step 17</strong></summary>
+	<ul>
 <li><code>helm_release.argocd_project</code> sets up an Argo CD <code>AppProject</code></li>
 </ul>
 </details>
 
 
 <details open>
-  <summary><strong>Step 18</strong></summary>
-  <ul>
+	<summary><strong>Step 18</strong></summary>
+	<ul>
 <li><code>helm_release.argocd_cert_manager</code> creates an Argo CD <code>Application</code> for <code>ClusterIssuer</code> resources</li>
 </ul>
 </details>
 
 
 <details open>
-  <summary><strong>Step 19</strong></summary>
-  <ul>
+	<summary><strong>Step 19</strong></summary>
+	<ul>
 <li><code>helm_release.argocd_tailscale</code> creates an Argo CD <code>Application</code> for Tailscale-related Gateway API configurations</li>
 </ul>
 </details>
 
 
 <details open>
-  <summary><strong>Step 20</strong></summary>
-  <ul>
+	<summary><strong>Step 20</strong></summary>
+	<ul>
 <li><code>helm_release.argocd_application</code> creates an Argo CD <code>Application</code> for setting up routes to Argo CD itself</li>
 </ul>
 </details>
@@ -1872,52 +2256,52 @@ www.lyuk98.com
 </picture>
 <p>When it was done, I went to my DNS provider, Cloudflare. From there, I added <a href="https://docs.codeberg.org/codeberg-pages/using-custom-domain/#option-3%3A-a%2Faaaa-record" title="Using custom domains | Codeberg Documentation">the following records</a> to my domain:</p>
 <table>
-  <thead>
-      <tr>
-          <th>Type</th>
-          <th>Name</th>
-          <th>Data</th>
-          <th>Proxy status</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><code>A</code></td>
-          <td><code>@</code></td>
-          <td><code>217.197.84.141</code></td>
-          <td>DNS only</td>
-      </tr>
-      <tr>
-          <td><code>AAAA</code></td>
-          <td><code>@</code></td>
-          <td><code>2a0a:4580:103f:c0de::2</code></td>
-          <td>DNS only</td>
-      </tr>
-      <tr>
-          <td><code>TXT</code></td>
-          <td><code>@</code></td>
-          <td><code>pages.pages.lyuk98.codeberg.page</code></td>
-          <td>DNS only</td>
-      </tr>
-      <tr>
-          <td><code>A</code></td>
-          <td><code>www</code></td>
-          <td><code>217.197.84.141</code></td>
-          <td>DNS only</td>
-      </tr>
-      <tr>
-          <td><code>AAAA</code></td>
-          <td><code>www</code></td>
-          <td><code>2a0a:4580:103f:c0de::2</code></td>
-          <td>DNS only</td>
-      </tr>
-      <tr>
-          <td><code>TXT</code></td>
-          <td><code>www</code></td>
-          <td><code>pages.pages.lyuk98.codeberg.page</code></td>
-          <td>DNS only</td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>Type</th>
+					<th>Name</th>
+					<th>Data</th>
+					<th>Proxy status</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>A</code></td>
+					<td><code>@</code></td>
+					<td><code>217.197.84.141</code></td>
+					<td>DNS only</td>
+			</tr>
+			<tr>
+					<td><code>AAAA</code></td>
+					<td><code>@</code></td>
+					<td><code>2a0a:4580:103f:c0de::2</code></td>
+					<td>DNS only</td>
+			</tr>
+			<tr>
+					<td><code>TXT</code></td>
+					<td><code>@</code></td>
+					<td><code>pages.pages.lyuk98.codeberg.page</code></td>
+					<td>DNS only</td>
+			</tr>
+			<tr>
+					<td><code>A</code></td>
+					<td><code>www</code></td>
+					<td><code>217.197.84.141</code></td>
+					<td>DNS only</td>
+			</tr>
+			<tr>
+					<td><code>AAAA</code></td>
+					<td><code>www</code></td>
+					<td><code>2a0a:4580:103f:c0de::2</code></td>
+					<td>DNS only</td>
+			</tr>
+			<tr>
+					<td><code>TXT</code></td>
+					<td><code>www</code></td>
+					<td><code>pages.pages.lyuk98.codeberg.page</code></td>
+					<td>DNS only</td>
+			</tr>
+	</tbody>
 </table>
 <p>I messed up in this step, in two ways:</p>
 <ul>
@@ -2117,7 +2501,7 @@ www.lyuk98.com
     <item>
       <title>Building a homelab (#1) - Creating a Kubernetes cluster with Talos Linux</title>
       <link>https://lyuk98.com/blog/2026/02/building-a-homelab-1-creating-a-kubernetes-cluster-with-talos-linux/</link>
-      <pubDate>Thu, 26 Feb 2026 00:00:00 +0000</pubDate>
+      <pubDate>Thu, 26 Feb 2026 05:42:07 +0000</pubDate>
       <guid>https://lyuk98.com/blog/2026/02/building-a-homelab-1-creating-a-kubernetes-cluster-with-talos-linux/</guid>
       <description>&lt;p&gt;This is part of series &lt;em&gt;Building a homelab&lt;/em&gt;, where I document my journey to build my own homelab with Kubernetes.&lt;/p&gt;
 &lt;ol&gt;
@@ -2425,20 +2809,20 @@ temp1:        +64.5°C
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><p>I then created <a href="https://login.tailscale.com/admin/settings/trust-credentials/add" title="New credential - Tailscale">an OAuth credential</a> for the OpenTofu workflow to do its thing. Because the tags <code>tag:k8s-operator</code> and <code>tag:k8s-node</code> are owned by <code>tag:ci</code>, I did not have to be overly specific in assigning one.</p>
 <table>
-  <thead>
-      <tr>
-          <th>General</th>
-          <th>Devices</th>
-          <th>Keys</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><picture><source media="(prefers-color-scheme: dark)" srcset="https://images.lyuk98.com/03d1dde4-fd9c-4aac-8b87-3560e6808897.avif"><img src="https://images.lyuk98.com/5ef01f8f-f3d9-484c-95e5-7b10725e316e.avif" alt="&quot;General&quot; section of scopes to choose for the new OAuth credential. &quot;Write&quot; scope for &quot;Services&quot; is checked, and the tag is set to &quot;tag:ci&quot;."></picture></td>
-          <td><picture><source media="(prefers-color-scheme: dark)" srcset="https://images.lyuk98.com/81580f84-346e-4735-81a6-31892af21251.avif"><img src="https://images.lyuk98.com/b5cdbf8c-d6dd-47b1-9684-5939282f7e82.avif" alt="&quot;Devices&quot; section of scopes to choose for the new OAuth credential. &quot;Write&quot; scope for &quot;Core&quot; is checked, and the tag is set to &quot;tag:ci&quot;."></picture></td>
-          <td><picture><source media="(prefers-color-scheme: dark)" srcset="https://images.lyuk98.com/ec6844c1-5695-4209-b31a-8c936880f142.avif"><img src="https://images.lyuk98.com/fdbe46de-d14b-4c35-9c5a-06498f1f47a7.avif" alt="&quot;Keys&quot; section of scopes to choose for the new OAuth credential. &quot;Write&quot; scopes for &quot;Auth Keys&quot; and &quot;OAuth Keys&quot; are checked, and the tag is set to &quot;tag:ci&quot;."></picture></td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>General</th>
+					<th>Devices</th>
+					<th>Keys</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><picture><source media="(prefers-color-scheme: dark)" srcset="https://images.lyuk98.com/03d1dde4-fd9c-4aac-8b87-3560e6808897.avif"><img src="https://images.lyuk98.com/5ef01f8f-f3d9-484c-95e5-7b10725e316e.avif" alt="&quot;General&quot; section of scopes to choose for the new OAuth credential. &quot;Write&quot; scope for &quot;Services&quot; is checked, and the tag is set to &quot;tag:ci&quot;."></picture></td>
+					<td><picture><source media="(prefers-color-scheme: dark)" srcset="https://images.lyuk98.com/81580f84-346e-4735-81a6-31892af21251.avif"><img src="https://images.lyuk98.com/b5cdbf8c-d6dd-47b1-9684-5939282f7e82.avif" alt="&quot;Devices&quot; section of scopes to choose for the new OAuth credential. &quot;Write&quot; scope for &quot;Core&quot; is checked, and the tag is set to &quot;tag:ci&quot;."></picture></td>
+					<td><picture><source media="(prefers-color-scheme: dark)" srcset="https://images.lyuk98.com/ec6844c1-5695-4209-b31a-8c936880f142.avif"><img src="https://images.lyuk98.com/fdbe46de-d14b-4c35-9c5a-06498f1f47a7.avif" alt="&quot;Keys&quot; section of scopes to choose for the new OAuth credential. &quot;Write&quot; scopes for &quot;Auth Keys&quot; and &quot;OAuth Keys&quot; are checked, and the tag is set to &quot;tag:ci&quot;."></picture></td>
+			</tr>
+	</tbody>
 </table>
 <p>By setting up Tailscale&rsquo;s API server proxy, <a href="https://tailscale.com/docs/features/kubernetes-operator/how-to/api-server-proxy#configuring-the-api-server-proxy-in-auth-mode" title="Access the Kubernetes control plane using an API server proxy · Tailscale Docs">in &ldquo;auth mode&rdquo;</a> in particular, my identity in the tailnet could be used to impersonate specific Kubernetes roles.</p>
 <blockquote>
@@ -3437,7 +3821,7 @@ To further debug and diagnose cluster problems, use &#39;kubectl cluster-info du
     <item>
       <title>Using Zrythm for audio production</title>
       <link>https://lyuk98.com/blog/2025/12/using-zrythm-for-audio-production/</link>
-      <pubDate>Thu, 25 Dec 2025 00:00:00 +0000</pubDate>
+      <pubDate>Thu, 25 Dec 2025 14:17:34 +0000</pubDate>
       <guid>https://lyuk98.com/blog/2025/12/using-zrythm-for-audio-production/</guid>
       <description>I gave Zrythm a try for recording music before the end of this year.</description>
       <content:encoded><![CDATA[<p>Sometimes, I like to record music and videos that will be left as pieces of memory to reminisce about. I am neither a professional music producer nor a content creator, but I have managed to learn just enough to do what I wanted.</p>
@@ -3561,18 +3945,18 @@ To further debug and diagnose cluster problems, use &#39;kubectl cluster-info du
 </blockquote>
 <p>With Ardour, I created separate tracks for each channel, connecting them within the application&rsquo;s interface.</p>
 <table>
-  <thead>
-      <tr>
-          <th>Tracks</th>
-          <th>Audio connections</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><img alt="Ardour&rsquo;s user interface. Under the &ldquo;Drums&rdquo; group, tracks &ldquo;Ambience&rdquo;, &ldquo;Kickdrum back&rdquo;, &ldquo;Kickdrum front&rdquo;, &ldquo;Hihat&rdquo;, &ldquo;Overhead&rdquo;, &ldquo;Ride cymbal&rdquo;, &ldquo;Snaredrum bottom&rdquo;, &ldquo;Snaredrum top&rdquo;, &ldquo;Tom1&rdquo;, &ldquo;Tom2 (Floor tom)&rdquo;, and &ldquo;Tom3 (Floor tom)&rdquo; are present." loading="lazy" src="https://images.lyuk98.com/265cfb36-df6e-4b3e-9f4c-034af5aa23ec.avif"></td>
-          <td><img alt="Ardour&rsquo;s audio connection manager. Channels 1 to 13 in &ldquo;Drums out&rdquo; are each connected to left and right tracks of &ldquo;Ambience&rdquo;, &ldquo;Kickdrum back&rdquo;, &ldquo;Kickdrum front&rdquo;, &ldquo;Hihat&rdquo;, left and right tracks of &ldquo;Overhead&rdquo;, &ldquo;Ride cymbal&rdquo;, &ldquo;Snaredrum bottom&rdquo;, &ldquo;Snaredrum top&rdquo;, &ldquo;Tom1&rdquo;, &ldquo;Tom2 (Floor tom)&rdquo;, and &ldquo;Tom3 (Floor tom)&rdquo;, respectively." loading="lazy" src="https://images.lyuk98.com/1aba26cc-7e99-4463-bc6c-84de65a1bde4.avif"></td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>Tracks</th>
+					<th>Audio connections</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><img alt="Ardour&rsquo;s user interface. Under the &ldquo;Drums&rdquo; group, tracks &ldquo;Ambience&rdquo;, &ldquo;Kickdrum back&rdquo;, &ldquo;Kickdrum front&rdquo;, &ldquo;Hihat&rdquo;, &ldquo;Overhead&rdquo;, &ldquo;Ride cymbal&rdquo;, &ldquo;Snaredrum bottom&rdquo;, &ldquo;Snaredrum top&rdquo;, &ldquo;Tom1&rdquo;, &ldquo;Tom2 (Floor tom)&rdquo;, and &ldquo;Tom3 (Floor tom)&rdquo; are present." loading="lazy" src="https://images.lyuk98.com/265cfb36-df6e-4b3e-9f4c-034af5aa23ec.avif"></td>
+					<td><img alt="Ardour&rsquo;s audio connection manager. Channels 1 to 13 in &ldquo;Drums out&rdquo; are each connected to left and right tracks of &ldquo;Ambience&rdquo;, &ldquo;Kickdrum back&rdquo;, &ldquo;Kickdrum front&rdquo;, &ldquo;Hihat&rdquo;, left and right tracks of &ldquo;Overhead&rdquo;, &ldquo;Ride cymbal&rdquo;, &ldquo;Snaredrum bottom&rdquo;, &ldquo;Snaredrum top&rdquo;, &ldquo;Tom1&rdquo;, &ldquo;Tom2 (Floor tom)&rdquo;, and &ldquo;Tom3 (Floor tom)&rdquo;, respectively." loading="lazy" src="https://images.lyuk98.com/1aba26cc-7e99-4463-bc6c-84de65a1bde4.avif"></td>
+			</tr>
+	</tbody>
 </table>
 <p>However, how it was done with Zrythm was quite different. I first added a <a href="https://manual.zrythm.org/en/tracks/track-types.html#folder-track" title="Track Types - Zrythm v2.0.0-DEV documentation">folder track</a>, put the <a href="https://manual.zrythm.org/en/tracks/track-types.html#instrument-track" title="Track Types - Zrythm v2.0.0-DEV documentation">instrument track</a> (from DrumGizmo) under it, and added an <a href="https://manual.zrythm.org/en/tracks/track-types.html#audio-group-track" title="Track Types - Zrythm v2.0.0-DEV documentation">audio group track</a> with <a href="https://manual.zrythm.org/en/tracks/track-types.html#audio-fx-track" title="Track Types - Zrythm v2.0.0-DEV documentation">audio FX tracks</a> representing each channel.</p>
 <p><img alt="Zrythm&rsquo;s user interface. Under the &ldquo;Drums&rdquo; folder track, an instrument track &ldquo;Drums (Midi)&rdquo; and an audio group track &ldquo;Drums (Audio)&rdquo; are present. Under the group track, audio FX tracks named &ldquo;Ambience&rdquo;, &ldquo;Kickdrum back&rdquo;, &ldquo;Kickdrum front&rdquo;, &ldquo;Hihat&rdquo;, left and right tracks of &ldquo;Overhead&rdquo;, &ldquo;Ride cymbal&rdquo;, &ldquo;Snaredrum bottom&rdquo;, &ldquo;Snaredrum top&rdquo;, &ldquo;Tom1&rdquo;, &ldquo;Tom2 (Floor tom)&rdquo;, and &ldquo;Tom3 (Floor tom)&rdquo; are present." loading="lazy" src="https://images.lyuk98.com/9ddb4d1c-0109-4c5f-9918-24299c6d9d53.avif"></p>
@@ -3580,18 +3964,18 @@ To further debug and diagnose cluster problems, use &#39;kubectl cluster-info du
 <p><img alt="Track properties of the track &ldquo;Drums (Midi)&rdquo;. A context menu for the track&rsquo;s intrument plugin, DrumGizmo, is shown, where there are three options &ldquo;Bypass&rdquo;, &ldquo;Inspect&rdquo;, and &ldquo;Change Load Behavior&rdquo;." loading="lazy" src="https://images.lyuk98.com/63daef22-ba96-4a42-97e5-b761b6d94f7a.avif"></p>
 <p>From there, I could route each output to corresponding channels.</p>
 <table>
-  <thead>
-      <tr>
-          <th>Result</th>
-          <th>Port selection</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><img alt="The &ldquo;Audio Outs&rdquo; section of the track &ldquo;Drums (Midi)&rdquo;. An output is selected for the entry &ldquo;Audio out 0&rdquo;, which is set to &ldquo;Ambience/TP Stereo in L&rdquo;" loading="lazy" src="https://images.lyuk98.com/b02e1072-f219-43cc-894b-b87cb49ba71a.avif"></td>
-          <td><img alt="The port selection interface in Zrythm. For &ldquo;Track&rdquo;, &ldquo;Plugin&rdquo;, and &ldquo;Port&rdquo;, &ldquo;Ambience&rdquo;, &ldquo;Track Ports&rdquo;, and &ldquo;TP Stereo in L&rdquo; are selected, respectively." loading="lazy" src="https://images.lyuk98.com/bf9236af-4b38-462d-b86f-cf0c621e50dc.avif"></td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>Result</th>
+					<th>Port selection</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><img alt="The &ldquo;Audio Outs&rdquo; section of the track &ldquo;Drums (Midi)&rdquo;. An output is selected for the entry &ldquo;Audio out 0&rdquo;, which is set to &ldquo;Ambience/TP Stereo in L&rdquo;" loading="lazy" src="https://images.lyuk98.com/b02e1072-f219-43cc-894b-b87cb49ba71a.avif"></td>
+					<td><img alt="The port selection interface in Zrythm. For &ldquo;Track&rdquo;, &ldquo;Plugin&rdquo;, and &ldquo;Port&rdquo;, &ldquo;Ambience&rdquo;, &ldquo;Track Ports&rdquo;, and &ldquo;TP Stereo in L&rdquo; are selected, respectively." loading="lazy" src="https://images.lyuk98.com/bf9236af-4b38-462d-b86f-cf0c621e50dc.avif"></td>
+			</tr>
+	</tbody>
 </table>
 <p>I could not find out how to make tracks mono, so I simply added both left and right channels when needed.</p>
 <p><img alt="The &ldquo;Audio Outs&rdquo; section of the track &ldquo;Drums (Midi)&rdquo;. Two outputs are selected for the entry &ldquo;Audio out 2&rdquo;, which is set to &ldquo;Kickdrum back/TP Stereo in L&rdquo; and &ldquo;Kickdrum back/TP Stereo in R&rdquo;" loading="lazy" src="https://images.lyuk98.com/dbc89076-c6a8-4497-b3fc-971b098edda7.avif"></p>
@@ -3617,18 +4001,18 @@ To further debug and diagnose cluster problems, use &#39;kubectl cluster-info du
 <p><img alt="The interface for qpwgraph, where the channel &ldquo;capture_FL&rdquo; from &ldquo;Studio 24c Digital Stereo&rdquo; is connected to channels &ldquo;Bass/TP Stereo in L&rdquo; and &ldquo;Bass/TP Stereo in R&rdquo; from &ldquo;Zrythm&rdquo;" loading="lazy" src="https://images.lyuk98.com/b0fd070d-af34-4310-8643-3c751f01fc58.avif"></p>
 <p>The rest was similar to how it worked with Ardour.</p>
 <table>
-  <thead>
-      <tr>
-          <th>Arm for recording</th>
-          <th>Record</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><img alt="An audio track in Zrythm, with a tooltip &ldquo;Arm for recording&rdquo; shown" loading="lazy" src="https://images.lyuk98.com/9a365b4a-4392-441e-a396-592f3353ecc5.avif"></td>
-          <td><img alt="The playback interface in Zrythm, with a tooltip &ldquo;Record&rdquo; shown" loading="lazy" src="https://images.lyuk98.com/9aee3dfe-d3f3-4552-a060-98eb01dc1228.avif"></td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>Arm for recording</th>
+					<th>Record</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><img alt="An audio track in Zrythm, with a tooltip &ldquo;Arm for recording&rdquo; shown" loading="lazy" src="https://images.lyuk98.com/9a365b4a-4392-441e-a396-592f3353ecc5.avif"></td>
+					<td><img alt="The playback interface in Zrythm, with a tooltip &ldquo;Record&rdquo; shown" loading="lazy" src="https://images.lyuk98.com/9aee3dfe-d3f3-4552-a060-98eb01dc1228.avif"></td>
+			</tr>
+	</tbody>
 </table>
 <h2 id="exporting-audio">Exporting audio</h2>
 <p>After all the recording and editing, the project was ready to be exported. The process could be started from the top-right menu.</p>
@@ -3650,18 +4034,18 @@ To further debug and diagnose cluster problems, use &#39;kubectl cluster-info du
 <p><img alt="A message titled &ldquo;Experimental Feature&rdquo; that says: &ldquo;BPM and time signature automation is an experimental feature. Using it may corrupt your project.&rdquo;" loading="lazy" src="https://images.lyuk98.com/f1dcab98-18b4-42a7-b763-7e63b2f8ae05.avif"></p>
 <p>The project I worked on had changes to time signature on certain parts, and unlike my expectation, Zrythm temporarily changed the time signature of the whole song (and not just the affected parts) when the playhead went over the automated area.</p>
 <table>
-  <thead>
-      <tr>
-          <th><span class="music-text" aria-description="4/4 time signature"></span></th>
-          <th><span class="music-text" aria-description="3/4 time signature"></span></th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><img alt="The timeline view of Zrythm, where the time signature automation is set to gradually change beats per bar from 4 to 3, and 3 to 4 at bars 3 and 4. The playhead is at the start of bar 1 and the entire timeline grid shows four beats for each bar." loading="lazy" src="https://images.lyuk98.com/e58cb998-56f5-4f7e-84ae-cab74b02e18d.avif"></td>
-          <td><img alt="The timeline view of Zrythm, where the time signature automation is set to gradually change beats per bar from 4 to 3, and 3 to 4 at bars 3 and 4. The playhead is at what was supposedly the start of bar 3, which was changed to the start of the third beat in the bar 3. The entire timeline grid shows three beats for each bar." loading="lazy" src="https://images.lyuk98.com/430d1d6e-bafe-4b09-b575-0992e6ecf5ae.avif"></td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th><span class="music-text" aria-description="4/4 time signature"></span></th>
+					<th><span class="music-text" aria-description="3/4 time signature"></span></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><img alt="The timeline view of Zrythm, where the time signature automation is set to gradually change beats per bar from 4 to 3, and 3 to 4 at bars 3 and 4. The playhead is at the start of bar 1 and the entire timeline grid shows four beats for each bar." loading="lazy" src="https://images.lyuk98.com/e58cb998-56f5-4f7e-84ae-cab74b02e18d.avif"></td>
+					<td><img alt="The timeline view of Zrythm, where the time signature automation is set to gradually change beats per bar from 4 to 3, and 3 to 4 at bars 3 and 4. The playhead is at what was supposedly the start of bar 3, which was changed to the start of the third beat in the bar 3. The entire timeline grid shows three beats for each bar." loading="lazy" src="https://images.lyuk98.com/430d1d6e-bafe-4b09-b575-0992e6ecf5ae.avif"></td>
+			</tr>
+	</tbody>
 </table>
 <p>Fortunately, the developers already <a href="https://mastodon.social/@zrythm/115535332863583356" title="Zrythm DAW: \&#34;Tempo &amp; time signature automat…\&#34; - Mastodon">made a better implementation</a> for their upcoming major release.</p>
 <p>After dealing with some limitations, I will stick to Ardour in the time being. However, when the <a href="https://forum.zrythm.org/t/some-updates-on-v1-release-and-v2-development" title="Some updates on v1 release (and v2 development) - News - Zrythm Forum">promised v2</a> becomes available, I may give it another shot.</p>
@@ -3670,7 +4054,7 @@ To further debug and diagnose cluster problems, use &#39;kubectl cluster-info du
     <item>
       <title>Improving Listed&#39;s code legibility in dark theme</title>
       <link>https://lyuk98.com/blog/2025/12/improving-listeds-code-legibility-in-dark-theme/</link>
-      <pubDate>Thu, 04 Dec 2025 00:00:00 +0000</pubDate>
+      <pubDate>Thu, 04 Dec 2025 12:36:52 +0000</pubDate>
       <guid>https://lyuk98.com/blog/2025/12/improving-listeds-code-legibility-in-dark-theme/</guid>
       <description>&lt;p&gt;It has been some time since I started writing on &lt;a href=&#34;https://listed.to/&#34; title=&#34;Listed — Welcome to your new public journal.&#34;&gt;Listed&lt;/a&gt;. Although the development around the blogging platform seems to be slow-paced (which I feel is an understatement) and some note-taking services like &lt;a href=&#34;https://anytype.io/&#34; title=&#34;The Everything App&#34;&gt;Anytype&lt;/a&gt; also offer &lt;a href=&#34;https://doc.anytype.io/anytype-docs/getting-started/web-publishing&#34; title=&#34;Publish | Anytype Docs&#34;&gt;publication of notes&lt;/a&gt;, I have yet to find a compelling reason nor devote my time for migration.&lt;/p&gt;
 &lt;p&gt;That said, there is one thing I do want to see an improvement to.&lt;/p&gt;</description>
@@ -3679,18 +4063,18 @@ To further debug and diagnose cluster problems, use &#39;kubectl cluster-info du
 <h1 id="the-problem">The problem</h1>
 <p>Listed supports dark theme, which is not something I see in every blogging platforms I come across. However, I include a lot of code snippets, and switching to dark theme meant significant parts of the post become less legible.</p>
 <table>
-  <thead>
-      <tr>
-          <th>Light theme</th>
-          <th>Dark theme</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><img alt="A code snippet in light theme" loading="lazy" src="https://images.lyuk98.com/8c3777af-8d67-4418-8716-5fc3d867f808.avif"></td>
-          <td><img alt="A code snippet in dark theme. Most notably, the equal sign in dark colour is less visible because its color did not change between themes." loading="lazy" src="https://images.lyuk98.com/9bd75d64-545e-4fa2-ab43-31f31df89e6a.avif"></td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>Light theme</th>
+					<th>Dark theme</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><img alt="A code snippet in light theme" loading="lazy" src="https://images.lyuk98.com/8c3777af-8d67-4418-8716-5fc3d867f808.avif"></td>
+					<td><img alt="A code snippet in dark theme. Most notably, the equal sign in dark colour is less visible because its color did not change between themes." loading="lazy" src="https://images.lyuk98.com/9bd75d64-545e-4fa2-ab43-31f31df89e6a.avif"></td>
+			</tr>
+	</tbody>
 </table>
 <hr>
 <h1 id="finding-the-code-highlighting-library">Finding the code-highlighting library</h1>
@@ -3770,381 +4154,381 @@ To further debug and diagnose cluster problems, use &#39;kubectl cluster-info du
 </code></pre><p>Upon closer look, I found the cryptic <code>class</code> values in <a href="https://github.com/rouge-ruby/rouge/blob/7a879833337f68fd358c350366db3f24cf441ed7/lib/rouge/token.rb" title="rouge/lib/rouge/token.rb at 7a879833337f68fd358c350366db3f24cf441ed7 · rouge-ruby/rouge">the library&rsquo;s code</a> as well as <a href="https://github.com/rouge-ruby/rouge/wiki/List-of-tokens" title="List of tokens · rouge-ruby/rouge Wiki">its wiki</a>.</p>
 <blockquote>
 <table>
-  <thead>
-      <tr>
-          <th><em>Token name</em></th>
-          <th><em>Token shortname</em></th>
-          <th><em>Description</em></th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td>Text</td>
-          <td></td>
-          <td>Any type of text data</td>
-      </tr>
-      <tr>
-          <td>Text.Whitespace</td>
-          <td>w</td>
-          <td>Specially highlighted whitespace</td>
-      </tr>
-      <tr>
-          <td>Error</td>
-          <td>err</td>
-          <td>Lexer errors</td>
-      </tr>
-      <tr>
-          <td>Other</td>
-          <td>x</td>
-          <td>Token for data not matched by a parser (e.g. HTML markup in PHP code)</td>
-      </tr>
-      <tr>
-          <td>Keyword</td>
-          <td>k</td>
-          <td>Any keyword</td>
-      </tr>
-      <tr>
-          <td>Keyword.Constant</td>
-          <td>kc</td>
-          <td>Keywords that are constants</td>
-      </tr>
-      <tr>
-          <td>Keyword.Declaration</td>
-          <td>kd</td>
-          <td>Keywords used for variable declaration (e.g. var in javascript)</td>
-      </tr>
-      <tr>
-          <td>Keyword.Namespace</td>
-          <td>kn</td>
-          <td>Keywords used for namespace declarations</td>
-      </tr>
-      <tr>
-          <td>Keyword.Pseudo</td>
-          <td>kp</td>
-          <td>Keywords that aren&rsquo;t really keywords</td>
-      </tr>
-      <tr>
-          <td>Keyword.Reserved</td>
-          <td>kr</td>
-          <td>Keywords which are reserved (such as end in Ruby)</td>
-      </tr>
-      <tr>
-          <td>Keyword.Type</td>
-          <td>kt</td>
-          <td>Keywords wich refer to a type id (such as int in C)</td>
-      </tr>
-      <tr>
-          <td>Name</td>
-          <td>n</td>
-          <td>Variable/function names</td>
-      </tr>
-      <tr>
-          <td>Name.Attribute</td>
-          <td>na</td>
-          <td>Attributes (in HTML for instance)</td>
-      </tr>
-      <tr>
-          <td>Name.Builtin</td>
-          <td>nb</td>
-          <td>Builtin names which are available in the global namespace</td>
-      </tr>
-      <tr>
-          <td>Name.Builtin.Pseudo</td>
-          <td>bp</td>
-          <td>Builtin names that are implicit (such as self in Ruby)</td>
-      </tr>
-      <tr>
-          <td>Name.Class</td>
-          <td>nc</td>
-          <td>For class declaration</td>
-      </tr>
-      <tr>
-          <td>Name.Constant</td>
-          <td>no</td>
-          <td>For constants</td>
-      </tr>
-      <tr>
-          <td>Name.Decorator</td>
-          <td>nd</td>
-          <td>For decorators in languages such as Python or Java</td>
-      </tr>
-      <tr>
-          <td>Name.Entity</td>
-          <td>ni</td>
-          <td>Token for entitites such as   in HTML</td>
-      </tr>
-      <tr>
-          <td>Name.Exception</td>
-          <td>ne</td>
-          <td>Exceptions and errors (e.g. ArgumentError in Ruby)</td>
-      </tr>
-      <tr>
-          <td>Name.Function</td>
-          <td>nf</td>
-          <td>Function names</td>
-      </tr>
-      <tr>
-          <td>Name.Property</td>
-          <td>py</td>
-          <td>Token for properties</td>
-      </tr>
-      <tr>
-          <td>Name.Label</td>
-          <td>nl</td>
-          <td>For label names</td>
-      </tr>
-      <tr>
-          <td>Name.Namespace</td>
-          <td>nn</td>
-          <td>Token for namespaces</td>
-      </tr>
-      <tr>
-          <td>Name.Other</td>
-          <td>nx</td>
-          <td>For other names</td>
-      </tr>
-      <tr>
-          <td>Name.Tag</td>
-          <td>nt</td>
-          <td>Tag mainly for markup such as XML or HTML</td>
-      </tr>
-      <tr>
-          <td>Name.Variable</td>
-          <td>nv</td>
-          <td>Token for variables</td>
-      </tr>
-      <tr>
-          <td>Name.Variable.Class</td>
-          <td>vc</td>
-          <td>Token for class variables (e.g. @@var in Ruby)</td>
-      </tr>
-      <tr>
-          <td>Name.Variable.Global</td>
-          <td>vg</td>
-          <td>For global variables (such as $LOAD_PATH in Ruby)</td>
-      </tr>
-      <tr>
-          <td>Name.Variable.Instance</td>
-          <td>vi</td>
-          <td>Token for instance variables (such as @var in Ruby)</td>
-      </tr>
-      <tr>
-          <td>Literal</td>
-          <td>l</td>
-          <td>Any literal (if not further defined)</td>
-      </tr>
-      <tr>
-          <td>Literal.Date</td>
-          <td>ld</td>
-          <td>Date literals</td>
-      </tr>
-      <tr>
-          <td>Literal.String</td>
-          <td>s</td>
-          <td>String literals</td>
-      </tr>
-      <tr>
-          <td>Literal.String.Backtick</td>
-          <td>sb</td>
-          <td>String enclosed in backticks</td>
-      </tr>
-      <tr>
-          <td>Literal.String.Char</td>
-          <td>sc</td>
-          <td>Token type for single characters</td>
-      </tr>
-      <tr>
-          <td>Literal.String.Doc</td>
-          <td>sd</td>
-          <td>Documentation strings (such as in Python)</td>
-      </tr>
-      <tr>
-          <td>Literal.String.Double</td>
-          <td>s2</td>
-          <td>Double quoted strings</td>
-      </tr>
-      <tr>
-          <td>Literal.String.Escape</td>
-          <td>se</td>
-          <td>Escaped sequences in strings</td>
-      </tr>
-      <tr>
-          <td>Literal.String.Heredoc</td>
-          <td>sh</td>
-          <td>For &ldquo;heredoc&rdquo; strings (e.g. in Ruby)</td>
-      </tr>
-      <tr>
-          <td>Literal.String.Interpol</td>
-          <td>si</td>
-          <td>For interpoled part in strings (e.g. in Ruby)</td>
-      </tr>
-      <tr>
-          <td>Literal.String.Other</td>
-          <td>sx</td>
-          <td>Token type for any other strings (for example %q{foo} string constructs in Ruby)</td>
-      </tr>
-      <tr>
-          <td>Literal.String.Regex</td>
-          <td>sr</td>
-          <td>Regular expressions literals</td>
-      </tr>
-      <tr>
-          <td>Literal.String.Single</td>
-          <td>s1</td>
-          <td>Single quoted strings</td>
-      </tr>
-      <tr>
-          <td>Literal.String.Symbol</td>
-          <td>ss</td>
-          <td>Symbols (such as :foo in Ruby)</td>
-      </tr>
-      <tr>
-          <td>Literal.Number</td>
-          <td>m</td>
-          <td>Any number literal (if not further defined)</td>
-      </tr>
-      <tr>
-          <td>Literal.Number.Float</td>
-          <td>mf</td>
-          <td>Float numbers</td>
-      </tr>
-      <tr>
-          <td>Literal.Number.Hex</td>
-          <td>mh</td>
-          <td>Hexadecimal numbers</td>
-      </tr>
-      <tr>
-          <td>Literal.Number.Integer</td>
-          <td>mi</td>
-          <td>Integer literals</td>
-      </tr>
-      <tr>
-          <td>Literal.Number.Integer.Long</td>
-          <td>il</td>
-          <td>Long interger literals</td>
-      </tr>
-      <tr>
-          <td>Literal.Number.Oct</td>
-          <td>mo</td>
-          <td>Octal literals</td>
-      </tr>
-      <tr>
-          <td>Literal.Number.Hex</td>
-          <td>mx</td>
-          <td>Hexadecimal literals</td>
-      </tr>
-      <tr>
-          <td>Literal.Number.Bin</td>
-          <td>mb</td>
-          <td>Binary literals</td>
-      </tr>
-      <tr>
-          <td>Operator</td>
-          <td>o</td>
-          <td>Operators (commonly +, -, /, *)</td>
-      </tr>
-      <tr>
-          <td>Operator.Word</td>
-          <td>ow</td>
-          <td>Word operators (e.g. and)</td>
-      </tr>
-      <tr>
-          <td>Punctuation</td>
-          <td>p</td>
-          <td>Punctuation which is not an operator</td>
-      </tr>
-      <tr>
-          <td>Comment</td>
-          <td>c</td>
-          <td>Single ligne comments</td>
-      </tr>
-      <tr>
-          <td>Comment.Multiline</td>
-          <td>cm</td>
-          <td>Mutliline comments</td>
-      </tr>
-      <tr>
-          <td>Comment.Preproc</td>
-          <td>cp</td>
-          <td>Preprocessor comments such as &lt;% %&gt; in ERb</td>
-      </tr>
-      <tr>
-          <td>Comment.Single</td>
-          <td>c1</td>
-          <td>Comments that end at the end of the line</td>
-      </tr>
-      <tr>
-          <td>Comment.Special</td>
-          <td>cs</td>
-          <td>Special data in comments such as @license in Javadoc</td>
-      </tr>
-      <tr>
-          <td>Generic</td>
-          <td>g</td>
-          <td>Unstyled token</td>
-      </tr>
-      <tr>
-          <td>Generic.Deleted</td>
-          <td>gd</td>
-          <td>Token value as deleted</td>
-      </tr>
-      <tr>
-          <td>Generic.Emph</td>
-          <td>ge</td>
-          <td>Token value as emphasized</td>
-      </tr>
-      <tr>
-          <td>Generic.Error</td>
-          <td>gr</td>
-          <td>Token value as an error message</td>
-      </tr>
-      <tr>
-          <td>Generic.Heading</td>
-          <td>gh</td>
-          <td>Token value as a headline</td>
-      </tr>
-      <tr>
-          <td>Generic.Inserted</td>
-          <td>gi</td>
-          <td>Token value as inserted</td>
-      </tr>
-      <tr>
-          <td>Generic.Output</td>
-          <td>go</td>
-          <td>Marked as a program output</td>
-      </tr>
-      <tr>
-          <td>Generic.Prompt</td>
-          <td>gp</td>
-          <td>Marked as a command prompt</td>
-      </tr>
-      <tr>
-          <td>Generic.Strong</td>
-          <td>gs</td>
-          <td>Mark the token value as bold (for rst lexer)</td>
-      </tr>
-      <tr>
-          <td>Generic.Subheading</td>
-          <td>gu</td>
-          <td>Marked as a subheadline</td>
-      </tr>
-      <tr>
-          <td>Generic.Traceback</td>
-          <td>gt</td>
-          <td>Mark the token as a part of an error traceback</td>
-      </tr>
-      <tr>
-          <td>Generic.Lineno</td>
-          <td>gl</td>
-          <td>Line numbers</td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th><em>Token name</em></th>
+					<th><em>Token shortname</em></th>
+					<th><em>Description</em></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Text</td>
+					<td></td>
+					<td>Any type of text data</td>
+			</tr>
+			<tr>
+					<td>Text.Whitespace</td>
+					<td>w</td>
+					<td>Specially highlighted whitespace</td>
+			</tr>
+			<tr>
+					<td>Error</td>
+					<td>err</td>
+					<td>Lexer errors</td>
+			</tr>
+			<tr>
+					<td>Other</td>
+					<td>x</td>
+					<td>Token for data not matched by a parser (e.g. HTML markup in PHP code)</td>
+			</tr>
+			<tr>
+					<td>Keyword</td>
+					<td>k</td>
+					<td>Any keyword</td>
+			</tr>
+			<tr>
+					<td>Keyword.Constant</td>
+					<td>kc</td>
+					<td>Keywords that are constants</td>
+			</tr>
+			<tr>
+					<td>Keyword.Declaration</td>
+					<td>kd</td>
+					<td>Keywords used for variable declaration (e.g. var in javascript)</td>
+			</tr>
+			<tr>
+					<td>Keyword.Namespace</td>
+					<td>kn</td>
+					<td>Keywords used for namespace declarations</td>
+			</tr>
+			<tr>
+					<td>Keyword.Pseudo</td>
+					<td>kp</td>
+					<td>Keywords that aren&rsquo;t really keywords</td>
+			</tr>
+			<tr>
+					<td>Keyword.Reserved</td>
+					<td>kr</td>
+					<td>Keywords which are reserved (such as end in Ruby)</td>
+			</tr>
+			<tr>
+					<td>Keyword.Type</td>
+					<td>kt</td>
+					<td>Keywords wich refer to a type id (such as int in C)</td>
+			</tr>
+			<tr>
+					<td>Name</td>
+					<td>n</td>
+					<td>Variable/function names</td>
+			</tr>
+			<tr>
+					<td>Name.Attribute</td>
+					<td>na</td>
+					<td>Attributes (in HTML for instance)</td>
+			</tr>
+			<tr>
+					<td>Name.Builtin</td>
+					<td>nb</td>
+					<td>Builtin names which are available in the global namespace</td>
+			</tr>
+			<tr>
+					<td>Name.Builtin.Pseudo</td>
+					<td>bp</td>
+					<td>Builtin names that are implicit (such as self in Ruby)</td>
+			</tr>
+			<tr>
+					<td>Name.Class</td>
+					<td>nc</td>
+					<td>For class declaration</td>
+			</tr>
+			<tr>
+					<td>Name.Constant</td>
+					<td>no</td>
+					<td>For constants</td>
+			</tr>
+			<tr>
+					<td>Name.Decorator</td>
+					<td>nd</td>
+					<td>For decorators in languages such as Python or Java</td>
+			</tr>
+			<tr>
+					<td>Name.Entity</td>
+					<td>ni</td>
+					<td>Token for entitites such as   in HTML</td>
+			</tr>
+			<tr>
+					<td>Name.Exception</td>
+					<td>ne</td>
+					<td>Exceptions and errors (e.g. ArgumentError in Ruby)</td>
+			</tr>
+			<tr>
+					<td>Name.Function</td>
+					<td>nf</td>
+					<td>Function names</td>
+			</tr>
+			<tr>
+					<td>Name.Property</td>
+					<td>py</td>
+					<td>Token for properties</td>
+			</tr>
+			<tr>
+					<td>Name.Label</td>
+					<td>nl</td>
+					<td>For label names</td>
+			</tr>
+			<tr>
+					<td>Name.Namespace</td>
+					<td>nn</td>
+					<td>Token for namespaces</td>
+			</tr>
+			<tr>
+					<td>Name.Other</td>
+					<td>nx</td>
+					<td>For other names</td>
+			</tr>
+			<tr>
+					<td>Name.Tag</td>
+					<td>nt</td>
+					<td>Tag mainly for markup such as XML or HTML</td>
+			</tr>
+			<tr>
+					<td>Name.Variable</td>
+					<td>nv</td>
+					<td>Token for variables</td>
+			</tr>
+			<tr>
+					<td>Name.Variable.Class</td>
+					<td>vc</td>
+					<td>Token for class variables (e.g. @@var in Ruby)</td>
+			</tr>
+			<tr>
+					<td>Name.Variable.Global</td>
+					<td>vg</td>
+					<td>For global variables (such as $LOAD_PATH in Ruby)</td>
+			</tr>
+			<tr>
+					<td>Name.Variable.Instance</td>
+					<td>vi</td>
+					<td>Token for instance variables (such as @var in Ruby)</td>
+			</tr>
+			<tr>
+					<td>Literal</td>
+					<td>l</td>
+					<td>Any literal (if not further defined)</td>
+			</tr>
+			<tr>
+					<td>Literal.Date</td>
+					<td>ld</td>
+					<td>Date literals</td>
+			</tr>
+			<tr>
+					<td>Literal.String</td>
+					<td>s</td>
+					<td>String literals</td>
+			</tr>
+			<tr>
+					<td>Literal.String.Backtick</td>
+					<td>sb</td>
+					<td>String enclosed in backticks</td>
+			</tr>
+			<tr>
+					<td>Literal.String.Char</td>
+					<td>sc</td>
+					<td>Token type for single characters</td>
+			</tr>
+			<tr>
+					<td>Literal.String.Doc</td>
+					<td>sd</td>
+					<td>Documentation strings (such as in Python)</td>
+			</tr>
+			<tr>
+					<td>Literal.String.Double</td>
+					<td>s2</td>
+					<td>Double quoted strings</td>
+			</tr>
+			<tr>
+					<td>Literal.String.Escape</td>
+					<td>se</td>
+					<td>Escaped sequences in strings</td>
+			</tr>
+			<tr>
+					<td>Literal.String.Heredoc</td>
+					<td>sh</td>
+					<td>For &ldquo;heredoc&rdquo; strings (e.g. in Ruby)</td>
+			</tr>
+			<tr>
+					<td>Literal.String.Interpol</td>
+					<td>si</td>
+					<td>For interpoled part in strings (e.g. in Ruby)</td>
+			</tr>
+			<tr>
+					<td>Literal.String.Other</td>
+					<td>sx</td>
+					<td>Token type for any other strings (for example %q{foo} string constructs in Ruby)</td>
+			</tr>
+			<tr>
+					<td>Literal.String.Regex</td>
+					<td>sr</td>
+					<td>Regular expressions literals</td>
+			</tr>
+			<tr>
+					<td>Literal.String.Single</td>
+					<td>s1</td>
+					<td>Single quoted strings</td>
+			</tr>
+			<tr>
+					<td>Literal.String.Symbol</td>
+					<td>ss</td>
+					<td>Symbols (such as :foo in Ruby)</td>
+			</tr>
+			<tr>
+					<td>Literal.Number</td>
+					<td>m</td>
+					<td>Any number literal (if not further defined)</td>
+			</tr>
+			<tr>
+					<td>Literal.Number.Float</td>
+					<td>mf</td>
+					<td>Float numbers</td>
+			</tr>
+			<tr>
+					<td>Literal.Number.Hex</td>
+					<td>mh</td>
+					<td>Hexadecimal numbers</td>
+			</tr>
+			<tr>
+					<td>Literal.Number.Integer</td>
+					<td>mi</td>
+					<td>Integer literals</td>
+			</tr>
+			<tr>
+					<td>Literal.Number.Integer.Long</td>
+					<td>il</td>
+					<td>Long interger literals</td>
+			</tr>
+			<tr>
+					<td>Literal.Number.Oct</td>
+					<td>mo</td>
+					<td>Octal literals</td>
+			</tr>
+			<tr>
+					<td>Literal.Number.Hex</td>
+					<td>mx</td>
+					<td>Hexadecimal literals</td>
+			</tr>
+			<tr>
+					<td>Literal.Number.Bin</td>
+					<td>mb</td>
+					<td>Binary literals</td>
+			</tr>
+			<tr>
+					<td>Operator</td>
+					<td>o</td>
+					<td>Operators (commonly +, -, /, *)</td>
+			</tr>
+			<tr>
+					<td>Operator.Word</td>
+					<td>ow</td>
+					<td>Word operators (e.g. and)</td>
+			</tr>
+			<tr>
+					<td>Punctuation</td>
+					<td>p</td>
+					<td>Punctuation which is not an operator</td>
+			</tr>
+			<tr>
+					<td>Comment</td>
+					<td>c</td>
+					<td>Single ligne comments</td>
+			</tr>
+			<tr>
+					<td>Comment.Multiline</td>
+					<td>cm</td>
+					<td>Mutliline comments</td>
+			</tr>
+			<tr>
+					<td>Comment.Preproc</td>
+					<td>cp</td>
+					<td>Preprocessor comments such as &lt;% %&gt; in ERb</td>
+			</tr>
+			<tr>
+					<td>Comment.Single</td>
+					<td>c1</td>
+					<td>Comments that end at the end of the line</td>
+			</tr>
+			<tr>
+					<td>Comment.Special</td>
+					<td>cs</td>
+					<td>Special data in comments such as @license in Javadoc</td>
+			</tr>
+			<tr>
+					<td>Generic</td>
+					<td>g</td>
+					<td>Unstyled token</td>
+			</tr>
+			<tr>
+					<td>Generic.Deleted</td>
+					<td>gd</td>
+					<td>Token value as deleted</td>
+			</tr>
+			<tr>
+					<td>Generic.Emph</td>
+					<td>ge</td>
+					<td>Token value as emphasized</td>
+			</tr>
+			<tr>
+					<td>Generic.Error</td>
+					<td>gr</td>
+					<td>Token value as an error message</td>
+			</tr>
+			<tr>
+					<td>Generic.Heading</td>
+					<td>gh</td>
+					<td>Token value as a headline</td>
+			</tr>
+			<tr>
+					<td>Generic.Inserted</td>
+					<td>gi</td>
+					<td>Token value as inserted</td>
+			</tr>
+			<tr>
+					<td>Generic.Output</td>
+					<td>go</td>
+					<td>Marked as a program output</td>
+			</tr>
+			<tr>
+					<td>Generic.Prompt</td>
+					<td>gp</td>
+					<td>Marked as a command prompt</td>
+			</tr>
+			<tr>
+					<td>Generic.Strong</td>
+					<td>gs</td>
+					<td>Mark the token value as bold (for rst lexer)</td>
+			</tr>
+			<tr>
+					<td>Generic.Subheading</td>
+					<td>gu</td>
+					<td>Marked as a subheadline</td>
+			</tr>
+			<tr>
+					<td>Generic.Traceback</td>
+					<td>gt</td>
+					<td>Mark the token as a part of an error traceback</td>
+			</tr>
+			<tr>
+					<td>Generic.Lineno</td>
+					<td>gl</td>
+					<td>Line numbers</td>
+			</tr>
+	</tbody>
 </table>
 </blockquote>
 <p>There were multiple themes with different colour values, making it slightly challenging to specify one to apply as a solution. Fortunately, I <a href="https://github.com/standardnotes/listed/blob/d7e82ea3725148d1dbc5960aa147b1aa4da8a215/app/assets/stylesheets/rouge.css.erb" title="listed/app/assets/stylesheets/rouge.css.erb at d7e82ea3725148d1dbc5960aa147b1aa4da8a215 · standardnotes/listed">found a clue</a> that suggests <a href="https://rouge-ruby.github.io/docs/Rouge/Themes/Github.html" title="Class: Rouge::Themes::Github — Documentation by YARD 0.9.37">the GitHub theme</a> is used by Listed.</p>
-<pre tabindex="0"><code class="language-erb" data-lang="erb">&lt;% require &#39;rouge&#39; %&gt;
-&lt;%= Rouge::Themes::Github.new.render %&gt;
-</code></pre><p>Even better, that specific theme gained support for dark theme with <a href="https://github.com/rouge-ruby/rouge/pull/1918" title="Update GitHub theme, add dark mode by dunkmann00 · Pull Request #1918 · rouge-ruby/rouge">an update</a>. What was now left to do was to write some CSS.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-erb" data-lang="erb"><span style="display:flex;"><span><span style="color:#75715e">&lt;%</span> require <span style="color:#e6db74">&#39;rouge&#39;</span> <span style="color:#75715e">%&gt;</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">&lt;%=</span> <span style="color:#66d9ef">Rouge</span><span style="color:#f92672">::</span><span style="color:#66d9ef">Themes</span><span style="color:#f92672">::</span><span style="color:#66d9ef">Github</span><span style="color:#f92672">.</span>new<span style="color:#f92672">.</span>render <span style="color:#75715e">%&gt;</span>
+</span></span></code></pre></div><p>Even better, that specific theme gained support for dark theme with <a href="https://github.com/rouge-ruby/rouge/pull/1918" title="Update GitHub theme, add dark mode by dunkmann00 · Pull Request #1918 · rouge-ruby/rouge">an update</a>. What was now left to do was to write some CSS.</p>
 <h1 id="applying-the-theme">Applying the theme</h1>
 <p>Closely following <a href="https://github.com/rouge-ruby/rouge/blob/7a879833337f68fd358c350366db3f24cf441ed7/lib/rouge/themes/github.rb" title="rouge/lib/rouge/themes/github.rb at 7a879833337f68fd358c350366db3f24cf441ed7 · rouge-ruby/rouge">the theme definition</a>, I wrote a not-so-insignificant amount of CSS. Because <a href="https://github.com/rouge-ruby/rouge/pull/1918" title="Update GitHub theme, add dark mode by dunkmann00 · Pull Request #1918 · rouge-ruby/rouge">the aforementioned update</a> contains more than just adding new colours, I rewrote styles from scratch.</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-css" data-lang="css"><span style="display:flex;"><span><span style="color:#75715e">/* Light theme */</span>
@@ -4730,18 +5114,18 @@ To further debug and diagnose cluster problems, use &#39;kubectl cluster-info du
 </span></span></code></pre></div><h1 id="the-result">The result</h1>
 <p>The change was definitely noticeable. I could finally read code more comfortably.</p>
 <table>
-  <thead>
-      <tr>
-          <th>Light theme</th>
-          <th>Dark theme</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><img alt="A code snippet in light theme" loading="lazy" src="https://images.lyuk98.com/8c7476c7-2a88-4536-801c-824ecf3fca43.avif"></td>
-          <td><img alt="A code snippet in dark theme" loading="lazy" src="https://images.lyuk98.com/220a5dc4-6b87-40a1-92e0-d42d494c5792.avif"></td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>Light theme</th>
+					<th>Dark theme</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><img alt="A code snippet in light theme" loading="lazy" src="https://images.lyuk98.com/8c7476c7-2a88-4536-801c-824ecf3fca43.avif"></td>
+					<td><img alt="A code snippet in dark theme" loading="lazy" src="https://images.lyuk98.com/220a5dc4-6b87-40a1-92e0-d42d494c5792.avif"></td>
+			</tr>
+	</tbody>
 </table>
 <p>It was one less reason for switching the note-taking service. However, it was not a proper solution; the developers could implement a much more permanent one.</p>
 <p>Anyway, I was glad that this problem is finally over with.</p>
@@ -4750,7 +5134,7 @@ To further debug and diagnose cluster problems, use &#39;kubectl cluster-info du
     <item>
       <title>Building a project (#3) - Attempting to run Kubernetes and OpenStack</title>
       <link>https://lyuk98.com/blog/2025/12/building-a-project-3-attempting-to-run-kubernetes-and-openstack/</link>
-      <pubDate>Mon, 01 Dec 2025 00:00:00 +0000</pubDate>
+      <pubDate>Mon, 01 Dec 2025 06:29:15 +0000</pubDate>
       <guid>https://lyuk98.com/blog/2025/12/building-a-project-3-attempting-to-run-kubernetes-and-openstack/</guid>
       <description>&lt;p&gt;This is a part of series &lt;em&gt;Building a project&lt;/em&gt;, where I try to make something using &lt;a href=&#34;https://www.openstack.org/&#34; title=&#34;Open Source Cloud Computing Infrastructure - OpenStack&#34;&gt;OpenStack&lt;/a&gt;.&lt;/p&gt;
 &lt;ol&gt;
@@ -5881,7 +6265,7 @@ ts-proxies-2              1/1     Running   0          53s
     <item>
       <title>Building a project (#2) - Preparing a server</title>
       <link>https://lyuk98.com/blog/2025/11/building-a-project-2-preparing-a-server/</link>
-      <pubDate>Wed, 05 Nov 2025 00:00:00 +0000</pubDate>
+      <pubDate>Wed, 05 Nov 2025 04:14:09 +0000</pubDate>
       <guid>https://lyuk98.com/blog/2025/11/building-a-project-2-preparing-a-server/</guid>
       <description>As an effort to host OpenStack, I prepared a device to run the service with.</description>
       <content:encoded><![CDATA[<p>This is a part of series <em>Building a project</em>, where I try to make something using <a href="https://www.openstack.org/" title="Open Source Cloud Computing Infrastructure - OpenStack">OpenStack</a>.</p>
@@ -6258,7 +6642,7 @@ Verifying file database and EFI images in /boot...
     <item>
       <title>Building obscure packages with Nix</title>
       <link>https://lyuk98.com/blog/2025/10/building-obscure-packages-with-nix/</link>
-      <pubDate>Tue, 28 Oct 2025 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 28 Oct 2025 12:21:05 +0000</pubDate>
       <guid>https://lyuk98.com/blog/2025/10/building-obscure-packages-with-nix/</guid>
       <description>It is understandable that not every software on the internet is available on any given Linux distribution, but it is sometimes disappointing when something I have been looking for is missing.</description>
       <content:encoded><![CDATA[<p>It is understandable that not every software on the internet is available on any given Linux distribution, but it is sometimes disappointing when something I have been looking for is missing.</p>
@@ -6809,18 +7193,18 @@ FAILED: [code=1] obj/modules/skshaper/src/libskshaper.SkShaper_harfbuzz.o
 <h2 id="adding-some-details">Adding some details</h2>
 <p>The build finally succeeded. I ran the application to appreciate the effort I have made, but soon noticed a small difference to the AppImage version:</p>
 <table>
-  <thead>
-      <tr>
-          <th>AppImage</th>
-          <th>Nix package</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><img alt="About window from Friction. Under its logo and title, there are lines of text: &ldquo;1.0.0-rc.2&rdquo;, &ldquo;NixOS 25.11 (Xantusia) x86_64 wayland&rdquo;, &ldquo;Mesa Intel(R) Xe Graphics (ADL GT2)&rdquo;, &ldquo;Qt 5.15.17&rdquo;, and &ldquo;Built from commit e1e2c9a2&rdquo;" loading="lazy" src="https://images.lyuk98.com/4a907fe6-95f5-45d7-9082-2079fa74034c.avif" title="The AppImage version"></td>
-          <td><picture><source media="(prefers-color-scheme: dark)" srcset="https://images.lyuk98.com/e317d139-1206-4309-9f51-df9800093973.avif"><img src="https://images.lyuk98.com/7212ba92-21b0-45bc-abc3-0aa4ed9323e4.avif" alt="About window from Friction. Under its logo and title, there are lines of text: &quot;1.0.0-dev&quot;, &quot;NixOS 25.11 (Xantusia) x86_64 X11&quot;, &quot;Mesa Intel(R) Xe Graphics (ADL GT2)&quot;, and &quot;Qt 5.15.17&quot;" title="The Nix package version"></picture></td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>AppImage</th>
+					<th>Nix package</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><img alt="About window from Friction. Under its logo and title, there are lines of text: &ldquo;1.0.0-rc.2&rdquo;, &ldquo;NixOS 25.11 (Xantusia) x86_64 wayland&rdquo;, &ldquo;Mesa Intel(R) Xe Graphics (ADL GT2)&rdquo;, &ldquo;Qt 5.15.17&rdquo;, and &ldquo;Built from commit e1e2c9a2&rdquo;" loading="lazy" src="https://images.lyuk98.com/4a907fe6-95f5-45d7-9082-2079fa74034c.avif" title="The AppImage version"></td>
+					<td><picture><source media="(prefers-color-scheme: dark)" srcset="https://images.lyuk98.com/e317d139-1206-4309-9f51-df9800093973.avif"><img src="https://images.lyuk98.com/7212ba92-21b0-45bc-abc3-0aa4ed9323e4.avif" alt="About window from Friction. Under its logo and title, there are lines of text: &quot;1.0.0-dev&quot;, &quot;NixOS 25.11 (Xantusia) x86_64 X11&quot;, &quot;Mesa Intel(R) Xe Graphics (ADL GT2)&quot;, and &quot;Qt 5.15.17&quot;" title="The Nix package version"></picture></td>
+			</tr>
+	</tbody>
 </table>
 <p>To change them, I modified the CMake flags a bit. To get the commit ID, I also changed <code>src</code>, fetching source based on <code>rev</code> instead of <code>tag</code>.</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-nix" data-lang="nix"><span style="display:flex;"><span>{
@@ -8061,7 +8445,7 @@ interface &#39;wl_surface&#39; has no event 2
     <item>
       <title>Hosting Ente with Terraform, Vault, and NixOS</title>
       <link>https://lyuk98.com/blog/2025/09/hosting-ente-with-terraform-vault-and-nixos/</link>
-      <pubDate>Sun, 28 Sep 2025 00:00:00 +0000</pubDate>
+      <pubDate>Sat, 27 Sep 2025 15:36:41 +0000</pubDate>
       <guid>https://lyuk98.com/blog/2025/09/hosting-ente-with-terraform-vault-and-nixos/</guid>
       <description>Ente, the private photo storage service, was self-hosted in a hard way using declarative methods of resource management.</description>
       <content:encoded><![CDATA[<p><img alt="Logo of Ente" loading="lazy" src="https://images.lyuk98.com/0998d5a9-bafe-4aa2-be99-d49144204337.avif"></p>
@@ -10042,7 +10426,7 @@ endpoint:
     <item>
       <title>Switching from Arch Linux to NixOS</title>
       <link>https://lyuk98.com/blog/2025/05/switching-from-arch-linux-to-nixos/</link>
-      <pubDate>Fri, 16 May 2025 00:00:00 +0000</pubDate>
+      <pubDate>Fri, 16 May 2025 12:15:30 +0000</pubDate>
       <guid>https://lyuk98.com/blog/2025/05/switching-from-arch-linux-to-nixos/</guid>
       <description>The switch to NixOS involved learning a whole new language. It may not be everyone&amp;#39;s cup of tea, but I personally enjoyed the journey I took to get it running.</description>
       <content:encoded><![CDATA[<blockquote>
@@ -10571,7 +10955,7 @@ these 407 derivations will be built:
     <item>
       <title>Using custom domain with Listed</title>
       <link>https://lyuk98.com/blog/2025/04/using-custom-domain-with-listed/</link>
-      <pubDate>Mon, 21 Apr 2025 00:00:00 +0000</pubDate>
+      <pubDate>Mon, 21 Apr 2025 07:51:00 +0000</pubDate>
       <guid>https://lyuk98.com/blog/2025/04/using-custom-domain-with-listed/</guid>
       <description>I wanted to use a custom domain for my blog. It was supposed to be easy, but the steps I took to solve the problem during the integration were far more than what I have initially expected.</description>
       <content:encoded><![CDATA[<p>Since around September 2025, Listed <a href="https://github.com/standardnotes/listed/pull/302" title="chore: remove new custom domain from settings by antsgar · Pull Request #302 · standardnotes/listed">no longer accepts</a> new requests for custom domains. The information below is therefore no longer relevant, but nevertheless kept as a record of what I have been through to make it work back then.</p>
@@ -12555,7 +12939,7 @@ Tasks: TOP =&gt; ssl:renew
     <item>
       <title>Using GPT fdisk to recover corrupted partition table</title>
       <link>https://lyuk98.com/blog/2025/04/using-gpt-fdisk-to-recover-corrupted-partition-table/</link>
-      <pubDate>Sun, 13 Apr 2025 00:00:00 +0000</pubDate>
+      <pubDate>Sat, 12 Apr 2025 17:51:54 +0000</pubDate>
       <guid>https://lyuk98.com/blog/2025/04/using-gpt-fdisk-to-recover-corrupted-partition-table/</guid>
       <description>I was not able to boot into Linux due to a corrupted partition table, which I tried to fix by using GPT fdisk.</description>
       <content:encoded><![CDATA[<p>I used Windows for a few hours on my laptop, which dual boots Arch Linux and Windows 11, and rebooted into Linux. However, after a while of unusual waiting, it failed to do so. It would have been nice to read the error first, but having previously experienced a similar problem, which once occurred when I first installed Windows 11 on top of the existing Linux installation <s>thanks to anti-cheat software</s>, I felt it has something to do with a damaged partition table.</p>
@@ -12666,7 +13050,7 @@ The operation has completed successfully.
     <item>
       <title>Self-hosting PeerTube with Tailscale</title>
       <link>https://lyuk98.com/blog/2025/03/self-hosting-peertube-with-tailscale/</link>
-      <pubDate>Thu, 27 Mar 2025 00:00:00 +0000</pubDate>
+      <pubDate>Thu, 27 Mar 2025 09:35:05 +0000</pubDate>
       <guid>https://lyuk98.com/blog/2025/03/self-hosting-peertube-with-tailscale/</guid>
       <description>I tried self-hosting PeerTube in a Tailscale network.</description>
       <content:encoded><![CDATA[<p>I have always wanted a dedicated space for my videos that are not necessarily meant to be shared. Even though I have stored them locally, I also wanted the convenience of accessing it from anywhere. That led me to self-hosting, with <a href="https://joinpeertube.org">PeerTube</a> chosen as a platform to host my videos. I also thought it could be a chance to learn new things.</p>
@@ -13037,7 +13421,7 @@ The operation has completed successfully.
     <item>
       <title>Building a project (#1) - Learning about OpenStack</title>
       <link>https://lyuk98.com/blog/2025/03/building-a-project-1-learning-about-openstack/</link>
-      <pubDate>Tue, 11 Mar 2025 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 11 Mar 2025 02:54:05 +0000</pubDate>
       <guid>https://lyuk98.com/blog/2025/03/building-a-project-1-learning-about-openstack/</guid>
       <description>&lt;p&gt;This is a part of series &lt;em&gt;Building a project&lt;/em&gt;, where I try to make something using &lt;a href=&#34;https://www.openstack.org/&#34;&gt;OpenStack&lt;/a&gt;.&lt;/p&gt;
 &lt;ol&gt;
@@ -13161,7 +13545,7 @@ The operation has completed successfully.
     <item>
       <title>Getting started with Listed</title>
       <link>https://lyuk98.com/blog/2025/03/getting-started-with-listed/</link>
-      <pubDate>Tue, 11 Mar 2025 00:00:00 +0000</pubDate>
+      <pubDate>Mon, 10 Mar 2025 16:21:32 +0000</pubDate>
       <guid>https://lyuk98.com/blog/2025/03/getting-started-with-listed/</guid>
       <description>&lt;p&gt;Hello to whoever is reading the first post of this blog! Neither writing nor showing my work to public is within my comfort zone, but it is what I aim to overcome, starting with this post.&lt;/p&gt;
 &lt;h1 id=&#34;my-introduction-to-standard-notes-and-listed&#34;&gt;My introduction to Standard Notes and Listed&lt;/h1&gt;

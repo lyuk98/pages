@@ -282,52 +282,52 @@ www.lyuk98.com
 </picture>
 <p>When it was done, I went to my DNS provider, Cloudflare. From there, I added <a href="https://docs.codeberg.org/codeberg-pages/using-custom-domain/#option-3%3A-a%2Faaaa-record" title="Using custom domains | Codeberg Documentation">the following records</a> to my domain:</p>
 <table>
-  <thead>
-      <tr>
-          <th>Type</th>
-          <th>Name</th>
-          <th>Data</th>
-          <th>Proxy status</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><code>A</code></td>
-          <td><code>@</code></td>
-          <td><code>217.197.84.141</code></td>
-          <td>DNS only</td>
-      </tr>
-      <tr>
-          <td><code>AAAA</code></td>
-          <td><code>@</code></td>
-          <td><code>2a0a:4580:103f:c0de::2</code></td>
-          <td>DNS only</td>
-      </tr>
-      <tr>
-          <td><code>TXT</code></td>
-          <td><code>@</code></td>
-          <td><code>pages.pages.lyuk98.codeberg.page</code></td>
-          <td>DNS only</td>
-      </tr>
-      <tr>
-          <td><code>A</code></td>
-          <td><code>www</code></td>
-          <td><code>217.197.84.141</code></td>
-          <td>DNS only</td>
-      </tr>
-      <tr>
-          <td><code>AAAA</code></td>
-          <td><code>www</code></td>
-          <td><code>2a0a:4580:103f:c0de::2</code></td>
-          <td>DNS only</td>
-      </tr>
-      <tr>
-          <td><code>TXT</code></td>
-          <td><code>www</code></td>
-          <td><code>pages.pages.lyuk98.codeberg.page</code></td>
-          <td>DNS only</td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>Type</th>
+					<th>Name</th>
+					<th>Data</th>
+					<th>Proxy status</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>A</code></td>
+					<td><code>@</code></td>
+					<td><code>217.197.84.141</code></td>
+					<td>DNS only</td>
+			</tr>
+			<tr>
+					<td><code>AAAA</code></td>
+					<td><code>@</code></td>
+					<td><code>2a0a:4580:103f:c0de::2</code></td>
+					<td>DNS only</td>
+			</tr>
+			<tr>
+					<td><code>TXT</code></td>
+					<td><code>@</code></td>
+					<td><code>pages.pages.lyuk98.codeberg.page</code></td>
+					<td>DNS only</td>
+			</tr>
+			<tr>
+					<td><code>A</code></td>
+					<td><code>www</code></td>
+					<td><code>217.197.84.141</code></td>
+					<td>DNS only</td>
+			</tr>
+			<tr>
+					<td><code>AAAA</code></td>
+					<td><code>www</code></td>
+					<td><code>2a0a:4580:103f:c0de::2</code></td>
+					<td>DNS only</td>
+			</tr>
+			<tr>
+					<td><code>TXT</code></td>
+					<td><code>www</code></td>
+					<td><code>pages.pages.lyuk98.codeberg.page</code></td>
+					<td>DNS only</td>
+			</tr>
+	</tbody>
 </table>
 <p>I messed up in this step, in two ways:</p>
 <ul>

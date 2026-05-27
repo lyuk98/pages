@@ -12,12 +12,12 @@
     <generator>Hugo</generator>
     <language>en</language>
     <copyright>This work is marked CC0 1.0 Universal</copyright>
-    <lastBuildDate>Tue, 28 Apr 2026 09:19:54 -0400</lastBuildDate>
+    <lastBuildDate>Sat, 02 May 2026 09:17:07 -0400</lastBuildDate>
     <atom:link href="https://lyuk98.com/tags/cloudflare/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Building a homelab (#1) - Creating a Kubernetes cluster with Talos Linux</title>
       <link>https://lyuk98.com/blog/2026/02/building-a-homelab-1-creating-a-kubernetes-cluster-with-talos-linux/</link>
-      <pubDate>Thu, 26 Feb 2026 00:00:00 +0000</pubDate>
+      <pubDate>Thu, 26 Feb 2026 05:42:07 +0000</pubDate>
       <guid>https://lyuk98.com/blog/2026/02/building-a-homelab-1-creating-a-kubernetes-cluster-with-talos-linux/</guid>
       <description>&lt;p&gt;This is part of series &lt;em&gt;Building a homelab&lt;/em&gt;, where I document my journey to build my own homelab with Kubernetes.&lt;/p&gt;
 &lt;ol&gt;
@@ -325,20 +325,20 @@ temp1:        +64.5°C
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><p>I then created <a href="https://login.tailscale.com/admin/settings/trust-credentials/add" title="New credential - Tailscale">an OAuth credential</a> for the OpenTofu workflow to do its thing. Because the tags <code>tag:k8s-operator</code> and <code>tag:k8s-node</code> are owned by <code>tag:ci</code>, I did not have to be overly specific in assigning one.</p>
 <table>
-  <thead>
-      <tr>
-          <th>General</th>
-          <th>Devices</th>
-          <th>Keys</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><picture><source media="(prefers-color-scheme: dark)" srcset="https://images.lyuk98.com/03d1dde4-fd9c-4aac-8b87-3560e6808897.avif"><img src="https://images.lyuk98.com/5ef01f8f-f3d9-484c-95e5-7b10725e316e.avif" alt="&quot;General&quot; section of scopes to choose for the new OAuth credential. &quot;Write&quot; scope for &quot;Services&quot; is checked, and the tag is set to &quot;tag:ci&quot;."></picture></td>
-          <td><picture><source media="(prefers-color-scheme: dark)" srcset="https://images.lyuk98.com/81580f84-346e-4735-81a6-31892af21251.avif"><img src="https://images.lyuk98.com/b5cdbf8c-d6dd-47b1-9684-5939282f7e82.avif" alt="&quot;Devices&quot; section of scopes to choose for the new OAuth credential. &quot;Write&quot; scope for &quot;Core&quot; is checked, and the tag is set to &quot;tag:ci&quot;."></picture></td>
-          <td><picture><source media="(prefers-color-scheme: dark)" srcset="https://images.lyuk98.com/ec6844c1-5695-4209-b31a-8c936880f142.avif"><img src="https://images.lyuk98.com/fdbe46de-d14b-4c35-9c5a-06498f1f47a7.avif" alt="&quot;Keys&quot; section of scopes to choose for the new OAuth credential. &quot;Write&quot; scopes for &quot;Auth Keys&quot; and &quot;OAuth Keys&quot; are checked, and the tag is set to &quot;tag:ci&quot;."></picture></td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>General</th>
+					<th>Devices</th>
+					<th>Keys</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><picture><source media="(prefers-color-scheme: dark)" srcset="https://images.lyuk98.com/03d1dde4-fd9c-4aac-8b87-3560e6808897.avif"><img src="https://images.lyuk98.com/5ef01f8f-f3d9-484c-95e5-7b10725e316e.avif" alt="&quot;General&quot; section of scopes to choose for the new OAuth credential. &quot;Write&quot; scope for &quot;Services&quot; is checked, and the tag is set to &quot;tag:ci&quot;."></picture></td>
+					<td><picture><source media="(prefers-color-scheme: dark)" srcset="https://images.lyuk98.com/81580f84-346e-4735-81a6-31892af21251.avif"><img src="https://images.lyuk98.com/b5cdbf8c-d6dd-47b1-9684-5939282f7e82.avif" alt="&quot;Devices&quot; section of scopes to choose for the new OAuth credential. &quot;Write&quot; scope for &quot;Core&quot; is checked, and the tag is set to &quot;tag:ci&quot;."></picture></td>
+					<td><picture><source media="(prefers-color-scheme: dark)" srcset="https://images.lyuk98.com/ec6844c1-5695-4209-b31a-8c936880f142.avif"><img src="https://images.lyuk98.com/fdbe46de-d14b-4c35-9c5a-06498f1f47a7.avif" alt="&quot;Keys&quot; section of scopes to choose for the new OAuth credential. &quot;Write&quot; scopes for &quot;Auth Keys&quot; and &quot;OAuth Keys&quot; are checked, and the tag is set to &quot;tag:ci&quot;."></picture></td>
+			</tr>
+	</tbody>
 </table>
 <p>By setting up Tailscale&rsquo;s API server proxy, <a href="https://tailscale.com/docs/features/kubernetes-operator/how-to/api-server-proxy#configuring-the-api-server-proxy-in-auth-mode" title="Access the Kubernetes control plane using an API server proxy · Tailscale Docs">in &ldquo;auth mode&rdquo;</a> in particular, my identity in the tailnet could be used to impersonate specific Kubernetes roles.</p>
 <blockquote>
@@ -1337,7 +1337,7 @@ To further debug and diagnose cluster problems, use &#39;kubectl cluster-info du
     <item>
       <title>Hosting Ente with Terraform, Vault, and NixOS</title>
       <link>https://lyuk98.com/blog/2025/09/hosting-ente-with-terraform-vault-and-nixos/</link>
-      <pubDate>Sun, 28 Sep 2025 00:00:00 +0000</pubDate>
+      <pubDate>Sat, 27 Sep 2025 15:36:41 +0000</pubDate>
       <guid>https://lyuk98.com/blog/2025/09/hosting-ente-with-terraform-vault-and-nixos/</guid>
       <description>Ente, the private photo storage service, was self-hosted in a hard way using declarative methods of resource management.</description>
       <content:encoded><![CDATA[<p><img alt="Logo of Ente" loading="lazy" src="https://images.lyuk98.com/0998d5a9-bafe-4aa2-be99-d49144204337.avif"></p>

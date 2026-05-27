@@ -12,12 +12,12 @@
     <generator>Hugo</generator>
     <language>en</language>
     <copyright>This work is marked CC0 1.0 Universal</copyright>
-    <lastBuildDate>Thu, 19 Mar 2026 16:38:20 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 02 May 2026 09:17:07 -0400</lastBuildDate>
     <atom:link href="https://lyuk98.com/tags/ubuntu/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Self-hosting PeerTube with Tailscale</title>
       <link>https://lyuk98.com/blog/2025/03/self-hosting-peertube-with-tailscale/</link>
-      <pubDate>Thu, 27 Mar 2025 00:00:00 +0000</pubDate>
+      <pubDate>Thu, 27 Mar 2025 09:35:05 +0000</pubDate>
       <guid>https://lyuk98.com/blog/2025/03/self-hosting-peertube-with-tailscale/</guid>
       <description>I tried self-hosting PeerTube in a Tailscale network.</description>
       <content:encoded><![CDATA[<p>I have always wanted a dedicated space for my videos that are not necessarily meant to be shared. Even though I have stored them locally, I also wanted the convenience of accessing it from anywhere. That led me to self-hosting, with <a href="https://joinpeertube.org">PeerTube</a> chosen as a platform to host my videos. I also thought it could be a chance to learn new things.</p>

@@ -12,12 +12,12 @@
     <generator>Hugo</generator>
     <language>en</language>
     <copyright>This work is marked CC0 1.0 Universal</copyright>
-    <lastBuildDate>Fri, 20 Mar 2026 22:43:36 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 02 May 2026 09:17:07 -0400</lastBuildDate>
     <atom:link href="https://lyuk98.com/tags/sops/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Building a project (#3) - Attempting to run Kubernetes and OpenStack</title>
       <link>https://lyuk98.com/blog/2025/12/building-a-project-3-attempting-to-run-kubernetes-and-openstack/</link>
-      <pubDate>Mon, 01 Dec 2025 00:00:00 +0000</pubDate>
+      <pubDate>Mon, 01 Dec 2025 06:29:15 +0000</pubDate>
       <guid>https://lyuk98.com/blog/2025/12/building-a-project-3-attempting-to-run-kubernetes-and-openstack/</guid>
       <description>&lt;p&gt;This is a part of series &lt;em&gt;Building a project&lt;/em&gt;, where I try to make something using &lt;a href=&#34;https://www.openstack.org/&#34; title=&#34;Open Source Cloud Computing Infrastructure - OpenStack&#34;&gt;OpenStack&lt;/a&gt;.&lt;/p&gt;
 &lt;ol&gt;
@@ -1148,7 +1148,7 @@ ts-proxies-2              1/1     Running   0          53s
     <item>
       <title>Building a project (#2) - Preparing a server</title>
       <link>https://lyuk98.com/blog/2025/11/building-a-project-2-preparing-a-server/</link>
-      <pubDate>Wed, 05 Nov 2025 00:00:00 +0000</pubDate>
+      <pubDate>Wed, 05 Nov 2025 04:14:09 +0000</pubDate>
       <guid>https://lyuk98.com/blog/2025/11/building-a-project-2-preparing-a-server/</guid>
       <description>As an effort to host OpenStack, I prepared a device to run the service with.</description>
       <content:encoded><![CDATA[<p>This is a part of series <em>Building a project</em>, where I try to make something using <a href="https://www.openstack.org/" title="Open Source Cloud Computing Infrastructure - OpenStack">OpenStack</a>.</p>
@@ -1525,7 +1525,7 @@ Verifying file database and EFI images in /boot...
     <item>
       <title>Hosting Ente with Terraform, Vault, and NixOS</title>
       <link>https://lyuk98.com/blog/2025/09/hosting-ente-with-terraform-vault-and-nixos/</link>
-      <pubDate>Sun, 28 Sep 2025 00:00:00 +0000</pubDate>
+      <pubDate>Sat, 27 Sep 2025 15:36:41 +0000</pubDate>
       <guid>https://lyuk98.com/blog/2025/09/hosting-ente-with-terraform-vault-and-nixos/</guid>
       <description>Ente, the private photo storage service, was self-hosted in a hard way using declarative methods of resource management.</description>
       <content:encoded><![CDATA[<p><img alt="Logo of Ente" loading="lazy" src="https://images.lyuk98.com/0998d5a9-bafe-4aa2-be99-d49144204337.avif"></p>
@@ -3506,7 +3506,7 @@ endpoint:
     <item>
       <title>Switching from Arch Linux to NixOS</title>
       <link>https://lyuk98.com/blog/2025/05/switching-from-arch-linux-to-nixos/</link>
-      <pubDate>Fri, 16 May 2025 00:00:00 +0000</pubDate>
+      <pubDate>Fri, 16 May 2025 12:15:30 +0000</pubDate>
       <guid>https://lyuk98.com/blog/2025/05/switching-from-arch-linux-to-nixos/</guid>
       <description>The switch to NixOS involved learning a whole new language. It may not be everyone&amp;#39;s cup of tea, but I personally enjoyed the journey I took to get it running.</description>
       <content:encoded><![CDATA[<blockquote>

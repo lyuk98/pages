@@ -12,7 +12,7 @@
     <generator>Hugo</generator>
     <language>en</language>
     <copyright>This work is marked CC0 1.0 Universal</copyright>
-    <lastBuildDate>Tue, 28 Apr 2026 09:19:54 -0400</lastBuildDate>
+    <lastBuildDate>Sat, 09 May 2026 14:52:05 -0400</lastBuildDate>
     <atom:link href="https://lyuk98.com/tags/tailscale/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Building a homelab (#2) - Setting up Argo CD</title>
@@ -38,7 +38,7 @@
 <p>With how (somewhat) effortless installing <a href="https://helm.sh/" title="Helm">Helm</a> charts with <a href="https://developer.hashicorp.com/terraform" title="Terraform | HashiCorp Developer">Terraform</a>/<a href="https://opentofu.org/" title="OpenTofu">OpenTofu</a> was, I initially considered using the infrastructure-as-code tool to deploy just about everything. However, I then realised that:</p>
 <ul>
 <li>not everything is packaged as Helm charts</li>
-<li>applying some manifests with Terraform/OpenTofu can be problematic, especially if the resource in question is a <a href="https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/" title="Extend the Kubernetes API with CustomResourceDefinitions | Kubernetes"><code>CustomResourceDefinition</code></a> (CRD) object</li>
+<li>if the <a href="https://search.opentofu.org/provider/hashicorp/kubernetes/v3.0.1" title="Provider: Kubernetes - hashicorp/kubernetes - OpenTofu Registry">Kubernetes provider</a> is used as an alternative to Helm, applying some manifests with Terraform/OpenTofu can be problematic, especially if the resource in question is a <a href="https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/" title="Extend the Kubernetes API with CustomResourceDefinitions | Kubernetes"><code>CustomResourceDefinition</code></a> (CRD) object</li>
 </ul>
 <p>The reason for the latter is that the <a href="https://search.opentofu.org/provider/hashicorp/kubernetes/v3.0.1/docs/resources/manifest" title="Kubernetes: kubernetes_manifest - hashicorp/kubernetes - OpenTofu Registry"><code>kubernetes_manifest</code> resource</a> from the <a href="https://search.opentofu.org/provider/hashicorp/kubernetes/v3.0.1" title="Provider: Kubernetes - hashicorp/kubernetes - OpenTofu Registry">Kubernetes provider</a> requires the cluster to be already set up prior to planning.</p>
 <blockquote cite="https://search.opentofu.org/provider/hashicorp/kubernetes/v3.0.1/docs/resources/manifest"><p>This resource requires API access during planning time. This means the cluster has to be accessible at plan time and thus cannot be created in the same apply operation. We recommend only using this resource for custom resources or resources not yet fully supported by the provider.</p>
@@ -56,8 +56,8 @@
 </span></span></span><span style="display:flex;"><span>[lyuk98@framework:~]$ talosctl shutdown
 </span></span></code></pre></div>
 <details>
-  <summary>I then removed the device&rsquo;s cover, like I have previously done.</summary>
-  <blockquote cite="/blog/2025/11/building-a-project-2-preparing-a-server/#disconnecting-the-battery"><p>First, I removed eight screws from the bottom of the laptop.</p>
+	<summary>I then removed the device&rsquo;s cover, like I have previously done.</summary>
+	<blockquote cite="/blog/2025/11/building-a-project-2-preparing-a-server/#disconnecting-the-battery"><p>First, I removed eight screws from the bottom of the laptop.</p>
 <p><img alt="The laptop flipped upside down" loading="lazy" src="https://images.lyuk98.com/1a0e87a5-f35c-4bde-8f14-abf0073d7ad0.avif"></p>
 <p>The flap in the middle was then opened, and a screw hidden underneath was removed.</p>
 <p><img alt="A flap in the middle of the laptop&rsquo;s bottom cover is partially opened, with a screwdriver keeping it from closing. The screwdriver is placed on top of a screw underneath the flap." loading="lazy" src="https://images.lyuk98.com/5d43cbe9-0b19-4634-91c0-3950c54625bf.avif"></p>
@@ -713,15 +713,15 @@ bucket = &#34;opentofu-state-kubernetes&#34;
 </span></span><span style="display:flex;"><span>  - <span style="color:#ae81ff">letsencrypt.yaml</span>
 </span></span></code></pre></div><p>Cluster-wide issuer objects using DNS-01 challenges were then defined, where <a href="https://github.com/lyuk98/argocd-kubernetes/blob/8116239483ee68c4310e270478cb0d8d1f6682fb/cert-manager/letsencrypt-staging.yaml" title="argocd-kubernetes/cert-manager/letsencrypt-staging.yaml at 8116239483ee68c4310e270478cb0d8d1f6682fb · lyuk98/argocd-kubernetes"><code>letsencrypt-staging.yaml</code></a> uses <a href="https://letsencrypt.org/docs/staging-environment/" title="Staging Environment - Let&#39;s Encrypt">the staging environment from Let&rsquo;s Encrypt</a>.</p>
 <table>
-  <thead>
-      <tr>
-          <th><a href="https://github.com/lyuk98/argocd-kubernetes/blob/8116239483ee68c4310e270478cb0d8d1f6682fb/cert-manager/letsencrypt-staging.yaml" title="argocd-kubernetes/cert-manager/letsencrypt-staging.yaml at 8116239483ee68c4310e270478cb0d8d1f6682fb · lyuk98/argocd-kubernetes"><code>letsencrypt-staging.yaml</code></a></th>
-          <th><a href="https://github.com/lyuk98/argocd-kubernetes/blob/8116239483ee68c4310e270478cb0d8d1f6682fb/cert-manager/letsencrypt.yaml" title="argocd-kubernetes/cert-manager/letsencrypt.yaml at 8116239483ee68c4310e270478cb0d8d1f6682fb · lyuk98/argocd-kubernetes"><code>letsencrypt.yaml</code></a></th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">cert-manager.io/v1</span>
+	<thead>
+			<tr>
+					<th><a href="https://github.com/lyuk98/argocd-kubernetes/blob/8116239483ee68c4310e270478cb0d8d1f6682fb/cert-manager/letsencrypt-staging.yaml" title="argocd-kubernetes/cert-manager/letsencrypt-staging.yaml at 8116239483ee68c4310e270478cb0d8d1f6682fb · lyuk98/argocd-kubernetes"><code>letsencrypt-staging.yaml</code></a></th>
+					<th><a href="https://github.com/lyuk98/argocd-kubernetes/blob/8116239483ee68c4310e270478cb0d8d1f6682fb/cert-manager/letsencrypt.yaml" title="argocd-kubernetes/cert-manager/letsencrypt.yaml at 8116239483ee68c4310e270478cb0d8d1f6682fb · lyuk98/argocd-kubernetes"><code>letsencrypt.yaml</code></a></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">cert-manager.io/v1</span>
 </span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">ClusterIssuer</span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
@@ -741,7 +741,7 @@ bucket = &#34;opentofu-state-kubernetes&#34;
 </span></span><span style="display:flex;"><span>            <span style="color:#f92672">apiTokenSecretRef</span>:
 </span></span><span style="display:flex;"><span>              <span style="color:#f92672">name</span>: <span style="color:#ae81ff">cloudflare-api-token</span>
 </span></span><span style="display:flex;"><span>              <span style="color:#f92672">key</span>: <span style="color:#ae81ff">api-token</span></span></span></code></pre></div></td>
-          <td><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">cert-manager.io/v1</span>
+					<td><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">cert-manager.io/v1</span>
 </span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">ClusterIssuer</span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#f92672">metadata</span>:
@@ -761,8 +761,8 @@ bucket = &#34;opentofu-state-kubernetes&#34;
 </span></span><span style="display:flex;"><span>            <span style="color:#f92672">apiTokenSecretRef</span>:
 </span></span><span style="display:flex;"><span>              <span style="color:#f92672">name</span>: <span style="color:#ae81ff">cloudflare-api-token</span>
 </span></span><span style="display:flex;"><span>              <span style="color:#f92672">key</span>: <span style="color:#ae81ff">api-token</span></span></span></code></pre></div></td>
-      </tr>
-  </tbody>
+			</tr>
+	</tbody>
 </table>
 <p>The email (<code>spec.acme.email</code>) was set to blank, which OpenTofu <a href="/blog/2026/04/building-a-homelab-2-setting-up-argo-cd/#application-cert-manager" title="Building a homelab (#2) - Setting up Argo CD">will later patch</a>. Aside from that, <a href="https://letsencrypt.org/docs/profiles/#shortlived" title="Profiles - Let&#39;s Encrypt">the shortlived profile</a> was to be used for issuing certificates; just 160 hours of validity period was not an issue to me, since everything was going to be automated anyway.</p>
 <h4 id="kustomization-tailscale"><code>Kustomization</code>: Tailscale</h4>
@@ -839,15 +839,15 @@ bucket = &#34;opentofu-state-kubernetes&#34;
 <h4 id="kustomization-argo-cd"><code>Kustomization</code>: Argo CD</h4>
 <p>For Argo CD, two resources that <a href="https://github.com/lyuk98/argocd-kubernetes/blob/8116239483ee68c4310e270478cb0d8d1f6682fb/argocd/kustomization.yaml"><code>kustomization.yaml</code></a> includes are <a href="https://gateway-api.sigs.k8s.io/api-types/httproute/" title="HTTPRoute - Kubernetes Gateway API"><code>HTTPRoute</code></a> and <a href="https://gateway-api.sigs.k8s.io/api-types/grpcroute/" title="GRPCRoute - Kubernetes Gateway API"><code>GRPCRoute</code></a> that Argo CD wrote about <a href="https://argo-cd.readthedocs.io/en/release-3.3/operator-manual/ingress/#cilium-gateway-api-example" title="Ingress Configuration - Argo CD - Declarative GitOps CD for Kubernetes">in their documentation</a>.</p>
 <table>
-  <thead>
-      <tr>
-          <th><a href="https://github.com/lyuk98/argocd-kubernetes/blob/8116239483ee68c4310e270478cb0d8d1f6682fb/argocd/argocd-http-route.yaml" title="argocd-kubernetes/argocd/argocd-http-route.yaml at 8116239483ee68c4310e270478cb0d8d1f6682fb · lyuk98/argocd-kubernetes"><code>argocd-http-route.yaml</code></a></th>
-          <th><a href="https://github.com/lyuk98/argocd-kubernetes/blob/8116239483ee68c4310e270478cb0d8d1f6682fb/argocd/argocd-grpc-route.yaml" title="argocd-kubernetes/argocd/argocd-grpc-route.yaml at 8116239483ee68c4310e270478cb0d8d1f6682fb · lyuk98/argocd-kubernetes"><code>argocd-grpc-route.yaml</code></a></th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#75715e"># Gateway API - HTTPRoute</span>
+	<thead>
+			<tr>
+					<th><a href="https://github.com/lyuk98/argocd-kubernetes/blob/8116239483ee68c4310e270478cb0d8d1f6682fb/argocd/argocd-http-route.yaml" title="argocd-kubernetes/argocd/argocd-http-route.yaml at 8116239483ee68c4310e270478cb0d8d1f6682fb · lyuk98/argocd-kubernetes"><code>argocd-http-route.yaml</code></a></th>
+					<th><a href="https://github.com/lyuk98/argocd-kubernetes/blob/8116239483ee68c4310e270478cb0d8d1f6682fb/argocd/argocd-grpc-route.yaml" title="argocd-kubernetes/argocd/argocd-grpc-route.yaml at 8116239483ee68c4310e270478cb0d8d1f6682fb · lyuk98/argocd-kubernetes"><code>argocd-grpc-route.yaml</code></a></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#75715e"># Gateway API - HTTPRoute</span>
 </span></span><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">gateway.networking.k8s.io/v1</span>
 </span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">HTTPRoute</span>
 </span></span><span style="display:flex;"><span>
@@ -868,7 +868,7 @@ bucket = &#34;opentofu-state-kubernetes&#34;
 </span></span><span style="display:flex;"><span>        - <span style="color:#f92672">path</span>:
 </span></span><span style="display:flex;"><span>            <span style="color:#f92672">type</span>: <span style="color:#ae81ff">PathPrefix</span>
 </span></span><span style="display:flex;"><span>            <span style="color:#f92672">value</span>: <span style="color:#ae81ff">/</span></span></span></code></pre></div></td>
-          <td><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#75715e"># Gateway API - GRPCRoute</span>
+					<td><div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml"><span style="display:flex;"><span><span style="color:#75715e"># Gateway API - GRPCRoute</span>
 </span></span><span style="display:flex;"><span><span style="color:#f92672">apiVersion</span>: <span style="color:#ae81ff">gateway.networking.k8s.io/v1</span>
 </span></span><span style="display:flex;"><span><span style="color:#f92672">kind</span>: <span style="color:#ae81ff">GRPCRoute</span>
 </span></span><span style="display:flex;"><span>
@@ -890,8 +890,8 @@ bucket = &#34;opentofu-state-kubernetes&#34;
 </span></span><span style="display:flex;"><span>            - <span style="color:#f92672">name</span>: <span style="color:#ae81ff">Content-Type</span>
 </span></span><span style="display:flex;"><span>              <span style="color:#f92672">type</span>: <span style="color:#ae81ff">RegularExpression</span>
 </span></span><span style="display:flex;"><span>              <span style="color:#f92672">value</span>: <span style="color:#e6db74">&#34;^application/grpc.*$&#34;</span></span></span></code></pre></div></td>
-      </tr>
-  </tbody>
+			</tr>
+	</tbody>
 </table>
 <p>The routes were set to use the Tailscale <code>Gateway</code>. The <code>hostnames</code> properties were later to be filled by OpenTofu.</p>
 <h3 id="appproject-and-application"><code>AppProject</code> and <code>Application</code></h3>
@@ -1376,8 +1376,8 @@ bucket = &#34;opentofu-state-kubernetes&#34;
 <p>The graph became complex to the point where it essentially became incomprehensible. To understand the application flow better, I read the code and wrote what would be done in each step of <code>tofu apply</code>.</p>
 
 <details open>
-  <summary><strong>Step 1</strong></summary>
-  <ul>
+	<summary><strong>Step 1</strong></summary>
+	<ul>
 <li>The following providers are set up:
 <ul>
 <li><code>provider &quot;cloudflare&quot;</code></li>
@@ -1393,8 +1393,8 @@ bucket = &#34;opentofu-state-kubernetes&#34;
 
 
 <details open>
-  <summary><strong>Step 2</strong></summary>
-  <ul>
+	<summary><strong>Step 2</strong></summary>
+	<ul>
 <li><code>data.cloudflare_zone.default</code> retrieves information about the specified Cloudflare zone</li>
 <li><code>random_password.talos_encryption_passphrase_xps13</code> generates storage encryption passphrase for XPS 13</li>
 <li>OAuth clients from Tailscale are generated for Kubernetes operator as well as Talos Linux nodes:
@@ -1410,8 +1410,8 @@ bucket = &#34;opentofu-state-kubernetes&#34;
 
 
 <details open>
-  <summary><strong>Step 3</strong></summary>
-  <ul>
+	<summary><strong>Step 3</strong></summary>
+	<ul>
 <li><code>data.talos_machine_configuration.controlplane</code> prepares machine configuration for control plane nodes</li>
 <li><code>data.talos_image_factory_urls.xps13</code> makes URLs for the Image Factory schematic (for XPS 13) available</li>
 </ul>
@@ -1419,24 +1419,24 @@ bucket = &#34;opentofu-state-kubernetes&#34;
 
 
 <details open>
-  <summary><strong>Step 4</strong></summary>
-  <ul>
+	<summary><strong>Step 4</strong></summary>
+	<ul>
 <li><code>talos_machine_configuration_apply.xps13</code> applies configuration to XPS 13, installing Talos Linux</li>
 </ul>
 </details>
 
 
 <details open>
-  <summary><strong>Step 5</strong></summary>
-  <ul>
+	<summary><strong>Step 5</strong></summary>
+	<ul>
 <li><code>data.tailscale_device.xps13</code> waits until the node connects to the tailnet, then retrieves its information</li>
 </ul>
 </details>
 
 
 <details open>
-  <summary><strong>Step 6</strong></summary>
-  <ul>
+	<summary><strong>Step 6</strong></summary>
+	<ul>
 <li>The following DNS records for the Talos Linux nodes are added:
 <ul>
 <li><code>cloudflare_dns_record.xps13_a</code></li>
@@ -1449,8 +1449,8 @@ bucket = &#34;opentofu-state-kubernetes&#34;
 
 
 <details open>
-  <summary><strong>Step 7</strong></summary>
-  <ul>
+	<summary><strong>Step 7</strong></summary>
+	<ul>
 <li><code>time_sleep.dns_ready</code> waits while DNS records propagate</li>
 <li><code>data.talos_client_configuration.kubernetes</code> generates <code>talosconfig</code> that can be used to access Talos Linux nodes via <code>talosctl</code></li>
 </ul>
@@ -1458,8 +1458,8 @@ bucket = &#34;opentofu-state-kubernetes&#34;
 
 
 <details open>
-  <summary><strong>Step 8</strong></summary>
-  <ul>
+	<summary><strong>Step 8</strong></summary>
+	<ul>
 <li><code>terraform_data.dns_ready</code> checks, and optionally waits, for DNS propagation</li>
 <li><code>local_sensitive_file.talosconfig</code> writes generated <code>talosconfig</code> to the local file system</li>
 </ul>
@@ -1467,16 +1467,16 @@ bucket = &#34;opentofu-state-kubernetes&#34;
 
 
 <details open>
-  <summary><strong>Step 9</strong></summary>
-  <ul>
+	<summary><strong>Step 9</strong></summary>
+	<ul>
 <li><code>talos_cluster_kubeconfig.kubernetes</code> generates <code>kubeconfig</code> for accessing the Kubernetes cluster via <code>kubectl</code></li>
 </ul>
 </details>
 
 
 <details open>
-  <summary><strong>Step 10</strong></summary>
-  <ul>
+	<summary><strong>Step 10</strong></summary>
+	<ul>
 <li>The following providers are set up using generated <code>kubeconfig</code>:
 <ul>
 <li><code>provider &quot;helm&quot;</code></li>
@@ -1490,8 +1490,8 @@ bucket = &#34;opentofu-state-kubernetes&#34;
 
 
 <details open>
-  <summary><strong>Step 11</strong></summary>
-  <ul>
+	<summary><strong>Step 11</strong></summary>
+	<ul>
 <li>Four Kubernetes <code>Namespace</code> resources are created:
 <ul>
 <li><code>kubernetes_namespace_v1.argocd</code></li>
@@ -1506,8 +1506,8 @@ bucket = &#34;opentofu-state-kubernetes&#34;
 
 
 <details open>
-  <summary><strong>Step 12</strong></summary>
-  <ul>
+	<summary><strong>Step 12</strong></summary>
+	<ul>
 <li><code>kustomization_resource.gateway_api_p0</code> applies Gateway API resources with <code>kind</code> <code>Namespace</code> and <code>CustomResourceDefinition</code></li>
 <li><code>kubernetes_secret_v1.cloudflare_api_token</code> creates Kubernetes <code>Secret</code> containing Cloudflare API token</li>
 </ul>
@@ -1515,32 +1515,32 @@ bucket = &#34;opentofu-state-kubernetes&#34;
 
 
 <details open>
-  <summary><strong>Step 13</strong></summary>
-  <ul>
+	<summary><strong>Step 13</strong></summary>
+	<ul>
 <li><code>kustomization_resource.gateway_api_p1</code> applies Gateway API resources with <code>kind</code> other than <code>Namespace</code>, <code>CustomResourceDefinition</code>, <code>MutatingWebhookConfiguration</code>, and <code>ValidatingWebhookConfiguration</code></li>
 </ul>
 </details>
 
 
 <details open>
-  <summary><strong>Step 14</strong></summary>
-  <ul>
+	<summary><strong>Step 14</strong></summary>
+	<ul>
 <li><code>kustomization_resource.gateway_api_p2</code> applies remaining Gateway API resources</li>
 </ul>
 </details>
 
 
 <details open>
-  <summary><strong>Step 15</strong></summary>
-  <ul>
+	<summary><strong>Step 15</strong></summary>
+	<ul>
 <li><code>helm_release.cilium</code> installs Helm chart for Cilium</li>
 </ul>
 </details>
 
 
 <details open>
-  <summary><strong>Step 16</strong></summary>
-  <ul>
+	<summary><strong>Step 16</strong></summary>
+	<ul>
 <li>The following Helm charts are installed:
 <ul>
 <li><code>helm_release.argocd</code></li>
@@ -1554,32 +1554,32 @@ bucket = &#34;opentofu-state-kubernetes&#34;
 
 
 <details open>
-  <summary><strong>Step 17</strong></summary>
-  <ul>
+	<summary><strong>Step 17</strong></summary>
+	<ul>
 <li><code>helm_release.argocd_project</code> sets up an Argo CD <code>AppProject</code></li>
 </ul>
 </details>
 
 
 <details open>
-  <summary><strong>Step 18</strong></summary>
-  <ul>
+	<summary><strong>Step 18</strong></summary>
+	<ul>
 <li><code>helm_release.argocd_cert_manager</code> creates an Argo CD <code>Application</code> for <code>ClusterIssuer</code> resources</li>
 </ul>
 </details>
 
 
 <details open>
-  <summary><strong>Step 19</strong></summary>
-  <ul>
+	<summary><strong>Step 19</strong></summary>
+	<ul>
 <li><code>helm_release.argocd_tailscale</code> creates an Argo CD <code>Application</code> for Tailscale-related Gateway API configurations</li>
 </ul>
 </details>
 
 
 <details open>
-  <summary><strong>Step 20</strong></summary>
-  <ul>
+	<summary><strong>Step 20</strong></summary>
+	<ul>
 <li><code>helm_release.argocd_application</code> creates an Argo CD <code>Application</code> for setting up routes to Argo CD itself</li>
 </ul>
 </details>
@@ -1607,7 +1607,7 @@ bucket = &#34;opentofu-state-kubernetes&#34;
     <item>
       <title>Building a homelab (#1) - Creating a Kubernetes cluster with Talos Linux</title>
       <link>https://lyuk98.com/blog/2026/02/building-a-homelab-1-creating-a-kubernetes-cluster-with-talos-linux/</link>
-      <pubDate>Thu, 26 Feb 2026 00:00:00 +0000</pubDate>
+      <pubDate>Thu, 26 Feb 2026 05:42:07 +0000</pubDate>
       <guid>https://lyuk98.com/blog/2026/02/building-a-homelab-1-creating-a-kubernetes-cluster-with-talos-linux/</guid>
       <description>&lt;p&gt;This is part of series &lt;em&gt;Building a homelab&lt;/em&gt;, where I document my journey to build my own homelab with Kubernetes.&lt;/p&gt;
 &lt;ol&gt;
@@ -1915,20 +1915,20 @@ temp1:        +64.5°C
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><p>I then created <a href="https://login.tailscale.com/admin/settings/trust-credentials/add" title="New credential - Tailscale">an OAuth credential</a> for the OpenTofu workflow to do its thing. Because the tags <code>tag:k8s-operator</code> and <code>tag:k8s-node</code> are owned by <code>tag:ci</code>, I did not have to be overly specific in assigning one.</p>
 <table>
-  <thead>
-      <tr>
-          <th>General</th>
-          <th>Devices</th>
-          <th>Keys</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><picture><source media="(prefers-color-scheme: dark)" srcset="https://images.lyuk98.com/03d1dde4-fd9c-4aac-8b87-3560e6808897.avif"><img src="https://images.lyuk98.com/5ef01f8f-f3d9-484c-95e5-7b10725e316e.avif" alt="&quot;General&quot; section of scopes to choose for the new OAuth credential. &quot;Write&quot; scope for &quot;Services&quot; is checked, and the tag is set to &quot;tag:ci&quot;."></picture></td>
-          <td><picture><source media="(prefers-color-scheme: dark)" srcset="https://images.lyuk98.com/81580f84-346e-4735-81a6-31892af21251.avif"><img src="https://images.lyuk98.com/b5cdbf8c-d6dd-47b1-9684-5939282f7e82.avif" alt="&quot;Devices&quot; section of scopes to choose for the new OAuth credential. &quot;Write&quot; scope for &quot;Core&quot; is checked, and the tag is set to &quot;tag:ci&quot;."></picture></td>
-          <td><picture><source media="(prefers-color-scheme: dark)" srcset="https://images.lyuk98.com/ec6844c1-5695-4209-b31a-8c936880f142.avif"><img src="https://images.lyuk98.com/fdbe46de-d14b-4c35-9c5a-06498f1f47a7.avif" alt="&quot;Keys&quot; section of scopes to choose for the new OAuth credential. &quot;Write&quot; scopes for &quot;Auth Keys&quot; and &quot;OAuth Keys&quot; are checked, and the tag is set to &quot;tag:ci&quot;."></picture></td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>General</th>
+					<th>Devices</th>
+					<th>Keys</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><picture><source media="(prefers-color-scheme: dark)" srcset="https://images.lyuk98.com/03d1dde4-fd9c-4aac-8b87-3560e6808897.avif"><img src="https://images.lyuk98.com/5ef01f8f-f3d9-484c-95e5-7b10725e316e.avif" alt="&quot;General&quot; section of scopes to choose for the new OAuth credential. &quot;Write&quot; scope for &quot;Services&quot; is checked, and the tag is set to &quot;tag:ci&quot;."></picture></td>
+					<td><picture><source media="(prefers-color-scheme: dark)" srcset="https://images.lyuk98.com/81580f84-346e-4735-81a6-31892af21251.avif"><img src="https://images.lyuk98.com/b5cdbf8c-d6dd-47b1-9684-5939282f7e82.avif" alt="&quot;Devices&quot; section of scopes to choose for the new OAuth credential. &quot;Write&quot; scope for &quot;Core&quot; is checked, and the tag is set to &quot;tag:ci&quot;."></picture></td>
+					<td><picture><source media="(prefers-color-scheme: dark)" srcset="https://images.lyuk98.com/ec6844c1-5695-4209-b31a-8c936880f142.avif"><img src="https://images.lyuk98.com/fdbe46de-d14b-4c35-9c5a-06498f1f47a7.avif" alt="&quot;Keys&quot; section of scopes to choose for the new OAuth credential. &quot;Write&quot; scopes for &quot;Auth Keys&quot; and &quot;OAuth Keys&quot; are checked, and the tag is set to &quot;tag:ci&quot;."></picture></td>
+			</tr>
+	</tbody>
 </table>
 <p>By setting up Tailscale&rsquo;s API server proxy, <a href="https://tailscale.com/docs/features/kubernetes-operator/how-to/api-server-proxy#configuring-the-api-server-proxy-in-auth-mode" title="Access the Kubernetes control plane using an API server proxy · Tailscale Docs">in &ldquo;auth mode&rdquo;</a> in particular, my identity in the tailnet could be used to impersonate specific Kubernetes roles.</p>
 <blockquote>
@@ -2927,7 +2927,7 @@ To further debug and diagnose cluster problems, use &#39;kubectl cluster-info du
     <item>
       <title>Building a project (#2) - Preparing a server</title>
       <link>https://lyuk98.com/blog/2025/11/building-a-project-2-preparing-a-server/</link>
-      <pubDate>Wed, 05 Nov 2025 00:00:00 +0000</pubDate>
+      <pubDate>Wed, 05 Nov 2025 04:14:09 +0000</pubDate>
       <guid>https://lyuk98.com/blog/2025/11/building-a-project-2-preparing-a-server/</guid>
       <description>As an effort to host OpenStack, I prepared a device to run the service with.</description>
       <content:encoded><![CDATA[<p>This is a part of series <em>Building a project</em>, where I try to make something using <a href="https://www.openstack.org/" title="Open Source Cloud Computing Infrastructure - OpenStack">OpenStack</a>.</p>
@@ -3304,7 +3304,7 @@ Verifying file database and EFI images in /boot...
     <item>
       <title>Hosting Ente with Terraform, Vault, and NixOS</title>
       <link>https://lyuk98.com/blog/2025/09/hosting-ente-with-terraform-vault-and-nixos/</link>
-      <pubDate>Sun, 28 Sep 2025 00:00:00 +0000</pubDate>
+      <pubDate>Sat, 27 Sep 2025 15:36:41 +0000</pubDate>
       <guid>https://lyuk98.com/blog/2025/09/hosting-ente-with-terraform-vault-and-nixos/</guid>
       <description>Ente, the private photo storage service, was self-hosted in a hard way using declarative methods of resource management.</description>
       <content:encoded><![CDATA[<p><img alt="Logo of Ente" loading="lazy" src="https://images.lyuk98.com/0998d5a9-bafe-4aa2-be99-d49144204337.avif"></p>
@@ -5285,7 +5285,7 @@ endpoint:
     <item>
       <title>Self-hosting PeerTube with Tailscale</title>
       <link>https://lyuk98.com/blog/2025/03/self-hosting-peertube-with-tailscale/</link>
-      <pubDate>Thu, 27 Mar 2025 00:00:00 +0000</pubDate>
+      <pubDate>Thu, 27 Mar 2025 09:35:05 +0000</pubDate>
       <guid>https://lyuk98.com/blog/2025/03/self-hosting-peertube-with-tailscale/</guid>
       <description>I tried self-hosting PeerTube in a Tailscale network.</description>
       <content:encoded><![CDATA[<p>I have always wanted a dedicated space for my videos that are not necessarily meant to be shared. Even though I have stored them locally, I also wanted the convenience of accessing it from anywhere. That led me to self-hosting, with <a href="https://joinpeertube.org">PeerTube</a> chosen as a platform to host my videos. I also thought it could be a chance to learn new things.</p>

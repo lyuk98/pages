@@ -12,12 +12,12 @@
     <generator>Hugo</generator>
     <language>en</language>
     <copyright>This work is marked CC0 1.0 Universal</copyright>
-    <lastBuildDate>Thu, 19 Mar 2026 16:38:20 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 02 May 2026 09:17:07 -0400</lastBuildDate>
     <atom:link href="https://lyuk98.com/tags/cmake/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Building obscure packages with Nix</title>
       <link>https://lyuk98.com/blog/2025/10/building-obscure-packages-with-nix/</link>
-      <pubDate>Tue, 28 Oct 2025 00:00:00 +0000</pubDate>
+      <pubDate>Tue, 28 Oct 2025 12:21:05 +0000</pubDate>
       <guid>https://lyuk98.com/blog/2025/10/building-obscure-packages-with-nix/</guid>
       <description>It is understandable that not every software on the internet is available on any given Linux distribution, but it is sometimes disappointing when something I have been looking for is missing.</description>
       <content:encoded><![CDATA[<p>It is understandable that not every software on the internet is available on any given Linux distribution, but it is sometimes disappointing when something I have been looking for is missing.</p>
@@ -568,18 +568,18 @@ FAILED: [code=1] obj/modules/skshaper/src/libskshaper.SkShaper_harfbuzz.o
 <h2 id="adding-some-details">Adding some details</h2>
 <p>The build finally succeeded. I ran the application to appreciate the effort I have made, but soon noticed a small difference to the AppImage version:</p>
 <table>
-  <thead>
-      <tr>
-          <th>AppImage</th>
-          <th>Nix package</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><img alt="About window from Friction. Under its logo and title, there are lines of text: &ldquo;1.0.0-rc.2&rdquo;, &ldquo;NixOS 25.11 (Xantusia) x86_64 wayland&rdquo;, &ldquo;Mesa Intel(R) Xe Graphics (ADL GT2)&rdquo;, &ldquo;Qt 5.15.17&rdquo;, and &ldquo;Built from commit e1e2c9a2&rdquo;" loading="lazy" src="https://images.lyuk98.com/4a907fe6-95f5-45d7-9082-2079fa74034c.avif" title="The AppImage version"></td>
-          <td><picture><source media="(prefers-color-scheme: dark)" srcset="https://images.lyuk98.com/e317d139-1206-4309-9f51-df9800093973.avif"><img src="https://images.lyuk98.com/7212ba92-21b0-45bc-abc3-0aa4ed9323e4.avif" alt="About window from Friction. Under its logo and title, there are lines of text: &quot;1.0.0-dev&quot;, &quot;NixOS 25.11 (Xantusia) x86_64 X11&quot;, &quot;Mesa Intel(R) Xe Graphics (ADL GT2)&quot;, and &quot;Qt 5.15.17&quot;" title="The Nix package version"></picture></td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>AppImage</th>
+					<th>Nix package</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><img alt="About window from Friction. Under its logo and title, there are lines of text: &ldquo;1.0.0-rc.2&rdquo;, &ldquo;NixOS 25.11 (Xantusia) x86_64 wayland&rdquo;, &ldquo;Mesa Intel(R) Xe Graphics (ADL GT2)&rdquo;, &ldquo;Qt 5.15.17&rdquo;, and &ldquo;Built from commit e1e2c9a2&rdquo;" loading="lazy" src="https://images.lyuk98.com/4a907fe6-95f5-45d7-9082-2079fa74034c.avif" title="The AppImage version"></td>
+					<td><picture><source media="(prefers-color-scheme: dark)" srcset="https://images.lyuk98.com/e317d139-1206-4309-9f51-df9800093973.avif"><img src="https://images.lyuk98.com/7212ba92-21b0-45bc-abc3-0aa4ed9323e4.avif" alt="About window from Friction. Under its logo and title, there are lines of text: &quot;1.0.0-dev&quot;, &quot;NixOS 25.11 (Xantusia) x86_64 X11&quot;, &quot;Mesa Intel(R) Xe Graphics (ADL GT2)&quot;, and &quot;Qt 5.15.17&quot;" title="The Nix package version"></picture></td>
+			</tr>
+	</tbody>
 </table>
 <p>To change them, I modified the CMake flags a bit. To get the commit ID, I also changed <code>src</code>, fetching source based on <code>rev</code> instead of <code>tag</code>.</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-nix" data-lang="nix"><span style="display:flex;"><span>{

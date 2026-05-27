@@ -12,12 +12,12 @@
     <generator>Hugo</generator>
     <language>en</language>
     <copyright>This work is marked CC0 1.0 Universal</copyright>
-    <lastBuildDate>Thu, 19 Mar 2026 16:38:20 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 02 May 2026 09:17:07 -0400</lastBuildDate>
     <atom:link href="https://lyuk98.com/tags/arch-linux/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Switching from Arch Linux to NixOS</title>
       <link>https://lyuk98.com/blog/2025/05/switching-from-arch-linux-to-nixos/</link>
-      <pubDate>Fri, 16 May 2025 00:00:00 +0000</pubDate>
+      <pubDate>Fri, 16 May 2025 12:15:30 +0000</pubDate>
       <guid>https://lyuk98.com/blog/2025/05/switching-from-arch-linux-to-nixos/</guid>
       <description>The switch to NixOS involved learning a whole new language. It may not be everyone&amp;#39;s cup of tea, but I personally enjoyed the journey I took to get it running.</description>
       <content:encoded><![CDATA[<blockquote>

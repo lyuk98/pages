@@ -10,7 +10,7 @@
 <meta name="description" content="I gave Zrythm a try for recording music before the end of this year.">
 <meta name="author" content="이영욱">
 <link rel="canonical" href="https://lyuk98.com/blog/2025/12/using-zrythm-for-audio-production/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.47e51c7d8489b002361bac156ce9a0a8776d08c5462c2cee95801efafdd90d35.css" integrity="sha256-R&#43;UcfYSJsAI2G6wVbOmgqHdtCMVGLCzulYAe&#43;v3ZDTU=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.cd9298b33628769aa1bc1acebbbfd7aa11ce81dfe03484d479e1907760249a1d.css" integrity="sha256-zZKYszYodpqhvBrOu7/XqhHOgd/gNITUeeGQd2Akmh0=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://images.lyuk98.com/313a1eef-52de-4ad3-8f51-bf7f0f17f757.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://images.lyuk98.com/e697b861-1499-4040-b7a4-f25b4ecea28a.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://images.lyuk98.com/9c8c6d90-d044-418c-8d45-cc6298d8d484.png">
@@ -75,8 +75,8 @@
   <meta property="og:locale" content="en">
   <meta property="og:type" content="article">
     <meta property="article:section" content="blog">
-    <meta property="article:published_time" content="2025-12-25T00:00:00+00:00">
-    <meta property="article:modified_time" content="2026-03-19T16:38:20+09:00">
+    <meta property="article:published_time" content="2025-12-25T14:17:34+00:00">
+    <meta property="article:modified_time" content="2026-05-02T09:17:07-04:00">
     <meta property="article:tag" content="LV2">
     <meta property="article:tag" content="NixOS">
     <meta property="article:tag" content="Zrythm">
@@ -121,8 +121,8 @@
   "articleBody": "Sometimes, I like to record music and videos that will be left as pieces of memory to reminisce about. I am neither a professional music producer nor a content creator, but I have managed to learn just enough to do what I wanted.\nAs I worked on another one before finishing this year, I wanted to try a new tool. As one could guess from the title, I gave Zrythm a shot.\nSwitching to Zrythm Zrythm is a digital audio workstation tailored for both professionals and beginners, offering an intuitive interface and robust functionality.\nI doubt many people use Linux for audio production, but I happened to be one of them that do. Ardour has been my choice of tool for a while, but one thing always bothered me: its use of GTK 2, which reached end of its life several years ago. Granted, it uses (and now mandates the use of) its own localised version of the long-obsolete library called YTK, but it just felt like delaying the eventual need to migrate to a newer technology. It does work fine right now, but I wanted to learn other ways to achieve my goal.\nThat is where Zrythm came in. It is currently undergoing a major rewrite from C to C++ and from GTK 4 to Qt 6, but I still decided to give its GTK-based stable version (v1.0.0 at the time of writing) a go.\nCreating a project and configuring the system A simple window showed up as I started the application. I went ahead and created a new project.\nAfter entering some details, a new project was created.\nTwo errors greeted me as I was about to get started, however.\nMy system uses PipeWire as the sound server and, fortunately, all I had to do to enjoy the increased limits was to add my user to the group pipewire.\n{ config, ... }: { users.users.lyuk98.extraGroups = let # Retain only valid group names ifTheyExist = groups: builtins.filter (group: builtins.hasAttr group config.users.groups) groups; in ifTheyExist [ \"adbusers\" \"libvirtd\" \"networkmanager\" \"pipewire\" \"tss\" \"wheel\" ]; } One caveat, though, was that the limit on how much memory can be locked was set to about 4 gigabytes instead of unlimited; I decided not to do anything for now, however, unless I come across any problem about it.\nLastly, I set the audio and Midi backend to Jack, which PipeWire will take care of.\nAdding audio plugins There are three problems I have previously encountered during my recording sessions:\nI do not (properly, at least) play drums, which I still wish to include in my recording. I connect the instrument directly to my audio interface; it is much quieter than recording with a microphone in front of an amplifier, but it sounds terrible without some sort of amplifier emulation. My guitar, having single-coil pickups, is susceptible to a great amount of hum; it especially stands out when some sort of distortion (such as fuzz) is involved in the signal chain. My solution was to employ audio plugins: DrumGizmo, Guitarix, and Noise Repellent, which are LV2 plugins. Because Zrythm could not find them under non-FHS-compliant NixOS, I copied and modified a solution on NixOS Wiki to make them discoverable.\n{ pkgs, lib, config, ... }: { # Add environment variables for audio plugins home.sessionVariables = let makePluginPath = format: (lib.makeSearchPath format [ \"${config.home.profileDirectory}/lib\" \"/run/current-system/sw/lib\" ]) + \":${config.home.homeDirectory}/.${format}\"; in { DSSI_PATH = makePluginPath \"dssi\"; LADSPA_PATH = makePluginPath \"ladspa\"; LV2_PATH = makePluginPath \"lv2\"; LXVST_PATH = makePluginPath \"lxvst\"; VST_PATH = makePluginPath \"vst\"; VST3_PATH = makePluginPath \"vst3\"; }; # Add audio plugins home.packages = with pkgs; [ drumgizmo # DrumGizmo LV2 plugin guitarix # Guitarix gxplugins-lv2 # Extra LV2 plugins to complement Guitarix noise-repellent # LV2 plugins for noise reduction ]; } I could then let the application find them by providing the paths as environment variables.\nRecording tracks It was time to record some tracks, while overcoming whatever challenges Zrythm may throw at me.\nCreating tracks for the drums While DrumGizmo provides a way to play drums, it does not have drums themselves. A compatible drumkit is required, where I chose DRSKit.\nTo use the drumkit, I downloaded and extracted an archive.\n[lyuk98@framework:~]$ curl --remote-name https://drumgizmo.org/kits/DRSKit/DRSKit2_1.zip [lyuk98@framework:~]$ unzip DRSKit2_1.zip The drumkit was ready, and I double-clicked the DrumGizmo plugin at the bottom right to create an instrument track.\nI was then asked to let Zrythm do some routing for me. I clicked “No” as I decided to do it myself.\nThe DrumGizmo’s instrument UI showed up afterwards.\nSince I have previously used this plugin with Ardour, I was pretty familiar with its interface. I set drumkit and midimap files, and also tweaked a few settings to my preference.\n“Timing Humanizer” remained off for now, since it introduces a noticeable delay during the recording session. I decided to give it a go before exporting the final audio.\nRouting audio DrumGizmo provides 16 output channels; what they will be used for is up to each drumkit. For DRSKit, 13 of them are actually used, and what each channel is for is documented on its web page.\nAll microphones are connected to its own channel when loading the kit in DrumGizmo. 13 channels total. Remember to pan the relevant channels to give you a better stereo effect.\nCh 1: Ambience left Ch 2: Ambience right Ch 3: Kickdrum back Ch 4: Kickdrum front Ch 5: Hihat Ch 6: Overhead left Ch 7: Overhead right Ch 8: Ride cymbal Ch 9: Snaredrum bottom Ch 10: Snaredrum top Ch 11: Tom1 Ch 12: Tom2 (Floor tom) Ch 13: Tom3 (Floor tom) With Ardour, I created separate tracks for each channel, connecting them within the application’s interface.\nTracks Audio connections However, how it was done with Zrythm was quite different. I first added a folder track, put the instrument track (from DrumGizmo) under it, and added an audio group track with audio FX tracks representing each channel.\nAfter double-clicking the instrument track to see its properties, I went to inspect the plugin.\nFrom there, I could route each output to corresponding channels.\nResult Port selection I could not find out how to make tracks mono, so I simply added both left and right channels when needed.\nEntering notes and playing them back Some notes were now in place, but I could not hear anything upon playback.\nI have previously seen an error regarding Jack, and I thought something went wrong during audio routing, resulting in silence.\nMy suspicion was that, because my system uses a custom PipeWire sink as part of audio enhancement, Zrythm could not route to the raw device. It could be solved by manually connecting them using qpwgraph.\n",
   "wordCount" : "1627",
   "inLanguage": "en",
-  "image": "https://images.lyuk98.com/5052433f-7965-498c-8799-4e7ac343dbf5.avif","datePublished": "2025-12-25T00:00:00Z",
-  "dateModified": "2026-03-19T16:38:20+09:00",
+  "image": "https://images.lyuk98.com/5052433f-7965-498c-8799-4e7ac343dbf5.avif","datePublished": "2025-12-25T14:17:34Z",
+  "dateModified": "2026-05-02T09:17:07-04:00",
   "author":{
     "@type": "Person",
     "name": "이영욱"
@@ -149,12 +149,12 @@
             <a href="https://lyuk98.com/" accesskey="h" title="이영욱 (Alt + H)">이영욱</a>
             <div class="logo-switches">
                 <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
-                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
                         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                     </svg>
-                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
                         <circle cx="12" cy="12" r="5"></circle>
@@ -189,21 +189,28 @@
 <article class="post-single">
   <header class="post-header">
     <nav class="breadcrumbs" role="navigation" aria-label="Breadcrumb">
-    <a href='https://lyuk98.com/'>Home</a>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+            <a href="/">Home</a>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
                 <polyline points="9 18 15 12 9 6"></polyline>
             </svg>
-            <a href="https://lyuk98.com/blog/">Blogs</a></nav>
+            <a href="/blog/">Blogs</a>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+        <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+</nav>
     <h1 class="post-title entry-hint-parent">
       Using Zrythm for audio production
     </h1>
     <div class="post-description">
       I gave Zrythm a try for recording music before the end of this year.
     </div>
-    <div class="post-meta"><span title='2025-12-25 00:00:00 +0000 UTC'>25 December 2025</span>&nbsp;·&nbsp;<span>8 min</span>&nbsp;·&nbsp;<span>1627 words</span>&nbsp;·&nbsp;<span>이영욱</span>&nbsp;|&nbsp;<span>
-    <a href="https://codeberg.org/lyuk98/pages" rel="noopener noreferrer edit" target="_blank">Edit</a>
-</span>
+    <div class="post-meta">
+
+<span title='2025-12-25 14:17:34 +0000 UTC'>25 December 2025</span>&nbsp;·&nbsp;<span>8 min</span>&nbsp;·&nbsp;<span>1627 words</span>&nbsp;·&nbsp;<span>이영욱</span>&nbsp;|&nbsp;<span>
+        <a href="https://codeberg.org/lyuk98/pages" rel="noopener noreferrer edit" target="_blank">Edit</a>
+    </span>
 
 </div>
   </header> <details class="toc" >
@@ -364,18 +371,18 @@
 </blockquote>
 <p>With Ardour, I created separate tracks for each channel, connecting them within the application&rsquo;s interface.</p>
 <table>
-  <thead>
-      <tr>
-          <th>Tracks</th>
-          <th>Audio connections</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><img alt="Ardour&rsquo;s user interface. Under the &ldquo;Drums&rdquo; group, tracks &ldquo;Ambience&rdquo;, &ldquo;Kickdrum back&rdquo;, &ldquo;Kickdrum front&rdquo;, &ldquo;Hihat&rdquo;, &ldquo;Overhead&rdquo;, &ldquo;Ride cymbal&rdquo;, &ldquo;Snaredrum bottom&rdquo;, &ldquo;Snaredrum top&rdquo;, &ldquo;Tom1&rdquo;, &ldquo;Tom2 (Floor tom)&rdquo;, and &ldquo;Tom3 (Floor tom)&rdquo; are present." loading="lazy" src="https://images.lyuk98.com/265cfb36-df6e-4b3e-9f4c-034af5aa23ec.avif"></td>
-          <td><img alt="Ardour&rsquo;s audio connection manager. Channels 1 to 13 in &ldquo;Drums out&rdquo; are each connected to left and right tracks of &ldquo;Ambience&rdquo;, &ldquo;Kickdrum back&rdquo;, &ldquo;Kickdrum front&rdquo;, &ldquo;Hihat&rdquo;, left and right tracks of &ldquo;Overhead&rdquo;, &ldquo;Ride cymbal&rdquo;, &ldquo;Snaredrum bottom&rdquo;, &ldquo;Snaredrum top&rdquo;, &ldquo;Tom1&rdquo;, &ldquo;Tom2 (Floor tom)&rdquo;, and &ldquo;Tom3 (Floor tom)&rdquo;, respectively." loading="lazy" src="https://images.lyuk98.com/1aba26cc-7e99-4463-bc6c-84de65a1bde4.avif"></td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>Tracks</th>
+					<th>Audio connections</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><img alt="Ardour&rsquo;s user interface. Under the &ldquo;Drums&rdquo; group, tracks &ldquo;Ambience&rdquo;, &ldquo;Kickdrum back&rdquo;, &ldquo;Kickdrum front&rdquo;, &ldquo;Hihat&rdquo;, &ldquo;Overhead&rdquo;, &ldquo;Ride cymbal&rdquo;, &ldquo;Snaredrum bottom&rdquo;, &ldquo;Snaredrum top&rdquo;, &ldquo;Tom1&rdquo;, &ldquo;Tom2 (Floor tom)&rdquo;, and &ldquo;Tom3 (Floor tom)&rdquo; are present." loading="lazy" src="https://images.lyuk98.com/265cfb36-df6e-4b3e-9f4c-034af5aa23ec.avif"></td>
+					<td><img alt="Ardour&rsquo;s audio connection manager. Channels 1 to 13 in &ldquo;Drums out&rdquo; are each connected to left and right tracks of &ldquo;Ambience&rdquo;, &ldquo;Kickdrum back&rdquo;, &ldquo;Kickdrum front&rdquo;, &ldquo;Hihat&rdquo;, left and right tracks of &ldquo;Overhead&rdquo;, &ldquo;Ride cymbal&rdquo;, &ldquo;Snaredrum bottom&rdquo;, &ldquo;Snaredrum top&rdquo;, &ldquo;Tom1&rdquo;, &ldquo;Tom2 (Floor tom)&rdquo;, and &ldquo;Tom3 (Floor tom)&rdquo;, respectively." loading="lazy" src="https://images.lyuk98.com/1aba26cc-7e99-4463-bc6c-84de65a1bde4.avif"></td>
+			</tr>
+	</tbody>
 </table>
 <p>However, how it was done with Zrythm was quite different. I first added a <a href="https://manual.zrythm.org/en/tracks/track-types.html#folder-track" title="Track Types - Zrythm v2.0.0-DEV documentation">folder track</a>, put the <a href="https://manual.zrythm.org/en/tracks/track-types.html#instrument-track" title="Track Types - Zrythm v2.0.0-DEV documentation">instrument track</a> (from DrumGizmo) under it, and added an <a href="https://manual.zrythm.org/en/tracks/track-types.html#audio-group-track" title="Track Types - Zrythm v2.0.0-DEV documentation">audio group track</a> with <a href="https://manual.zrythm.org/en/tracks/track-types.html#audio-fx-track" title="Track Types - Zrythm v2.0.0-DEV documentation">audio FX tracks</a> representing each channel.</p>
 <p><img alt="Zrythm&rsquo;s user interface. Under the &ldquo;Drums&rdquo; folder track, an instrument track &ldquo;Drums (Midi)&rdquo; and an audio group track &ldquo;Drums (Audio)&rdquo; are present. Under the group track, audio FX tracks named &ldquo;Ambience&rdquo;, &ldquo;Kickdrum back&rdquo;, &ldquo;Kickdrum front&rdquo;, &ldquo;Hihat&rdquo;, left and right tracks of &ldquo;Overhead&rdquo;, &ldquo;Ride cymbal&rdquo;, &ldquo;Snaredrum bottom&rdquo;, &ldquo;Snaredrum top&rdquo;, &ldquo;Tom1&rdquo;, &ldquo;Tom2 (Floor tom)&rdquo;, and &ldquo;Tom3 (Floor tom)&rdquo; are present." loading="lazy" src="https://images.lyuk98.com/9ddb4d1c-0109-4c5f-9918-24299c6d9d53.avif"></p>
@@ -383,18 +390,18 @@
 <p><img alt="Track properties of the track &ldquo;Drums (Midi)&rdquo;. A context menu for the track&rsquo;s intrument plugin, DrumGizmo, is shown, where there are three options &ldquo;Bypass&rdquo;, &ldquo;Inspect&rdquo;, and &ldquo;Change Load Behavior&rdquo;." loading="lazy" src="https://images.lyuk98.com/63daef22-ba96-4a42-97e5-b761b6d94f7a.avif"></p>
 <p>From there, I could route each output to corresponding channels.</p>
 <table>
-  <thead>
-      <tr>
-          <th>Result</th>
-          <th>Port selection</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><img alt="The &ldquo;Audio Outs&rdquo; section of the track &ldquo;Drums (Midi)&rdquo;. An output is selected for the entry &ldquo;Audio out 0&rdquo;, which is set to &ldquo;Ambience/TP Stereo in L&rdquo;" loading="lazy" src="https://images.lyuk98.com/b02e1072-f219-43cc-894b-b87cb49ba71a.avif"></td>
-          <td><img alt="The port selection interface in Zrythm. For &ldquo;Track&rdquo;, &ldquo;Plugin&rdquo;, and &ldquo;Port&rdquo;, &ldquo;Ambience&rdquo;, &ldquo;Track Ports&rdquo;, and &ldquo;TP Stereo in L&rdquo; are selected, respectively." loading="lazy" src="https://images.lyuk98.com/bf9236af-4b38-462d-b86f-cf0c621e50dc.avif"></td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>Result</th>
+					<th>Port selection</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><img alt="The &ldquo;Audio Outs&rdquo; section of the track &ldquo;Drums (Midi)&rdquo;. An output is selected for the entry &ldquo;Audio out 0&rdquo;, which is set to &ldquo;Ambience/TP Stereo in L&rdquo;" loading="lazy" src="https://images.lyuk98.com/b02e1072-f219-43cc-894b-b87cb49ba71a.avif"></td>
+					<td><img alt="The port selection interface in Zrythm. For &ldquo;Track&rdquo;, &ldquo;Plugin&rdquo;, and &ldquo;Port&rdquo;, &ldquo;Ambience&rdquo;, &ldquo;Track Ports&rdquo;, and &ldquo;TP Stereo in L&rdquo; are selected, respectively." loading="lazy" src="https://images.lyuk98.com/bf9236af-4b38-462d-b86f-cf0c621e50dc.avif"></td>
+			</tr>
+	</tbody>
 </table>
 <p>I could not find out how to make tracks mono, so I simply added both left and right channels when needed.</p>
 <p><img alt="The &ldquo;Audio Outs&rdquo; section of the track &ldquo;Drums (Midi)&rdquo;. Two outputs are selected for the entry &ldquo;Audio out 2&rdquo;, which is set to &ldquo;Kickdrum back/TP Stereo in L&rdquo; and &ldquo;Kickdrum back/TP Stereo in R&rdquo;" loading="lazy" src="https://images.lyuk98.com/dbc89076-c6a8-4497-b3fc-971b098edda7.avif"></p>
@@ -420,18 +427,18 @@
 <p><img alt="The interface for qpwgraph, where the channel &ldquo;capture_FL&rdquo; from &ldquo;Studio 24c Digital Stereo&rdquo; is connected to channels &ldquo;Bass/TP Stereo in L&rdquo; and &ldquo;Bass/TP Stereo in R&rdquo; from &ldquo;Zrythm&rdquo;" loading="lazy" src="https://images.lyuk98.com/b0fd070d-af34-4310-8643-3c751f01fc58.avif"></p>
 <p>The rest was similar to how it worked with Ardour.</p>
 <table>
-  <thead>
-      <tr>
-          <th>Arm for recording</th>
-          <th>Record</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><img alt="An audio track in Zrythm, with a tooltip &ldquo;Arm for recording&rdquo; shown" loading="lazy" src="https://images.lyuk98.com/9a365b4a-4392-441e-a396-592f3353ecc5.avif"></td>
-          <td><img alt="The playback interface in Zrythm, with a tooltip &ldquo;Record&rdquo; shown" loading="lazy" src="https://images.lyuk98.com/9aee3dfe-d3f3-4552-a060-98eb01dc1228.avif"></td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>Arm for recording</th>
+					<th>Record</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><img alt="An audio track in Zrythm, with a tooltip &ldquo;Arm for recording&rdquo; shown" loading="lazy" src="https://images.lyuk98.com/9a365b4a-4392-441e-a396-592f3353ecc5.avif"></td>
+					<td><img alt="The playback interface in Zrythm, with a tooltip &ldquo;Record&rdquo; shown" loading="lazy" src="https://images.lyuk98.com/9aee3dfe-d3f3-4552-a060-98eb01dc1228.avif"></td>
+			</tr>
+	</tbody>
 </table>
 <h2 id="exporting-audio">Exporting audio<a hidden class="anchor" aria-hidden="true" href="#exporting-audio">#</a></h2>
 <p>After all the recording and editing, the project was ready to be exported. The process could be started from the top-right menu.</p>
@@ -453,18 +460,18 @@
 <p><img alt="A message titled &ldquo;Experimental Feature&rdquo; that says: &ldquo;BPM and time signature automation is an experimental feature. Using it may corrupt your project.&rdquo;" loading="lazy" src="https://images.lyuk98.com/f1dcab98-18b4-42a7-b763-7e63b2f8ae05.avif"></p>
 <p>The project I worked on had changes to time signature on certain parts, and unlike my expectation, Zrythm temporarily changed the time signature of the whole song (and not just the affected parts) when the playhead went over the automated area.</p>
 <table>
-  <thead>
-      <tr>
-          <th><span class="music-text" aria-description="4/4 time signature"></span></th>
-          <th><span class="music-text" aria-description="3/4 time signature"></span></th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><img alt="The timeline view of Zrythm, where the time signature automation is set to gradually change beats per bar from 4 to 3, and 3 to 4 at bars 3 and 4. The playhead is at the start of bar 1 and the entire timeline grid shows four beats for each bar." loading="lazy" src="https://images.lyuk98.com/e58cb998-56f5-4f7e-84ae-cab74b02e18d.avif"></td>
-          <td><img alt="The timeline view of Zrythm, where the time signature automation is set to gradually change beats per bar from 4 to 3, and 3 to 4 at bars 3 and 4. The playhead is at what was supposedly the start of bar 3, which was changed to the start of the third beat in the bar 3. The entire timeline grid shows three beats for each bar." loading="lazy" src="https://images.lyuk98.com/430d1d6e-bafe-4b09-b575-0992e6ecf5ae.avif"></td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th><span class="music-text" aria-description="4/4 time signature"></span></th>
+					<th><span class="music-text" aria-description="3/4 time signature"></span></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><img alt="The timeline view of Zrythm, where the time signature automation is set to gradually change beats per bar from 4 to 3, and 3 to 4 at bars 3 and 4. The playhead is at the start of bar 1 and the entire timeline grid shows four beats for each bar." loading="lazy" src="https://images.lyuk98.com/e58cb998-56f5-4f7e-84ae-cab74b02e18d.avif"></td>
+					<td><img alt="The timeline view of Zrythm, where the time signature automation is set to gradually change beats per bar from 4 to 3, and 3 to 4 at bars 3 and 4. The playhead is at what was supposedly the start of bar 3, which was changed to the start of the third beat in the bar 3. The entire timeline grid shows three beats for each bar." loading="lazy" src="https://images.lyuk98.com/430d1d6e-bafe-4b09-b575-0992e6ecf5ae.avif"></td>
+			</tr>
+	</tbody>
 </table>
 <p>Fortunately, the developers already <a href="https://mastodon.social/@zrythm/115535332863583356" title="Zrythm DAW: \&#34;Tempo &amp; time signature automat…\&#34; - Mastodon">made a better implementation</a> for their upcoming major release.</p>
 <p>After dealing with some limitations, I will stick to Ardour in the time being. However, when the <a href="https://forum.zrythm.org/t/some-updates-on-v1-release-and-v2-development" title="Some updates on v1 release (and v2 development) - News - Zrythm Forum">promised v2</a> becomes available, I may give it another shot.</p>
@@ -496,9 +503,11 @@
 <footer class="footer">
         <span>This work is marked <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal</a></span> · 
 
+    
+    
     <span>
         Powered by
-        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
         <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
     </span>
 </footer>

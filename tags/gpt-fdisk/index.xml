@@ -12,12 +12,12 @@
     <generator>Hugo</generator>
     <language>en</language>
     <copyright>This work is marked CC0 1.0 Universal</copyright>
-    <lastBuildDate>Thu, 19 Mar 2026 16:38:20 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 02 May 2026 09:17:07 -0400</lastBuildDate>
     <atom:link href="https://lyuk98.com/tags/gpt-fdisk/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Using GPT fdisk to recover corrupted partition table</title>
       <link>https://lyuk98.com/blog/2025/04/using-gpt-fdisk-to-recover-corrupted-partition-table/</link>
-      <pubDate>Sun, 13 Apr 2025 00:00:00 +0000</pubDate>
+      <pubDate>Sat, 12 Apr 2025 17:51:54 +0000</pubDate>
       <guid>https://lyuk98.com/blog/2025/04/using-gpt-fdisk-to-recover-corrupted-partition-table/</guid>
       <description>I was not able to boot into Linux due to a corrupted partition table, which I tried to fix by using GPT fdisk.</description>
       <content:encoded><![CDATA[<p>I used Windows for a few hours on my laptop, which dual boots Arch Linux and Windows 11, and rebooted into Linux. However, after a while of unusual waiting, it failed to do so. It would have been nice to read the error first, but having previously experienced a similar problem, which once occurred when I first installed Windows 11 on top of the existing Linux installation <s>thanks to anti-cheat software</s>, I felt it has something to do with a damaged partition table.</p>

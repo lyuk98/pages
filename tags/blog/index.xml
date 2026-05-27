@@ -12,7 +12,7 @@
     <generator>Hugo</generator>
     <language>en</language>
     <copyright>This work is marked CC0 1.0 Universal</copyright>
-    <lastBuildDate>Fri, 20 Mar 2026 22:43:36 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 02 May 2026 09:17:07 -0400</lastBuildDate>
     <atom:link href="https://lyuk98.com/tags/blog/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Migrating to Codeberg Pages</title>
@@ -282,52 +282,52 @@ www.lyuk98.com
 </picture>
 <p>When it was done, I went to my DNS provider, Cloudflare. From there, I added <a href="https://docs.codeberg.org/codeberg-pages/using-custom-domain/#option-3%3A-a%2Faaaa-record" title="Using custom domains | Codeberg Documentation">the following records</a> to my domain:</p>
 <table>
-  <thead>
-      <tr>
-          <th>Type</th>
-          <th>Name</th>
-          <th>Data</th>
-          <th>Proxy status</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><code>A</code></td>
-          <td><code>@</code></td>
-          <td><code>217.197.84.141</code></td>
-          <td>DNS only</td>
-      </tr>
-      <tr>
-          <td><code>AAAA</code></td>
-          <td><code>@</code></td>
-          <td><code>2a0a:4580:103f:c0de::2</code></td>
-          <td>DNS only</td>
-      </tr>
-      <tr>
-          <td><code>TXT</code></td>
-          <td><code>@</code></td>
-          <td><code>pages.pages.lyuk98.codeberg.page</code></td>
-          <td>DNS only</td>
-      </tr>
-      <tr>
-          <td><code>A</code></td>
-          <td><code>www</code></td>
-          <td><code>217.197.84.141</code></td>
-          <td>DNS only</td>
-      </tr>
-      <tr>
-          <td><code>AAAA</code></td>
-          <td><code>www</code></td>
-          <td><code>2a0a:4580:103f:c0de::2</code></td>
-          <td>DNS only</td>
-      </tr>
-      <tr>
-          <td><code>TXT</code></td>
-          <td><code>www</code></td>
-          <td><code>pages.pages.lyuk98.codeberg.page</code></td>
-          <td>DNS only</td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>Type</th>
+					<th>Name</th>
+					<th>Data</th>
+					<th>Proxy status</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>A</code></td>
+					<td><code>@</code></td>
+					<td><code>217.197.84.141</code></td>
+					<td>DNS only</td>
+			</tr>
+			<tr>
+					<td><code>AAAA</code></td>
+					<td><code>@</code></td>
+					<td><code>2a0a:4580:103f:c0de::2</code></td>
+					<td>DNS only</td>
+			</tr>
+			<tr>
+					<td><code>TXT</code></td>
+					<td><code>@</code></td>
+					<td><code>pages.pages.lyuk98.codeberg.page</code></td>
+					<td>DNS only</td>
+			</tr>
+			<tr>
+					<td><code>A</code></td>
+					<td><code>www</code></td>
+					<td><code>217.197.84.141</code></td>
+					<td>DNS only</td>
+			</tr>
+			<tr>
+					<td><code>AAAA</code></td>
+					<td><code>www</code></td>
+					<td><code>2a0a:4580:103f:c0de::2</code></td>
+					<td>DNS only</td>
+			</tr>
+			<tr>
+					<td><code>TXT</code></td>
+					<td><code>www</code></td>
+					<td><code>pages.pages.lyuk98.codeberg.page</code></td>
+					<td>DNS only</td>
+			</tr>
+	</tbody>
 </table>
 <p>I messed up in this step, in two ways:</p>
 <ul>
@@ -527,7 +527,7 @@ www.lyuk98.com
     <item>
       <title>Improving Listed&#39;s code legibility in dark theme</title>
       <link>https://lyuk98.com/blog/2025/12/improving-listeds-code-legibility-in-dark-theme/</link>
-      <pubDate>Thu, 04 Dec 2025 00:00:00 +0000</pubDate>
+      <pubDate>Thu, 04 Dec 2025 12:36:52 +0000</pubDate>
       <guid>https://lyuk98.com/blog/2025/12/improving-listeds-code-legibility-in-dark-theme/</guid>
       <description>&lt;p&gt;It has been some time since I started writing on &lt;a href=&#34;https://listed.to/&#34; title=&#34;Listed — Welcome to your new public journal.&#34;&gt;Listed&lt;/a&gt;. Although the development around the blogging platform seems to be slow-paced (which I feel is an understatement) and some note-taking services like &lt;a href=&#34;https://anytype.io/&#34; title=&#34;The Everything App&#34;&gt;Anytype&lt;/a&gt; also offer &lt;a href=&#34;https://doc.anytype.io/anytype-docs/getting-started/web-publishing&#34; title=&#34;Publish | Anytype Docs&#34;&gt;publication of notes&lt;/a&gt;, I have yet to find a compelling reason nor devote my time for migration.&lt;/p&gt;
 &lt;p&gt;That said, there is one thing I do want to see an improvement to.&lt;/p&gt;</description>
@@ -536,18 +536,18 @@ www.lyuk98.com
 <h1 id="the-problem">The problem</h1>
 <p>Listed supports dark theme, which is not something I see in every blogging platforms I come across. However, I include a lot of code snippets, and switching to dark theme meant significant parts of the post become less legible.</p>
 <table>
-  <thead>
-      <tr>
-          <th>Light theme</th>
-          <th>Dark theme</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><img alt="A code snippet in light theme" loading="lazy" src="https://images.lyuk98.com/8c3777af-8d67-4418-8716-5fc3d867f808.avif"></td>
-          <td><img alt="A code snippet in dark theme. Most notably, the equal sign in dark colour is less visible because its color did not change between themes." loading="lazy" src="https://images.lyuk98.com/9bd75d64-545e-4fa2-ab43-31f31df89e6a.avif"></td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>Light theme</th>
+					<th>Dark theme</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><img alt="A code snippet in light theme" loading="lazy" src="https://images.lyuk98.com/8c3777af-8d67-4418-8716-5fc3d867f808.avif"></td>
+					<td><img alt="A code snippet in dark theme. Most notably, the equal sign in dark colour is less visible because its color did not change between themes." loading="lazy" src="https://images.lyuk98.com/9bd75d64-545e-4fa2-ab43-31f31df89e6a.avif"></td>
+			</tr>
+	</tbody>
 </table>
 <hr>
 <h1 id="finding-the-code-highlighting-library">Finding the code-highlighting library</h1>
@@ -627,381 +627,381 @@ www.lyuk98.com
 </code></pre><p>Upon closer look, I found the cryptic <code>class</code> values in <a href="https://github.com/rouge-ruby/rouge/blob/7a879833337f68fd358c350366db3f24cf441ed7/lib/rouge/token.rb" title="rouge/lib/rouge/token.rb at 7a879833337f68fd358c350366db3f24cf441ed7 · rouge-ruby/rouge">the library&rsquo;s code</a> as well as <a href="https://github.com/rouge-ruby/rouge/wiki/List-of-tokens" title="List of tokens · rouge-ruby/rouge Wiki">its wiki</a>.</p>
 <blockquote>
 <table>
-  <thead>
-      <tr>
-          <th><em>Token name</em></th>
-          <th><em>Token shortname</em></th>
-          <th><em>Description</em></th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td>Text</td>
-          <td></td>
-          <td>Any type of text data</td>
-      </tr>
-      <tr>
-          <td>Text.Whitespace</td>
-          <td>w</td>
-          <td>Specially highlighted whitespace</td>
-      </tr>
-      <tr>
-          <td>Error</td>
-          <td>err</td>
-          <td>Lexer errors</td>
-      </tr>
-      <tr>
-          <td>Other</td>
-          <td>x</td>
-          <td>Token for data not matched by a parser (e.g. HTML markup in PHP code)</td>
-      </tr>
-      <tr>
-          <td>Keyword</td>
-          <td>k</td>
-          <td>Any keyword</td>
-      </tr>
-      <tr>
-          <td>Keyword.Constant</td>
-          <td>kc</td>
-          <td>Keywords that are constants</td>
-      </tr>
-      <tr>
-          <td>Keyword.Declaration</td>
-          <td>kd</td>
-          <td>Keywords used for variable declaration (e.g. var in javascript)</td>
-      </tr>
-      <tr>
-          <td>Keyword.Namespace</td>
-          <td>kn</td>
-          <td>Keywords used for namespace declarations</td>
-      </tr>
-      <tr>
-          <td>Keyword.Pseudo</td>
-          <td>kp</td>
-          <td>Keywords that aren&rsquo;t really keywords</td>
-      </tr>
-      <tr>
-          <td>Keyword.Reserved</td>
-          <td>kr</td>
-          <td>Keywords which are reserved (such as end in Ruby)</td>
-      </tr>
-      <tr>
-          <td>Keyword.Type</td>
-          <td>kt</td>
-          <td>Keywords wich refer to a type id (such as int in C)</td>
-      </tr>
-      <tr>
-          <td>Name</td>
-          <td>n</td>
-          <td>Variable/function names</td>
-      </tr>
-      <tr>
-          <td>Name.Attribute</td>
-          <td>na</td>
-          <td>Attributes (in HTML for instance)</td>
-      </tr>
-      <tr>
-          <td>Name.Builtin</td>
-          <td>nb</td>
-          <td>Builtin names which are available in the global namespace</td>
-      </tr>
-      <tr>
-          <td>Name.Builtin.Pseudo</td>
-          <td>bp</td>
-          <td>Builtin names that are implicit (such as self in Ruby)</td>
-      </tr>
-      <tr>
-          <td>Name.Class</td>
-          <td>nc</td>
-          <td>For class declaration</td>
-      </tr>
-      <tr>
-          <td>Name.Constant</td>
-          <td>no</td>
-          <td>For constants</td>
-      </tr>
-      <tr>
-          <td>Name.Decorator</td>
-          <td>nd</td>
-          <td>For decorators in languages such as Python or Java</td>
-      </tr>
-      <tr>
-          <td>Name.Entity</td>
-          <td>ni</td>
-          <td>Token for entitites such as   in HTML</td>
-      </tr>
-      <tr>
-          <td>Name.Exception</td>
-          <td>ne</td>
-          <td>Exceptions and errors (e.g. ArgumentError in Ruby)</td>
-      </tr>
-      <tr>
-          <td>Name.Function</td>
-          <td>nf</td>
-          <td>Function names</td>
-      </tr>
-      <tr>
-          <td>Name.Property</td>
-          <td>py</td>
-          <td>Token for properties</td>
-      </tr>
-      <tr>
-          <td>Name.Label</td>
-          <td>nl</td>
-          <td>For label names</td>
-      </tr>
-      <tr>
-          <td>Name.Namespace</td>
-          <td>nn</td>
-          <td>Token for namespaces</td>
-      </tr>
-      <tr>
-          <td>Name.Other</td>
-          <td>nx</td>
-          <td>For other names</td>
-      </tr>
-      <tr>
-          <td>Name.Tag</td>
-          <td>nt</td>
-          <td>Tag mainly for markup such as XML or HTML</td>
-      </tr>
-      <tr>
-          <td>Name.Variable</td>
-          <td>nv</td>
-          <td>Token for variables</td>
-      </tr>
-      <tr>
-          <td>Name.Variable.Class</td>
-          <td>vc</td>
-          <td>Token for class variables (e.g. @@var in Ruby)</td>
-      </tr>
-      <tr>
-          <td>Name.Variable.Global</td>
-          <td>vg</td>
-          <td>For global variables (such as $LOAD_PATH in Ruby)</td>
-      </tr>
-      <tr>
-          <td>Name.Variable.Instance</td>
-          <td>vi</td>
-          <td>Token for instance variables (such as @var in Ruby)</td>
-      </tr>
-      <tr>
-          <td>Literal</td>
-          <td>l</td>
-          <td>Any literal (if not further defined)</td>
-      </tr>
-      <tr>
-          <td>Literal.Date</td>
-          <td>ld</td>
-          <td>Date literals</td>
-      </tr>
-      <tr>
-          <td>Literal.String</td>
-          <td>s</td>
-          <td>String literals</td>
-      </tr>
-      <tr>
-          <td>Literal.String.Backtick</td>
-          <td>sb</td>
-          <td>String enclosed in backticks</td>
-      </tr>
-      <tr>
-          <td>Literal.String.Char</td>
-          <td>sc</td>
-          <td>Token type for single characters</td>
-      </tr>
-      <tr>
-          <td>Literal.String.Doc</td>
-          <td>sd</td>
-          <td>Documentation strings (such as in Python)</td>
-      </tr>
-      <tr>
-          <td>Literal.String.Double</td>
-          <td>s2</td>
-          <td>Double quoted strings</td>
-      </tr>
-      <tr>
-          <td>Literal.String.Escape</td>
-          <td>se</td>
-          <td>Escaped sequences in strings</td>
-      </tr>
-      <tr>
-          <td>Literal.String.Heredoc</td>
-          <td>sh</td>
-          <td>For &ldquo;heredoc&rdquo; strings (e.g. in Ruby)</td>
-      </tr>
-      <tr>
-          <td>Literal.String.Interpol</td>
-          <td>si</td>
-          <td>For interpoled part in strings (e.g. in Ruby)</td>
-      </tr>
-      <tr>
-          <td>Literal.String.Other</td>
-          <td>sx</td>
-          <td>Token type for any other strings (for example %q{foo} string constructs in Ruby)</td>
-      </tr>
-      <tr>
-          <td>Literal.String.Regex</td>
-          <td>sr</td>
-          <td>Regular expressions literals</td>
-      </tr>
-      <tr>
-          <td>Literal.String.Single</td>
-          <td>s1</td>
-          <td>Single quoted strings</td>
-      </tr>
-      <tr>
-          <td>Literal.String.Symbol</td>
-          <td>ss</td>
-          <td>Symbols (such as :foo in Ruby)</td>
-      </tr>
-      <tr>
-          <td>Literal.Number</td>
-          <td>m</td>
-          <td>Any number literal (if not further defined)</td>
-      </tr>
-      <tr>
-          <td>Literal.Number.Float</td>
-          <td>mf</td>
-          <td>Float numbers</td>
-      </tr>
-      <tr>
-          <td>Literal.Number.Hex</td>
-          <td>mh</td>
-          <td>Hexadecimal numbers</td>
-      </tr>
-      <tr>
-          <td>Literal.Number.Integer</td>
-          <td>mi</td>
-          <td>Integer literals</td>
-      </tr>
-      <tr>
-          <td>Literal.Number.Integer.Long</td>
-          <td>il</td>
-          <td>Long interger literals</td>
-      </tr>
-      <tr>
-          <td>Literal.Number.Oct</td>
-          <td>mo</td>
-          <td>Octal literals</td>
-      </tr>
-      <tr>
-          <td>Literal.Number.Hex</td>
-          <td>mx</td>
-          <td>Hexadecimal literals</td>
-      </tr>
-      <tr>
-          <td>Literal.Number.Bin</td>
-          <td>mb</td>
-          <td>Binary literals</td>
-      </tr>
-      <tr>
-          <td>Operator</td>
-          <td>o</td>
-          <td>Operators (commonly +, -, /, *)</td>
-      </tr>
-      <tr>
-          <td>Operator.Word</td>
-          <td>ow</td>
-          <td>Word operators (e.g. and)</td>
-      </tr>
-      <tr>
-          <td>Punctuation</td>
-          <td>p</td>
-          <td>Punctuation which is not an operator</td>
-      </tr>
-      <tr>
-          <td>Comment</td>
-          <td>c</td>
-          <td>Single ligne comments</td>
-      </tr>
-      <tr>
-          <td>Comment.Multiline</td>
-          <td>cm</td>
-          <td>Mutliline comments</td>
-      </tr>
-      <tr>
-          <td>Comment.Preproc</td>
-          <td>cp</td>
-          <td>Preprocessor comments such as &lt;% %&gt; in ERb</td>
-      </tr>
-      <tr>
-          <td>Comment.Single</td>
-          <td>c1</td>
-          <td>Comments that end at the end of the line</td>
-      </tr>
-      <tr>
-          <td>Comment.Special</td>
-          <td>cs</td>
-          <td>Special data in comments such as @license in Javadoc</td>
-      </tr>
-      <tr>
-          <td>Generic</td>
-          <td>g</td>
-          <td>Unstyled token</td>
-      </tr>
-      <tr>
-          <td>Generic.Deleted</td>
-          <td>gd</td>
-          <td>Token value as deleted</td>
-      </tr>
-      <tr>
-          <td>Generic.Emph</td>
-          <td>ge</td>
-          <td>Token value as emphasized</td>
-      </tr>
-      <tr>
-          <td>Generic.Error</td>
-          <td>gr</td>
-          <td>Token value as an error message</td>
-      </tr>
-      <tr>
-          <td>Generic.Heading</td>
-          <td>gh</td>
-          <td>Token value as a headline</td>
-      </tr>
-      <tr>
-          <td>Generic.Inserted</td>
-          <td>gi</td>
-          <td>Token value as inserted</td>
-      </tr>
-      <tr>
-          <td>Generic.Output</td>
-          <td>go</td>
-          <td>Marked as a program output</td>
-      </tr>
-      <tr>
-          <td>Generic.Prompt</td>
-          <td>gp</td>
-          <td>Marked as a command prompt</td>
-      </tr>
-      <tr>
-          <td>Generic.Strong</td>
-          <td>gs</td>
-          <td>Mark the token value as bold (for rst lexer)</td>
-      </tr>
-      <tr>
-          <td>Generic.Subheading</td>
-          <td>gu</td>
-          <td>Marked as a subheadline</td>
-      </tr>
-      <tr>
-          <td>Generic.Traceback</td>
-          <td>gt</td>
-          <td>Mark the token as a part of an error traceback</td>
-      </tr>
-      <tr>
-          <td>Generic.Lineno</td>
-          <td>gl</td>
-          <td>Line numbers</td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th><em>Token name</em></th>
+					<th><em>Token shortname</em></th>
+					<th><em>Description</em></th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Text</td>
+					<td></td>
+					<td>Any type of text data</td>
+			</tr>
+			<tr>
+					<td>Text.Whitespace</td>
+					<td>w</td>
+					<td>Specially highlighted whitespace</td>
+			</tr>
+			<tr>
+					<td>Error</td>
+					<td>err</td>
+					<td>Lexer errors</td>
+			</tr>
+			<tr>
+					<td>Other</td>
+					<td>x</td>
+					<td>Token for data not matched by a parser (e.g. HTML markup in PHP code)</td>
+			</tr>
+			<tr>
+					<td>Keyword</td>
+					<td>k</td>
+					<td>Any keyword</td>
+			</tr>
+			<tr>
+					<td>Keyword.Constant</td>
+					<td>kc</td>
+					<td>Keywords that are constants</td>
+			</tr>
+			<tr>
+					<td>Keyword.Declaration</td>
+					<td>kd</td>
+					<td>Keywords used for variable declaration (e.g. var in javascript)</td>
+			</tr>
+			<tr>
+					<td>Keyword.Namespace</td>
+					<td>kn</td>
+					<td>Keywords used for namespace declarations</td>
+			</tr>
+			<tr>
+					<td>Keyword.Pseudo</td>
+					<td>kp</td>
+					<td>Keywords that aren&rsquo;t really keywords</td>
+			</tr>
+			<tr>
+					<td>Keyword.Reserved</td>
+					<td>kr</td>
+					<td>Keywords which are reserved (such as end in Ruby)</td>
+			</tr>
+			<tr>
+					<td>Keyword.Type</td>
+					<td>kt</td>
+					<td>Keywords wich refer to a type id (such as int in C)</td>
+			</tr>
+			<tr>
+					<td>Name</td>
+					<td>n</td>
+					<td>Variable/function names</td>
+			</tr>
+			<tr>
+					<td>Name.Attribute</td>
+					<td>na</td>
+					<td>Attributes (in HTML for instance)</td>
+			</tr>
+			<tr>
+					<td>Name.Builtin</td>
+					<td>nb</td>
+					<td>Builtin names which are available in the global namespace</td>
+			</tr>
+			<tr>
+					<td>Name.Builtin.Pseudo</td>
+					<td>bp</td>
+					<td>Builtin names that are implicit (such as self in Ruby)</td>
+			</tr>
+			<tr>
+					<td>Name.Class</td>
+					<td>nc</td>
+					<td>For class declaration</td>
+			</tr>
+			<tr>
+					<td>Name.Constant</td>
+					<td>no</td>
+					<td>For constants</td>
+			</tr>
+			<tr>
+					<td>Name.Decorator</td>
+					<td>nd</td>
+					<td>For decorators in languages such as Python or Java</td>
+			</tr>
+			<tr>
+					<td>Name.Entity</td>
+					<td>ni</td>
+					<td>Token for entitites such as   in HTML</td>
+			</tr>
+			<tr>
+					<td>Name.Exception</td>
+					<td>ne</td>
+					<td>Exceptions and errors (e.g. ArgumentError in Ruby)</td>
+			</tr>
+			<tr>
+					<td>Name.Function</td>
+					<td>nf</td>
+					<td>Function names</td>
+			</tr>
+			<tr>
+					<td>Name.Property</td>
+					<td>py</td>
+					<td>Token for properties</td>
+			</tr>
+			<tr>
+					<td>Name.Label</td>
+					<td>nl</td>
+					<td>For label names</td>
+			</tr>
+			<tr>
+					<td>Name.Namespace</td>
+					<td>nn</td>
+					<td>Token for namespaces</td>
+			</tr>
+			<tr>
+					<td>Name.Other</td>
+					<td>nx</td>
+					<td>For other names</td>
+			</tr>
+			<tr>
+					<td>Name.Tag</td>
+					<td>nt</td>
+					<td>Tag mainly for markup such as XML or HTML</td>
+			</tr>
+			<tr>
+					<td>Name.Variable</td>
+					<td>nv</td>
+					<td>Token for variables</td>
+			</tr>
+			<tr>
+					<td>Name.Variable.Class</td>
+					<td>vc</td>
+					<td>Token for class variables (e.g. @@var in Ruby)</td>
+			</tr>
+			<tr>
+					<td>Name.Variable.Global</td>
+					<td>vg</td>
+					<td>For global variables (such as $LOAD_PATH in Ruby)</td>
+			</tr>
+			<tr>
+					<td>Name.Variable.Instance</td>
+					<td>vi</td>
+					<td>Token for instance variables (such as @var in Ruby)</td>
+			</tr>
+			<tr>
+					<td>Literal</td>
+					<td>l</td>
+					<td>Any literal (if not further defined)</td>
+			</tr>
+			<tr>
+					<td>Literal.Date</td>
+					<td>ld</td>
+					<td>Date literals</td>
+			</tr>
+			<tr>
+					<td>Literal.String</td>
+					<td>s</td>
+					<td>String literals</td>
+			</tr>
+			<tr>
+					<td>Literal.String.Backtick</td>
+					<td>sb</td>
+					<td>String enclosed in backticks</td>
+			</tr>
+			<tr>
+					<td>Literal.String.Char</td>
+					<td>sc</td>
+					<td>Token type for single characters</td>
+			</tr>
+			<tr>
+					<td>Literal.String.Doc</td>
+					<td>sd</td>
+					<td>Documentation strings (such as in Python)</td>
+			</tr>
+			<tr>
+					<td>Literal.String.Double</td>
+					<td>s2</td>
+					<td>Double quoted strings</td>
+			</tr>
+			<tr>
+					<td>Literal.String.Escape</td>
+					<td>se</td>
+					<td>Escaped sequences in strings</td>
+			</tr>
+			<tr>
+					<td>Literal.String.Heredoc</td>
+					<td>sh</td>
+					<td>For &ldquo;heredoc&rdquo; strings (e.g. in Ruby)</td>
+			</tr>
+			<tr>
+					<td>Literal.String.Interpol</td>
+					<td>si</td>
+					<td>For interpoled part in strings (e.g. in Ruby)</td>
+			</tr>
+			<tr>
+					<td>Literal.String.Other</td>
+					<td>sx</td>
+					<td>Token type for any other strings (for example %q{foo} string constructs in Ruby)</td>
+			</tr>
+			<tr>
+					<td>Literal.String.Regex</td>
+					<td>sr</td>
+					<td>Regular expressions literals</td>
+			</tr>
+			<tr>
+					<td>Literal.String.Single</td>
+					<td>s1</td>
+					<td>Single quoted strings</td>
+			</tr>
+			<tr>
+					<td>Literal.String.Symbol</td>
+					<td>ss</td>
+					<td>Symbols (such as :foo in Ruby)</td>
+			</tr>
+			<tr>
+					<td>Literal.Number</td>
+					<td>m</td>
+					<td>Any number literal (if not further defined)</td>
+			</tr>
+			<tr>
+					<td>Literal.Number.Float</td>
+					<td>mf</td>
+					<td>Float numbers</td>
+			</tr>
+			<tr>
+					<td>Literal.Number.Hex</td>
+					<td>mh</td>
+					<td>Hexadecimal numbers</td>
+			</tr>
+			<tr>
+					<td>Literal.Number.Integer</td>
+					<td>mi</td>
+					<td>Integer literals</td>
+			</tr>
+			<tr>
+					<td>Literal.Number.Integer.Long</td>
+					<td>il</td>
+					<td>Long interger literals</td>
+			</tr>
+			<tr>
+					<td>Literal.Number.Oct</td>
+					<td>mo</td>
+					<td>Octal literals</td>
+			</tr>
+			<tr>
+					<td>Literal.Number.Hex</td>
+					<td>mx</td>
+					<td>Hexadecimal literals</td>
+			</tr>
+			<tr>
+					<td>Literal.Number.Bin</td>
+					<td>mb</td>
+					<td>Binary literals</td>
+			</tr>
+			<tr>
+					<td>Operator</td>
+					<td>o</td>
+					<td>Operators (commonly +, -, /, *)</td>
+			</tr>
+			<tr>
+					<td>Operator.Word</td>
+					<td>ow</td>
+					<td>Word operators (e.g. and)</td>
+			</tr>
+			<tr>
+					<td>Punctuation</td>
+					<td>p</td>
+					<td>Punctuation which is not an operator</td>
+			</tr>
+			<tr>
+					<td>Comment</td>
+					<td>c</td>
+					<td>Single ligne comments</td>
+			</tr>
+			<tr>
+					<td>Comment.Multiline</td>
+					<td>cm</td>
+					<td>Mutliline comments</td>
+			</tr>
+			<tr>
+					<td>Comment.Preproc</td>
+					<td>cp</td>
+					<td>Preprocessor comments such as &lt;% %&gt; in ERb</td>
+			</tr>
+			<tr>
+					<td>Comment.Single</td>
+					<td>c1</td>
+					<td>Comments that end at the end of the line</td>
+			</tr>
+			<tr>
+					<td>Comment.Special</td>
+					<td>cs</td>
+					<td>Special data in comments such as @license in Javadoc</td>
+			</tr>
+			<tr>
+					<td>Generic</td>
+					<td>g</td>
+					<td>Unstyled token</td>
+			</tr>
+			<tr>
+					<td>Generic.Deleted</td>
+					<td>gd</td>
+					<td>Token value as deleted</td>
+			</tr>
+			<tr>
+					<td>Generic.Emph</td>
+					<td>ge</td>
+					<td>Token value as emphasized</td>
+			</tr>
+			<tr>
+					<td>Generic.Error</td>
+					<td>gr</td>
+					<td>Token value as an error message</td>
+			</tr>
+			<tr>
+					<td>Generic.Heading</td>
+					<td>gh</td>
+					<td>Token value as a headline</td>
+			</tr>
+			<tr>
+					<td>Generic.Inserted</td>
+					<td>gi</td>
+					<td>Token value as inserted</td>
+			</tr>
+			<tr>
+					<td>Generic.Output</td>
+					<td>go</td>
+					<td>Marked as a program output</td>
+			</tr>
+			<tr>
+					<td>Generic.Prompt</td>
+					<td>gp</td>
+					<td>Marked as a command prompt</td>
+			</tr>
+			<tr>
+					<td>Generic.Strong</td>
+					<td>gs</td>
+					<td>Mark the token value as bold (for rst lexer)</td>
+			</tr>
+			<tr>
+					<td>Generic.Subheading</td>
+					<td>gu</td>
+					<td>Marked as a subheadline</td>
+			</tr>
+			<tr>
+					<td>Generic.Traceback</td>
+					<td>gt</td>
+					<td>Mark the token as a part of an error traceback</td>
+			</tr>
+			<tr>
+					<td>Generic.Lineno</td>
+					<td>gl</td>
+					<td>Line numbers</td>
+			</tr>
+	</tbody>
 </table>
 </blockquote>
 <p>There were multiple themes with different colour values, making it slightly challenging to specify one to apply as a solution. Fortunately, I <a href="https://github.com/standardnotes/listed/blob/d7e82ea3725148d1dbc5960aa147b1aa4da8a215/app/assets/stylesheets/rouge.css.erb" title="listed/app/assets/stylesheets/rouge.css.erb at d7e82ea3725148d1dbc5960aa147b1aa4da8a215 · standardnotes/listed">found a clue</a> that suggests <a href="https://rouge-ruby.github.io/docs/Rouge/Themes/Github.html" title="Class: Rouge::Themes::Github — Documentation by YARD 0.9.37">the GitHub theme</a> is used by Listed.</p>
-<pre tabindex="0"><code class="language-erb" data-lang="erb">&lt;% require &#39;rouge&#39; %&gt;
-&lt;%= Rouge::Themes::Github.new.render %&gt;
-</code></pre><p>Even better, that specific theme gained support for dark theme with <a href="https://github.com/rouge-ruby/rouge/pull/1918" title="Update GitHub theme, add dark mode by dunkmann00 · Pull Request #1918 · rouge-ruby/rouge">an update</a>. What was now left to do was to write some CSS.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-erb" data-lang="erb"><span style="display:flex;"><span><span style="color:#75715e">&lt;%</span> require <span style="color:#e6db74">&#39;rouge&#39;</span> <span style="color:#75715e">%&gt;</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">&lt;%=</span> <span style="color:#66d9ef">Rouge</span><span style="color:#f92672">::</span><span style="color:#66d9ef">Themes</span><span style="color:#f92672">::</span><span style="color:#66d9ef">Github</span><span style="color:#f92672">.</span>new<span style="color:#f92672">.</span>render <span style="color:#75715e">%&gt;</span>
+</span></span></code></pre></div><p>Even better, that specific theme gained support for dark theme with <a href="https://github.com/rouge-ruby/rouge/pull/1918" title="Update GitHub theme, add dark mode by dunkmann00 · Pull Request #1918 · rouge-ruby/rouge">an update</a>. What was now left to do was to write some CSS.</p>
 <h1 id="applying-the-theme">Applying the theme</h1>
 <p>Closely following <a href="https://github.com/rouge-ruby/rouge/blob/7a879833337f68fd358c350366db3f24cf441ed7/lib/rouge/themes/github.rb" title="rouge/lib/rouge/themes/github.rb at 7a879833337f68fd358c350366db3f24cf441ed7 · rouge-ruby/rouge">the theme definition</a>, I wrote a not-so-insignificant amount of CSS. Because <a href="https://github.com/rouge-ruby/rouge/pull/1918" title="Update GitHub theme, add dark mode by dunkmann00 · Pull Request #1918 · rouge-ruby/rouge">the aforementioned update</a> contains more than just adding new colours, I rewrote styles from scratch.</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-css" data-lang="css"><span style="display:flex;"><span><span style="color:#75715e">/* Light theme */</span>
@@ -1587,18 +1587,18 @@ www.lyuk98.com
 </span></span></code></pre></div><h1 id="the-result">The result</h1>
 <p>The change was definitely noticeable. I could finally read code more comfortably.</p>
 <table>
-  <thead>
-      <tr>
-          <th>Light theme</th>
-          <th>Dark theme</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><img alt="A code snippet in light theme" loading="lazy" src="https://images.lyuk98.com/8c7476c7-2a88-4536-801c-824ecf3fca43.avif"></td>
-          <td><img alt="A code snippet in dark theme" loading="lazy" src="https://images.lyuk98.com/220a5dc4-6b87-40a1-92e0-d42d494c5792.avif"></td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>Light theme</th>
+					<th>Dark theme</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><img alt="A code snippet in light theme" loading="lazy" src="https://images.lyuk98.com/8c7476c7-2a88-4536-801c-824ecf3fca43.avif"></td>
+					<td><img alt="A code snippet in dark theme" loading="lazy" src="https://images.lyuk98.com/220a5dc4-6b87-40a1-92e0-d42d494c5792.avif"></td>
+			</tr>
+	</tbody>
 </table>
 <p>It was one less reason for switching the note-taking service. However, it was not a proper solution; the developers could implement a much more permanent one.</p>
 <p>Anyway, I was glad that this problem is finally over with.</p>
@@ -1607,7 +1607,7 @@ www.lyuk98.com
     <item>
       <title>Using custom domain with Listed</title>
       <link>https://lyuk98.com/blog/2025/04/using-custom-domain-with-listed/</link>
-      <pubDate>Mon, 21 Apr 2025 00:00:00 +0000</pubDate>
+      <pubDate>Mon, 21 Apr 2025 07:51:00 +0000</pubDate>
       <guid>https://lyuk98.com/blog/2025/04/using-custom-domain-with-listed/</guid>
       <description>I wanted to use a custom domain for my blog. It was supposed to be easy, but the steps I took to solve the problem during the integration were far more than what I have initially expected.</description>
       <content:encoded><![CDATA[<p>Since around September 2025, Listed <a href="https://github.com/standardnotes/listed/pull/302" title="chore: remove new custom domain from settings by antsgar · Pull Request #302 · standardnotes/listed">no longer accepts</a> new requests for custom domains. The information below is therefore no longer relevant, but nevertheless kept as a record of what I have been through to make it work back then.</p>
@@ -3591,7 +3591,7 @@ Tasks: TOP =&gt; ssl:renew
     <item>
       <title>Getting started with Listed</title>
       <link>https://lyuk98.com/blog/2025/03/getting-started-with-listed/</link>
-      <pubDate>Tue, 11 Mar 2025 00:00:00 +0000</pubDate>
+      <pubDate>Mon, 10 Mar 2025 16:21:32 +0000</pubDate>
       <guid>https://lyuk98.com/blog/2025/03/getting-started-with-listed/</guid>
       <description>&lt;p&gt;Hello to whoever is reading the first post of this blog! Neither writing nor showing my work to public is within my comfort zone, but it is what I aim to overcome, starting with this post.&lt;/p&gt;
 &lt;h1 id=&#34;my-introduction-to-standard-notes-and-listed&#34;&gt;My introduction to Standard Notes and Listed&lt;/h1&gt;
