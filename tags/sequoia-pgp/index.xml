@@ -12,12 +12,12 @@
     <generator>Hugo</generator>
     <language>en</language>
     <copyright>This work is marked CC0 1.0 Universal</copyright>
-    <lastBuildDate>Wed, 27 May 2026 13:24:13 -0400</lastBuildDate>
+    <lastBuildDate>Thu, 28 May 2026 07:38:11 -0400</lastBuildDate>
     <atom:link href="https://lyuk98.com/tags/sequoia-pgp/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Post-quantum keys and Sequoia PGP</title>
       <link>https://lyuk98.com/blog/2026/05/post-quantum-keys-and-sequoia-pgp/</link>
-      <pubDate>Wed, 27 May 2026 13:24:13 -0400</pubDate>
+      <pubDate>Thu, 28 May 2026 07:38:11 -0400</pubDate>
       <guid>https://lyuk98.com/blog/2026/05/post-quantum-keys-and-sequoia-pgp/</guid>
       <description>&lt;p&gt;Some time ago, I saw news that &lt;a href=&#34;https://proton.me/blog/introducing-post-quantum-encryption&#34; title=&#34;Proton Mail introduces post-quantum encryption | Proton&#34;&gt;&amp;ldquo;Proton Mail now supports post-quantum encryption&amp;rdquo;&lt;/a&gt;.&lt;/p&gt;
 &lt;blockquote cite=&#34;https://proton.me/blog/introducing-post-quantum-encryption&#34;&gt;&lt;p&gt;&lt;strong&gt;Post-quantum protection is now available in Proton Mail&lt;/strong&gt;, on all plans including free. Once enabled, Proton Mail will generate and use post-quantum-ready keys for new encrypted emails to protect your personal messages and business communications against today’s threats and a future where current public-key cryptography may no longer be enough.&lt;/p&gt;
@@ -101,7 +101,7 @@
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div></details>
 
-<p>However, I later realised that using the OpenSSL backend for <code>sq</code> <a href="https://sequoia-pgp.org/blog/2025/11/15/202511-post-quantum-cryptography/#sequoia-pgp" title="Blog - Post Quantum Cryptography in Sequoia PGP">is required for post-quantum cryptography</a> (instead of the default <a href="https://www.lysator.liu.se/~nisse/nettle/" title="Nettle - a low-level crypto library">Nettle</a> backend). As such, I <a href="/blog/2026/05/post-quantum-keys-and-sequoia-pgp/#LINK-WHERE" title="Where link">added overrides</a> for that, too.</p>
+<p>However, I later realised that using the OpenSSL backend for <code>sq</code> <a href="https://sequoia-pgp.org/blog/2025/11/15/202511-post-quantum-cryptography/#sequoia-pgp" title="Blog - Post Quantum Cryptography in Sequoia PGP">is required for post-quantum cryptography</a> (instead of the default <a href="https://www.lysator.liu.se/~nisse/nettle/" title="Nettle - a low-level crypto library">Nettle</a> backend). As such, I <a href="https://github.com/lyuk98/nixos-config/blob/45fd0dd46007157638b3dd394e1b894e089c9464/home/lyuk98/common/core/sequoia.nix#L21-L24" title="nixos-config/home/lyuk98/common/core/sequoia.nix at 45fd0dd46007157638b3dd394e1b894e089c9464 · lyuk98/nixos-config">added overrides</a> for that, too.</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-nix" data-lang="nix"><span style="display:flex;"><span>{ pkgs<span style="color:#f92672">,</span> <span style="color:#f92672">...</span> }:
 </span></span><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span>  nixpkgs<span style="color:#f92672">.</span>overlays <span style="color:#f92672">=</span> [
@@ -130,7 +130,7 @@
 </span></span><span style="display:flex;"><span>    })
 </span></span><span style="display:flex;"><span>  ];
 </span></span><span style="display:flex;"><span>}
-</span></span></code></pre></div><p>I then <a href="/blog/2026/05/post-quantum-keys-and-sequoia-pgp/#WHERE-LINK" title="Link where">made the tools available</a> to my NixOS environment.</p>
+</span></span></code></pre></div><p>I then <a href="https://github.com/lyuk98/nixos-config/blob/45fd0dd46007157638b3dd394e1b894e089c9464/home/lyuk98/common/core/sequoia.nix#L29-L37" title="nixos-config/home/lyuk98/common/core/sequoia.nix at 45fd0dd46007157638b3dd394e1b894e089c9464 · lyuk98/nixos-config">made the tools available</a> to my NixOS environment.</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-nix" data-lang="nix"><span style="display:flex;"><span><span style="color:#75715e"># Add packages for Sequoia</span>
 </span></span><span style="display:flex;"><span>home<span style="color:#f92672">.</span>packages <span style="color:#f92672">=</span> <span style="color:#66d9ef">with</span> pkgs; [
 </span></span><span style="display:flex;"><span>  sequoia-sq <span style="color:#75715e"># Command-line interface for Sequoia</span>
@@ -140,7 +140,7 @@
 </span></span><span style="display:flex;"><span>  sequoia-wot <span style="color:#75715e"># Sequoia web of trust</span>
 </span></span><span style="display:flex;"><span>  sequoia-chameleon-gnupg <span style="color:#75715e"># GnuPG reimplementation using Sequoia</span>
 </span></span><span style="display:flex;"><span>];
-</span></span></code></pre></div><p>The configuration for GnuPG was removed, but I <a href="/blog/2026/05/post-quantum-keys-and-sequoia-pgp/#LINK-WHERE" title="Where link">kept</a> <code>gpg-agent</code> for anything that relies on it.</p>
+</span></span></code></pre></div><p>The configuration for GnuPG was removed, but I <a href="https://github.com/lyuk98/nixos-config/blob/45fd0dd46007157638b3dd394e1b894e089c9464/home/lyuk98/common/core/sequoia.nix#L39-L45" title="nixos-config/home/lyuk98/common/core/sequoia.nix at 45fd0dd46007157638b3dd394e1b894e089c9464 · lyuk98/nixos-config">kept</a> <code>gpg-agent</code> for anything that relies on it.</p>
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-nix" data-lang="nix"><span style="display:flex;"><span>services<span style="color:#f92672">.</span>gpg-agent <span style="color:#f92672">=</span> {
 </span></span><span style="display:flex;"><span>  <span style="color:#75715e"># Enable GnuPG private key agent</span>
 </span></span><span style="display:flex;"><span>  enable <span style="color:#f92672">=</span> <span style="color:#66d9ef">true</span>;
@@ -343,7 +343,7 @@
 <p>It was interesting, as I could apparently verify not only that the commits were signed, but also that they were signed by trusted contributors.</p>
 
 <details open>
-	<summary>Firstly, though, I <a href="/blog/2026/05/post-quantum-keys-and-sequoia-pgp/#LINK-WHERE" title="Where link">configured</a> what Git uses for signing commits and tags. Instead of GnuPG, its reimplementation named <a href="https://gitlab.com/sequoia-pgp/sequoia-chameleon-gnupg" title="sequoia-pgp / sequoia-chameleon-gnupg · GitLab">Chameleon</a> was used.</summary>
+	<summary>Firstly, though, I <a href="https://github.com/lyuk98/nixos-config/blob/45fd0dd46007157638b3dd394e1b894e089c9464/home/lyuk98/common/core/git.nix#L24-L25" title="nixos-config/home/lyuk98/common/core/git.nix at 45fd0dd46007157638b3dd394e1b894e089c9464 · lyuk98/nixos-config">configured</a> what Git uses for signing commits and tags. Instead of GnuPG, its reimplementation named <a href="https://gitlab.com/sequoia-pgp/sequoia-chameleon-gnupg" title="sequoia-pgp / sequoia-chameleon-gnupg · GitLab">Chameleon</a> was used.</summary>
 	<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-nix" data-lang="nix"><span style="display:flex;"><span>programs<span style="color:#f92672">.</span>git <span style="color:#f92672">=</span> {
 </span></span><span style="display:flex;"><span>  <span style="color:#75715e"># Use GnuPG-compatible Sequoia Chameleon for signing commits</span>
 </span></span><span style="display:flex;"><span>  signing<span style="color:#f92672">.</span>signer <span style="color:#f92672">=</span> lib<span style="color:#f92672">.</span>getExe pkgs<span style="color:#f92672">.</span>sequoia-chameleon-gnupg;
