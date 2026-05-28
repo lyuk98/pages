@@ -5,6 +5,7 @@ tags:
   - Proton Mail
   - Sequoia PGP
 title: Post-quantum keys and Sequoia PGP
+pubdate: '2026-05-27T13:24:13-0400'
 ---
 
 Some time ago, I saw news that ["Proton Mail now supports post-quantum encryption"](https://proton.me/blog/introducing-post-quantum-encryption "Proton Mail introduces post-quantum encryption | Proton").
