@@ -114,7 +114,7 @@ After some searching, I found out that the current stable version of `sq` ([`v1.
 ```
 {{< /details >}}
 
-However, I later realised that using the OpenSSL backend for `sq` [is required for post-quantum cryptography](https://sequoia-pgp.org/blog/2025/11/15/202511-post-quantum-cryptography/#sequoia-pgp "Blog - Post Quantum Cryptography in Sequoia PGP") (instead of the default [Nettle](https://www.lysator.liu.se/~nisse/nettle/ "Nettle - a low-level crypto library") backend). As such, I [added overrides](#LINK-WHERE "Where link") for that, too.
+However, I later realised that using the OpenSSL backend for `sq` [is required for post-quantum cryptography](https://sequoia-pgp.org/blog/2025/11/15/202511-post-quantum-cryptography/#sequoia-pgp "Blog - Post Quantum Cryptography in Sequoia PGP") (instead of the default [Nettle](https://www.lysator.liu.se/~nisse/nettle/ "Nettle - a low-level crypto library") backend). As such, I [added overrides](https://github.com/lyuk98/nixos-config/blob/45fd0dd46007157638b3dd394e1b894e089c9464/home/lyuk98/common/core/sequoia.nix#L21-L24 "nixos-config/home/lyuk98/common/core/sequoia.nix at 45fd0dd46007157638b3dd394e1b894e089c9464 · lyuk98/nixos-config") for that, too.
 
 ```nix
 { pkgs, ... }:
@@ -147,7 +147,7 @@ However, I later realised that using the OpenSSL backend for `sq` [is required f
 }
 ```
 
-I then [made the tools available](#WHERE-LINK "Link where") to my NixOS environment.
+I then [made the tools available](https://github.com/lyuk98/nixos-config/blob/45fd0dd46007157638b3dd394e1b894e089c9464/home/lyuk98/common/core/sequoia.nix#L29-L37 "nixos-config/home/lyuk98/common/core/sequoia.nix at 45fd0dd46007157638b3dd394e1b894e089c9464 · lyuk98/nixos-config") to my NixOS environment.
 
 ```nix
 # Add packages for Sequoia
@@ -161,7 +161,7 @@ home.packages = with pkgs; [
 ];
 ```
 
-The configuration for GnuPG was removed, but I [kept](#LINK-WHERE "Where link") `gpg-agent` for anything that relies on it.
+The configuration for GnuPG was removed, but I [kept](https://github.com/lyuk98/nixos-config/blob/45fd0dd46007157638b3dd394e1b894e089c9464/home/lyuk98/common/core/sequoia.nix#L39-L45 "nixos-config/home/lyuk98/common/core/sequoia.nix at 45fd0dd46007157638b3dd394e1b894e089c9464 · lyuk98/nixos-config") `gpg-agent` for anything that relies on it.
 
 ```nix
 services.gpg-agent = {
@@ -387,7 +387,7 @@ And while being introduced to Sequoia, I found an interesting project: [Sequoia 
 
 It was interesting, as I could apparently verify not only that the commits were signed, but also that they were signed by trusted contributors.
 
-{{< details summary="Firstly, though, I [configured](#LINK-WHERE \"Where link\") what Git uses for signing commits and tags. Instead of GnuPG, its reimplementation named [Chameleon](https://gitlab.com/sequoia-pgp/sequoia-chameleon-gnupg \"sequoia-pgp / sequoia-chameleon-gnupg · GitLab\") was used." open=true >}}
+{{< details summary="Firstly, though, I [configured](https://github.com/lyuk98/nixos-config/blob/45fd0dd46007157638b3dd394e1b894e089c9464/home/lyuk98/common/core/git.nix#L24-L25 \"nixos-config/home/lyuk98/common/core/git.nix at 45fd0dd46007157638b3dd394e1b894e089c9464 · lyuk98/nixos-config\") what Git uses for signing commits and tags. Instead of GnuPG, its reimplementation named [Chameleon](https://gitlab.com/sequoia-pgp/sequoia-chameleon-gnupg \"sequoia-pgp / sequoia-chameleon-gnupg · GitLab\") was used." open=true >}}
 ```nix
 programs.git = {
   # Use GnuPG-compatible Sequoia Chameleon for signing commits
