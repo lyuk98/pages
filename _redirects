@@ -1,3 +1,7 @@
+# Redirect to custom domain
+//www.lyuk98.com/* https://lyuk98.com/:splat 301!
+//lyuk98.codeberg.page/* https://lyuk98.com/:splat 301!
+
 # Redirect from previously used URLs in the Listed blogging platform
 /60208/getting-started-with-listed /blog/2025/03/getting-started-with-listed/ 301
 /60219/building-a-project-1-learning-about-openstack /blog/2025/03/building-a-project-1-learning-about-openstack/ 301

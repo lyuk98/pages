@@ -7,7 +7,7 @@ on:
       - main
 
 jobs:
-  build:
+  deploy:
     # Use lazy Codeberg runner for lightweight tasks
     runs-on: codeberg-tiny-lazy
     container:
@@ -29,37 +29,30 @@ jobs:
       - name: Copy files for Codeberg Pages
         run: |
           cp _redirects public/_redirects
-          cp .domains public/.domains
-          cp LICENSE public/LICENSE
-      - name: Upload generated files
-        uses: https://code.forgejo.org/actions/upload-artifact@v3
+      - name: Publish the website (custom domain)
+        uses: actions/git-pages@v2
         with:
-          name: Generated files
-          path: public/
-          include-hidden-files: true
-  deploy:
-    needs:
-      - build
-    # Use lazy Codeberg runner for lightweight tasks
-    runs-on: codeberg-tiny-lazy
-    steps:
-      - name: Clone the repository
-        uses: https://code.forgejo.org/actions/checkout@v7
+          site: https://lyuk98.com/
+          server: codeberg.page
+          token: ${{ forgejo.token }}
+          source: public/
+          strict: true
+          comment: ${{ forgejo.sha }}
+      - name: Publish the website (custom domain with www subdomain)
+        uses: actions/git-pages@v2
         with:
-          submodules: recursive
-          fetch-depth: 0
-      - name: Checkout the target branch and clean it up
-        run: |
-          git checkout pages || git switch --orphan pages && \
-          rm -Rfv $(ls -A | egrep -v '^(\.git)$')
-      - name: Download generated files
-        uses: https://code.forgejo.org/actions/download-artifact@v3
+          site: https://www.lyuk98.com/
+          server: codeberg.page
+          token: ${{ forgejo.token }}
+          source: public/
+          strict: true
+          comment: ${{ forgejo.sha }}
+      - name: Publish the website (codeberg.page)
+        uses: actions/git-pages@v2
         with:
-          name: Generated files
-      - name: Publish the website
-        run: |
-          git config user.email codeberg-ci && \
-          git config user.name "Codeberg CI" && \
-          git add . && \
-          git commit --allow-empty --message "Codeberg build for ${GITHUB_SHA}" && \
-          git push origin pages
+          site: https://${{ forge.repository_owner }}.codeberg.page/
+          server: codeberg.page
+          token: ${{ forgejo.token }}
+          source: public/
+          strict: true
+          comment: ${{ forgejo.sha }}
